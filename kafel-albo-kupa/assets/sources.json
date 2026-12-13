@@ -1,0 +1,12 @@
+{
+  "room": "09-lazienka-trzy-plytki-od-dolu.png",
+  "adrian_head": "885819029_122175469016718580_7734187967163584161_n.jpeg — original photo cutout",
+  "grzegorz_head": "763908147_122095660767433249_1297744938385846772_n.jpg — original photo cutout",
+  "bodies": "Generated and composited bodies; no generated faces in moving layers",
+  "voices": "Grzegorz: user-supplied ElevenLabs Ignacius recordings with subtle pitch, section tempo and saturation. Adrian: existing Microsoft Marek Neural placeholder; supplied personal voice sample has NOT been cloned.",
+  "dialogue": {
+    "Adrian": "Bierz to, kurwa, srać mi się chce!",
+    "Grzegorz": "Taa… i kurwa jeszcze kibel do montażu."
+  },
+  "ending_adrian_audio": "Two final lines prepared as subtitles; awaiting Adrian recordings or completed ElevenLabs voice clone."
+}
