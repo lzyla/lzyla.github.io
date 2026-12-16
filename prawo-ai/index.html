@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prawo AI • Unia Europejska i Japonia</title><meta name="theme-color" content="#ffffff">
+<meta name="description" content="Przepisy o sztucznej inteligencji w UE i Japonii. Porównania, przykłady, fiszki i quiz z odpowiedziami po polsku.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a49ad'/%3E%3Ctext x='8' y='24' font-family='Georgia' font-size='24' fill='white'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122542;--muted:#53657c;--line:#dce4ef;--blue:#174db7;--pale:#eaf2ff;--paper:#f7f9fc;--dark:#102a51;--green:#116547;--red:#ac3346;--shadow:0 3px 8px #18385d04;--serif:Georgia,'Times New Roman',serif}
+html{scroll-padding-top:20px;scrollbar-gutter:stable}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0;line-height:1.28}a{color:var(--blue)}h1,h2,h3,p{margin:0}svg{display:block;flex-shrink:0}button,a,input,select{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #6699fa;outline-offset:3px}main:focus{outline:none}.skip{position:absolute;left:8px;top:-150px;background:#fff;padding:1em;z-index:5}.skip:focus{top:1em}
+.wrap{width:min(1190px,91%);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}.head,.brand,.nav,.nav button,.saved,.row,.btn,.mark,.tags,.region,.meta,.chip,.sel,.subhead,.top,.search,.icon,.tilefoot,.back,.textbtn,.bar,.count{display:flex;align-items:center}
+.head,.subhead,.top,.tilefoot,.bar,footer,.row.space{justify-content:space-between}.head{min-height:77px;gap:18px}.brand{gap:10px;font:700 1.65rem var(--serif);letter-spacing:-.05em;white-space:nowrap}.brand span span{color:var(--blue)}
+.nav{align-self:stretch;gap:clamp(18px,2.7vw,40px)}.nav button,.saved{position:relative;gap:8px;font-weight:550;font-size:.965rem;color:var(--muted);height:100%}.nav button.on,.nav button:hover,.saved.on,.saved:hover,.link:hover{color:var(--blue)}.nav button.on:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue);border-radius:4px 4px 0 0}
+.saved{border:1px solid var(--line);border-radius:10px;height:41px;padding:0 14px;color:var(--ink);background:white}.saved.on{border-color:#9bbaff}.qty{display:inline-grid;place-items:center;min-width:21px;height:21px;font-weight:600;background:#edf1f7;color:#57677f;font-size:.81rem;border-radius:6px;padding:0 4px}
+main{min-height:calc(100vh - 200px);padding-top:30px}
+.hero{background:#eaf3ff;border-radius:20px;position:relative;isolation:isolate;overflow:hidden;min-height:245px;display:flex;align-items:center;padding:35px 3.6%}.hero .scene{position:absolute;right:0;bottom:0;height:100%;width:auto;z-index:-1}.hero h1,.pageh h1,.study h2,.dual h2,.empty h2,.panel h2{font-family:var(--serif);line-height:1.12;letter-spacing:-.035em;font-weight:500}.hero h1{font-size:clamp(2.5rem,3.8vw,3.35rem)}.hero p{margin:12px 0 25px;color:#3d5574;font-size:1.07rem}.hero .row{gap:22px;flex-wrap:wrap}
+.btn,.chip,.link,.textbtn,.icon,.mark,.sel,.back,.tab{transition:background .15s,color .15s,border-color .15s}.btn{display:inline-flex;justify-content:center;gap:9px;font-weight:600;min-height:45px;padding:11px 19px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--dark);text-decoration:none;font-size:.96rem}
+.btn.primary{background:var(--blue);color:white;border-color:transparent}.btn:hover,.chip:hover,.sel:hover,.icon:hover,.mark:hover{background:#f1f5fc;border-color:#c3d1e5}.btn.primary:hover{background:#103e9a}.count{gap:9px;color:#405976;font-size:.91rem}.count strong{color:var(--ink)}.ring{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:conic-gradient(var(--blue) var(--progress),#c8d9ef 0)}.ring:after{content:"";height:19px;width:19px;border-radius:50%;background:#eaf3ff}
+.subhead{gap:16px;margin:32px 0 14px}.subhead h2,.medium{font-size:1.63rem;letter-spacing:-.04em;font-weight:650}.search{gap:10px;background:white;border:1px solid #d5deea;border-radius:11px;padding:0 13px;width:min(380px,100%);height:44px;color:#657792;box-shadow:var(--shadow)}
+.search:focus-within{border-color:#6898ee;box-shadow:0 0 0 3px #dceaff}.search input{width:100%;border:0;background:transparent;outline:0;min-width:0;color:var(--ink);font-size:1rem}.search input::placeholder{color:#697a91}.search input::-webkit-search-cancel-button{display:none}.kbd{font-size:.875rem;line-height:22px;text-align:center;border-radius:5px;border:1px solid var(--line);min-width:22px;background:#f8fafc}.tabs{display:flex;align-items:stretch;gap:28px;border-bottom:1px solid var(--line);overflow:auto;scrollbar-width:none}.tab{display:flex;align-items:center;white-space:nowrap;gap:8px;padding:12px 1px 14px;font-weight:590;font-size:.98rem;color:#556780;border-bottom:3px solid transparent}.tab.on,.tab:hover{color:var(--blue)}.tab.on{border-color:var(--blue)}.tab.on .qty{background:#e1ebff;color:var(--blue)}
+.top{gap:14px;margin:20px 0}.row,.tags{gap:9px}.tags{flex-wrap:wrap}.chip,.sel{font-size:.91rem;min-height:39px;border:1px solid #d7e0ec;background:#fff;gap:8px;padding:8px 14px;border-radius:100px;font-weight:520;white-space:nowrap}.chip.on{background:#18345b;border-color:#18345b;color:white}.flag{width:21px;height:14px;box-shadow:0 0 0 1px #142c491e;border-radius:2px;overflow:hidden}.sel{position:relative;border-radius:10px;display:inline-flex;max-width:100%;padding:0 12px}.sel select{appearance:none;-webkit-appearance:none;background:transparent;border:none;height:38px;padding:0 36px 0 38px;margin:0 -12px;width:calc(100% + 24px);z-index:1}.sel svg{position:absolute}.sel svg:last-child{right:12px}.sel:focus-within{outline:2px solid #6699fa}.sel select:focus{outline:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tile,.box,.empty,.study,.pair,.hypo{border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);background:white}
+.tile{display:flex;flex-direction:column;position:relative;padding:22px 23px 17px;transition:box-shadow .16s,border-color .16s,transform .16s;min-height:240px}
+.tile:hover{border-color:#a9bfdf;box-shadow:0 6px 20px #173a7110;transform:translateY(-2px)}
+.tile h3{margin:15px 0 3px;letter-spacing:-.027em;font-size:1.32rem;line-height:1.27}.open{display:block;text-align:left;letter-spacing:inherit;font-weight:660;overflow-wrap:anywhere}.open:after{content:"";position:absolute;inset:0;border-radius:16px}.open:focus-visible{outline:0}.open:focus-visible:after{outline:3px solid var(--blue)}
+.tile p,.panel p,.pair p,.study p,.hypo p{line-height:1.55}.tile p{margin:13px 0 19px;color:#42556d}.region{display:inline-flex;width:fit-content;gap:7px;border-radius:6px;font-size:.83rem;font-weight:600;line-height:1.28;color:#2451a3;padding:6px 9px;background:#eaf2ff}.region.jp{color:#a63649;background:#fff0f2}.region .flag{width:18px;height:12px}.mark,.icon{width:36px;height:36px;justify-content:center;border-radius:9px;color:#687b95}.mark{position:relative;z-index:1;margin:-5px -7px -5px 0}.mark.on{color:var(--blue)}.mark.on svg{fill:#c2d8ff}.meta{color:var(--muted);font-size:.9rem;gap:7px;line-height:1.4}.tilefoot{border-top:1px solid #e7ebf3;margin-top:auto;padding-top:14px;font-size:.875rem;color:var(--muted);gap:10px}.tilefoot .row{color:var(--blue);font-weight:550;gap:6px}.quiet{color:var(--muted);font-size:.91rem}.soft{color:#845627}.link,.textbtn,.back{font-weight:600;color:var(--blue);font-size:.94rem;gap:7px}.link:hover,.textbtn:hover{text-decoration:underline}.empty{padding:42px 25px;text-align:center;grid-column:1/-1}.empty h2{font-size:1.8rem}.empty p{color:var(--muted);margin:12px auto 22px;max-width:36em}.hint{margin:18px 0;color:var(--muted);font-size:.96rem}
+footer.wrap{display:flex;flex-wrap:wrap;gap:10px;margin-top:45px;padding:26px 0 37px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}footer .link{font-weight:500;color:var(--muted);font-size:inherit}
+dialog{border:none;margin:0 0 0 auto;max-width:100vw;width:566px;height:100vh;height:100dvh;max-height:none;padding:0;color:var(--ink);background:white;overscroll-behavior:contain}
+dialog::backdrop{background:#0b1c3e66;backdrop-filter:blur(2px)}body:has(dialog[open]){overflow:hidden}.bar{position:sticky;top:0;padding:16px 27px;background:#fff;border-bottom:1px solid var(--line);z-index:3;gap:12px}.bar .mark{margin:0}.bar>.row{margin-left:auto}.bar .icon{color:var(--ink);background:var(--paper)}
+.panel{padding:28px 32px 60px}.panel h2{font-size:2.05rem;margin:16px 0 8px}.panel h3,.hypo h3{font-size:1.1rem;letter-spacing:-.015em;margin:24px 0 7px}.panel .meta{margin:0 0 17px;display:block}.panel p+p{margin-top:12px}.panel p{color:#324760}.notice,.example,.answer{background:#eef5ff;padding:16px 18px;font-size:.96rem;color:#113f80;margin:18px 0;border-radius:11px}.notice{background:#fff4db;color:#76501a}.example b,.answer b{display:block;margin-bottom:5px}.choices,.slinks{display:grid;gap:9px;margin:13px 0 21px}.slink{background:white;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left;line-height:1.4;font-weight:580}.slink span{display:block;color:var(--blue);font-size:.88rem;margin-bottom:3px}.slink:hover,.answerbtn:hover:not(:disabled){background:#f4f8ff;border-color:#9db6e0}.source{border-top:1px solid var(--line);padding-top:20px;display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.pageh{margin:8px 0 24px}.pageh h1{font-size:2.55rem}.pageh p{color:var(--muted);margin-top:9px}.dual{display:grid;grid-template-columns:225px minmax(0,1fr);gap:32px;margin-top:32px}.topics{display:flex;flex-direction:column;gap:5px}.topics button{text-align:left;font-weight:540;padding:13px 15px;border-radius:10px}.topics button.on{background:#dfebff;color:#1547a6}.topics button:hover:not(.on){background:#edf1f7}.dual h2{font-size:1.85rem;margin:4px 0 22px}.split{display:grid;grid-template-columns:1fr 1fr;gap:17px}.pair,.hypo{padding:24px}.pair .region{font-size:.95rem}.pair p,.hypo p{margin:15px 0 0}.pair{display:flex;flex-direction:column}.pair .slinks{margin:auto 0 0;padding-top:18px}.pair .slink{font-size:.92rem;background:var(--paper);padding:10px}.pair .slink span{font-size:.82rem}.hypo{margin-top:18px}.hypo h3{margin:0}.hypo .btn{margin-top:16px}.hypo .example{margin-bottom:0}
+.narrow{max-width:820px;margin:auto}.study{padding:clamp(20px,4vw,47px)}.study h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:27px 0 28px;line-height:1.22}.study .row{flex-wrap:wrap}.study p{margin-bottom:18px}.track{height:6px;border-radius:8px;background:#e6edf7;margin:17px 0 26px;overflow:hidden}.track div{height:100%;background:#2860bc}.study .primary{min-width:165px}.choices{gap:12px}.answerbtn{display:flex;align-items:center;gap:12px;border:1px solid #cad7e9;padding:15px;border-radius:11px;text-align:left;line-height:1.4}.answerbtn b{border-radius:7px;padding:4px 10px;background:#edf2fa;font-size:.95rem}.answerbtn.ok,.answer.ok{border-color:#86c4aa;background:#ecfaf4;color:var(--green)}.answerbtn.bad,.answer.bad{background:#fff2f3;border-color:#e7adb4;color:#8f2f37}.answerbtn:disabled{opacity:1;cursor:default}.answer .link{margin-top:12px;display:block}.deckopts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.deckopts .btn{min-height:40px;padding:7px 12px}.chip.small{background:var(--paper)}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#122c50;color:white;font-size:.95rem;padding:11px 18px;white-space:nowrap;border-radius:12px;opacity:0;pointer-events:none;transition:all .16s;z-index:8}.toast.show{opacity:1;transform:translate(-50%,0)}.result{font:normal 3.3rem var(--serif);color:var(--blue)}.meta+.quiet{margin-top:12px}
+@media(min-width:1001px) and (max-width:1240px){.hero .scene{right:-2%;height:auto;width:57%}.hero p{max-width:385px}.hero h1{font-size:4vw}.hero{padding-block:26px;min-height:222px}}
+@media(max-width:1000px){.wrap{width:93%}.hero{min-height:210px;padding-block:25px}.hero p{max-width:350px;margin:10px 0 18px}.hero .scene{width:57%;height:auto;right:-3%}.hero h1{font-size:4.15vw}.hero .row{gap:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{gap:17px}.nav button,.saved{font-size:.9rem;gap:5px}.brand{font-size:1.42rem}.dual{grid-template-columns:1fr;gap:20px}.topics{flex-direction:row;flex-wrap:wrap}.topics button{border:1px solid var(--line);font-size:.93rem;padding:9px 13px}.tabs{gap:20px}.tab{font-size:.94rem}.tab>svg{display:none}}
+@media(max-width:800px){.head{flex-wrap:wrap;gap:0;min-height:auto;padding-top:13px}.nav{order:3;justify-content:space-around;flex-basis:100%;gap:8px;margin-top:5px}.nav button{padding:13px 1px;min-height:48px}.saved{height:37px}.hero .scene{width:55%;right:-6%}.hero .count{display:none}.hero p{max-width:315px;font-size:.98rem}.tab{font-size:.94rem}.hero{min-height:194px}.chip,.sel{font-size:.88rem}.tile{padding:18px}.tags{gap:6px}.subhead{margin:24px 0 10px}main{padding-top:20px}}
+@media(max-width:670px){.wrap{width:calc(100% - 32px)}.grid,.split{grid-template-columns:1fr;gap:13px}.hero{display:block;padding:21px 20px 0;border-radius:16px}.hero h1{font-size:clamp(1.56rem,6.65vw,2.25rem)}.hero p{margin:7px 0 14px;max-width:92%;font-size:.97rem}.hero .scene{width:107%;position:relative;bottom:0;right:auto;margin:-22px -20px 0 auto;max-width:490px}.hero .btn{font-size:.9rem;padding:10px 14px;min-height:40px}.subhead{align-items:flex-start;flex-direction:column;gap:12px}.search{width:100%}.subhead h2{font-size:1.42rem}.tabs{gap:17px}.tab{font-size:.9rem;padding:9px 0 11px;gap:5px}.tabs .qty{display:none}.kbd{display:none}.top{align-items:flex-start;flex-wrap:wrap;gap:12px;margin:15px 0}.chip{padding:8px 11px;min-height:37px}.sel{min-height:37px}.sel select{height:36px}.tile{min-height:0}.tile h3{margin-top:14px}.tile p{margin:9px 0 15px}.panel{padding:22px 20px 45px}.bar{padding:12px 19px}.pageh h1{font-size:2.1rem}.pageh{margin-bottom:20px}.topics button{padding:9px 10px;font-size:.88rem}.dual{margin-top:18px}.dual h2{font-size:1.62rem}.study h2{margin:20px 0}.pair,.hypo{padding:18px}.study .row.space{gap:13px}.btn{padding:10px 14px}.nav button{font-size:.87rem;flex-direction:column;gap:5px;padding:9px 2px 11px}.nav button>svg{width:19px;height:19px}.nav{justify-content:space-between;margin-top:8px}.saved{font-size:.86rem;padding:0 10px}.count{font-size:.85rem}footer.wrap{margin-top:28px}.hero .row{position:relative}.hero .scene{pointer-events:none}.deckopts .sel{max-width:100%}}
+@media(max-width:395px){.chip{padding:7px 9px;gap:5px;font-size:.81rem}.chip .flag{width:18px;height:12px}.hero h1{font-size:1.58rem}.tabs{gap:13px}.tab{font-size:.86rem}.brand{font-size:1.34rem}.hero p{max-width:100%}.nav button{font-size:.82rem}.tags{gap:5px}.hero .scene{margin-top:-10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.panel .chip{white-space:normal;text-align:left}.panel .meta,.panel h2,.tile .meta,.tilefoot span,.slink{overflow-wrap:anywhere}.tilefoot>span:last-child{text-align:right}.hero .scene{pointer-events:none}.tile .tags{column-gap:5px}.topics button.on{font-weight:620}.nav button.on{font-weight:650}.hero p{max-width:480px}
+@media(min-width:1001px) and (max-width:1240px){.hero p{max-width:385px}}
+@media(max-width:1000px){.hero p{max-width:350px}}
+@media(max-width:800px){.hero p{max-width:310px}}
+@media(max-width:530px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.tab{justify-content:space-between;padding:10px 4px;font-size:.88rem}.tabs .qty{display:inline-grid}.tab:first-child:nth-last-child(5){grid-column:span 2}.hero .scene{margin-top:-10px}.hero p{max-width:100%}.hero .btn{font-size:.875rem}.tile .region{font-size:.8rem}}
+@media(max-width:360px){.tabs .qty{display:none}.chip{padding-inline:7px}.flag{width:16px;height:auto}}
+
+</style>
+</head>
+<body><a class="skip" href="#main">Przejdź do treści</a>
+<header><div class="wrap head" id="header"></div></header>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer class="wrap"><span>Materiały do nauki · 16 grudnia 2026</span><button data-a="about" class="link">O źródłach i postępach</button></footer>
+<dialog id="detail" aria-labelledby="dtitle"></dialog><div class="toast" id="toast" role="status"></div>
+<script>
+const topics=['Podstawy','Nadzór człowieka','Ryzyko','Przejrzystość','Dane osobowe','Odpowiedzialność','Procedura','Kompetencje'];
+const eu='https://eur-lex.europa.eu/eli/',jp='https://laws.e-gov.go.jp/law/',meti='https://www.meti.go.jp/shingikai/mono_info_service/';
+const docs=[
+['ai','eu','AI Act','Rozporządzenie (UE) 2024/1689','Rozporządzenie','Klasyfikacja ryzyka, zakazane praktyki i obowiązki związane ze stosowaniem AI.',eu+'reg/2024/1689/2026-07-27/pol','Akt w sprawie sztucznej inteligencji','Tekst skonsolidowany z 27 lipca 2026 r. Wymogi stosuje się etapami. Przy systemach wysokiego ryzyka zacznij od art. 6, 111 i 113.',[eu+'reg/2026/1744/oj/pol','Nowelizacja 2026/1744']],
+['ja','jp','Japońska ustawa o AI','Ustawa nr 53 z 2025 r.','Ustawa','Rozwój i wykorzystanie AI, rola państwa oraz współpraca przedsiębiorców.',jp+'507AC0000000053','人工知能関連技術の研究開発及び活用の推進に関する法律','Ustawa o wspieraniu badań, rozwoju i wykorzystania technologii związanych z AI. W całości obowiązuje od 1 września 2025 r. Wiąże prawnie, choć wiele przepisów określa zadania państwa.', ['https://www8.cao.go.jp/cstp/ai/ai_act/ai_act.html','Informacja rządu Japonii']],
+['gd','eu','RODO','Rozporządzenie (UE) 2016/679','Rozporządzenie','Ochrona danych osobowych, profilowanie i decyzje podejmowane automatycznie.',eu+'reg/2016/679/oj/pol','Ogólne rozporządzenie o ochronie danych','Stosowane od 25 maja 2018 r. Obejmuje także przetwarzanie danych bez AI. Art. 22 ma własne przesłanki, niezależne od klasyfikacji ryzyka w AI Act.'],
+['ap','jp','APPI','Ustawa nr 57 z 2003 r.','Ustawa','Zasady korzystania z danych osobowych i prawa osoby, której dotyczą dane.',jp+'415AC0000000057','個人情報の保護に関する法律 · Kojin jōhō no hogo ni kansuru hōritsu','Przepisy na kartach dotyczą przedsiębiorców. 17 lipca 2026 r. ogłoszono nowelizację. Większość zmian ma wejść w życie w terminie określonym rozporządzeniem w ciągu dwóch lat. Sprawdź datę właściwą dla sprawy.', ['https://www.ppc.go.jp/personalinfo/legal/r8kaiseihogohou/','Informacja PPC o nowelizacji']],
+['pl','eu','Praca platformowa','Dyrektywa (UE) 2024/2831','Dyrektywa','Zarządzanie algorytmiczne, decyzje o kontach i prawo do weryfikacji.',eu+'dir/2024/2831/oj/pol','Dyrektywa w sprawie poprawy warunków pracy za pośrednictwem platform','Termin transpozycji upłynął 2 grudnia 2026 r. (art. 29). Karty opisują wymogi dyrektywy. W konkretnej sprawie trzeba sprawdzić wdrożenie w danym państwie.'],
+['me','jp','Odpowiedzialność za AI','METI · wersja 1.0 · 9.04.2026','Przewodnik','Jak odróżnić wsparcie osądu od powierzenia zadania agentowi AI?',meti+'ai_utilization_civil/pdf/20260409_1.pdf','AI利活用における民事責任の解釈適用に関する手引き','Przewodnik interpretacyjny Ministerstwa Gospodarki, Handlu i Przemysłu (METI). Omawia możliwe kierunki oceny odpowiedzialności cywilnej. Przykłady nie rozstrzygają o odpowiedzialności w konkretnej sprawie.',[meti+'ai_utilization_civil/20260409_guideline.html','Strona publikacji METI']],
+['ch','eu','Karta praw podstawowych','Karta UE · art. 41','Prawo pierwotne','Dobra administracja, prawo do wysłuchania i uzasadnienie decyzji.',eu+'treaty/char_2016/art_41/oj/pol','Karta praw podstawowych Unii Europejskiej','Kartę omawiamy w zakresie art. 41. Ten przepis jest adresowany do instytucji, organów i jednostek organizacyjnych Unii.'],
+['ad','jp','Procedura administracyjna','Ustawa nr 88 z 1993 r.','Ustawa','Kiedy organ ma podać przyczyny odmowy lub niekorzystnego rozstrzygnięcia?',jp+'405AC0000000088','行政手続法 · Gyōsei tetsuzuki-hō','Ogólna ustawa o postępowaniu administracyjnym. Zakres stosowania i wyłączenia należy sprawdzić m.in. w art. 3 i 4. Przepisy szczególne mogą przewidywać inny tryb.'],
+['gu','jp','Wytyczne AI dla biznesu','MIC i METI · wersja 1.2 · 2026','Wytyczne','Dobre praktyki w zakresie kontroli, przejrzystości i zapobiegania stronniczości.',meti+'ai_shakai_jisso/pdf/20260331_12.pdf','AI事業者ガイドライン · AI Guidelines for Business','Niewiążące zalecenia japońskich ministerstw MIC i METI. Część 2.C zawiera wspólne zasady dla różnych uczestników cyklu życia AI. Odesłania prowadzą do wersji angielskiej.',[meti+'ai_shakai_jisso/20260331_report.html','Wersja japońska i załączniki']],
+['cc','jp','Kodeks cywilny','Ustawa nr 89 z 1896 r.','Kodeks','Podstawy odpowiedzialności za szkodę i niewykonanie zobowiązania.',jp+'129AC0000000089','民法 · Minpō','Przepisy ogólne wykorzystywane również przy ocenie szkód związanych z AI. Trzeba ustalić własne zachowanie i obowiązki każdej osoby lub organizacji.']
+].map(([id,z,name,no,type,desc,url,full,info,more])=>({id,z,name,no,type,desc,url,full,info,more,kind:'doc'}));
+const D=Object.fromEntries(docs.map(x=>[x.id,x]));
+const rules=[
+['a14','ai','Art. 14',1,'Nadzór człowieka','Co musi móc zrobić osoba nadzorująca system wysokiego ryzyka?','System trzeba zaprojektować tak, aby osoby fizyczne mogły skutecznie go nadzorować. Odpowiednio do ryzyka powinny rozumieć ograniczenia, dostrzegać błędy i nadmierne zaufanie do AI, interpretować wynik, pominąć go lub odwrócić oraz móc bezpiecznie zatrzymać działanie.','Rekruter widzi negatywną ocenę. Sprawdź, czy może ją zakwestionować i poprowadzić rekrutację inaczej.'],
+['m22','me','Część 2.2',1,'Wsparcie czy zastąpienie osądu?','Jak METI rozróżnia dwie funkcje AI?','W modelu pomocniczym człowiek sam ocenia wynik. W modelu opartym na poleganiu na AI system ma przejąć określone zadanie lub osąd. Analiza uwzględnia m.in. konieczność i racjonalność powierzenia zadania, ograniczenia prawne oraz ryzyko dla innych.','O tym, czy wolno polegać na wyniku, nie przesądza nazwa „asystent”. Porównaj treść zadania z rzeczywistym wykorzystaniem rekomendacji.',20],
+['g22','gd','Art. 22 ust. 1–2',1,'Decyzja wyłącznie automatyczna','Kiedy wchodzi w grę art. 22 ust. 1 RODO?','Gdy indywidualna decyzja opiera się wyłącznie na automatycznym przetwarzaniu danych osobowych i wywołuje skutki prawne lub podobnie istotnie wpływa na osobę. Wyjątki dotyczą niezbędności dla zawarcia lub wykonania umowy, upoważnienia prawnego z zabezpieczeniami albo wyraźnej zgody. Ust. 4 ogranicza wykorzystanie danych szczególnych kategorii.','Sam algorytm układający playlistę zwykle nie spełnia progu istotności. Automatyczna odmowa kredytu wymaga już takiej analizy.'],
+['p10','pl','Art. 10 ust. 5',1,'Decyzja zastrzeżona dla człowieka','Czy można automatycznie zamknąć konto kuriera platformy, a potem dać mu odwołanie?','Dyrektywa wymaga decyzji człowieka przy ograniczeniu, zawieszeniu lub rozwiązaniu stosunku umownego, ograniczeniu, zawieszeniu lub usunięciu konta osoby wykonującej pracę przez platformę oraz przy równoważnej szkodzie.','Wykrycie anomalii można oddzielić od decyzji o zawieszeniu. Późniejsze odwołanie samo nie spełnia wymogu dotyczącego autora decyzji.'],
+['m43','me','Część 4.3',5,'Agent AI w obsłudze klienta','Co badać, gdy agent sam wybiera narzędzia i popełnia błąd?','W przykładzie 7 METI rozważa m.in. projekt i prowadzenie procesu, dobór systemu, przekazanie trudnych spraw człowiekowi oraz reagowanie na błędy. Przy uzasadnionym poleganiu na AI środek ciężkości oceny staranności może przejść na organizację pracy.','Agent mylnie obiecał dofinansowanie kursu. Sprawdź dostępne mu źródła, ścieżkę eskalacji i reakcję firmy na wcześniejsze pomyłki.',70],
+['a3','ai','Art. 3 pkt 1',0,'Definicja systemu AI','Które cechy systemu AI wskazuje unijny prawodawca?','To system maszynowy działający z różnym stopniem autonomii. Dla celów wyraźnych lub dorozumianych wnioskuje z danych wejściowych, jak generować np. prognozy, treści, zalecenia lub decyzje wpływające na otoczenie. Po wdrożeniu może się adaptować.','System o zamrożonych parametrach także może spełniać definicję. Zdolność do dalszej adaptacji jest fakultatywna.'],
+['a4','ai','Art. 4 ust. 1',7,'Kompetencje w zakresie AI','Czy art. 4 wymaga od każdego pracownika takiego samego certyfikatu?','Dostawcy i podmioty stosujące mają wspierać rozwijanie kompetencji personelu i innych osób obsługujących lub używających AI w ich imieniu. Uwzględniają wiedzę, doświadczenie, kontekst oraz osoby, wobec których stosuje się AI. Przepis nie wymaga zagwarantowania określonego poziomu kompetencji każdej osoby.','Innego przygotowania potrzebuje pracownik oceniający wnioski kredytowe, innego osoba porządkująca materiały promocyjne.'],
+['a5','ai','Art. 5 ust. 1 lit. f',2,'Rozpoznawanie emocji','Gdzie obowiązuje szczególny zakaz wnioskowania o emocjach?','AI Act zakazuje wprowadzania do obrotu, oddawania do użytku w tym celu lub stosowania AI do wnioskowania o emocjach w miejscu pracy i instytucjach edukacyjnych. Przewidziano wyjątek dla względów medycznych lub bezpieczeństwa. Zobacz także definicję w art. 3 pkt 39.','Analiza mimiki podczas lekcji w celu przypisania uczniom emocji wymaga w pierwszej kolejności zbadania zakazu.'],
+['a6','ai','Art. 6 i zał. I, III',2,'Wysokie ryzyko','Jakie dwie drogi prowadzą do klasyfikacji wysokiego ryzyka?','Ust. 1 dotyczy wskazanych produktów lub ich elementów bezpieczeństwa przy wymaganej ocenie zgodności przez stronę trzecią. Ust. 2 odsyła do zastosowań z załącznika III. Odstępstwo z ust. 3 wymaga oceny braku znaczącego ryzyka i spełnienia warunków. Nie obejmuje profilowania osób fizycznych przez system z załącznika III.','Filtrowanie zgłoszeń kandydatów figuruje w pkt 4 załącznika III. Określ przeznaczenie systemu i sprawdź warunki odstępstwa.'],
+['a12','ai','Art. 12 i art. 26 ust. 6',3,'Rejestrowanie zdarzeń','Kto zapewnia rejestrowanie i jak długo zachowuje się logi?','System wysokiego ryzyka ma umożliwiać automatyczne rejestrowanie zdarzeń przez cały okres działania. Podmiot stosujący przechowuje automatyczne logi pod swoją kontrolą odpowiednio do celu, co najmniej sześć miesięcy, chyba że inne właściwe przepisy stanowią inaczej.','Przy sporze o ocenę wniosku sprawdź, jakie zdarzenia rejestrowano i kto miał nad nimi kontrolę.'],
+['a26','ai','Art. 26 ust. 1–2',1,'Kto sprawuje nadzór?','Komu podmiot stosujący powierza nadzór nad systemem wysokiego ryzyka?','Powierza go osobom fizycznym dysponującym odpowiednimi kompetencjami, przeszkoleniem, uprawnieniami i wsparciem. Ma też podjąć środki techniczne i organizacyjne, aby używać systemu zgodnie z instrukcją.','Sprawdź, czy człowiek dyżurujący przy systemie ma dostęp do akt, czas na ocenę i prawo zmiany wyniku.'],
+['a50','ai','Art. 50 ust. 1 i 5',3,'Rozmowa z chatbotem','Kiedy użytkownik powinien wiedzieć, że rozmawia z AI?','Dostawca projektuje system do bezpośredniej interakcji tak, by osoba otrzymała tę informację najpóźniej przy pierwszej interakcji. Wyjątek dotyczy m.in. sytuacji, gdy jest to oczywiste dla dostatecznie poinformowanej, uważnej i ostrożnej osoby, z uwzględnieniem kontekstu.','Sprawdź, co widzi klient rozpoczynający czat z awatarem doradcy. Osobny wyjątek dotyczy określonych zastosowań w ściganiu przestępstw.'],
+['a50d','ai','Art. 50 ust. 2 i 4',3,'Deepfake i treści syntetyczne','Czym różni się oznaczanie techniczne od ujawnienia odbiorcy?','Dostawca systemu generującego syntetyczne treści ma zapewnić wykrywalne oznaczenia do odczytu maszynowego w granicach wykonalności technicznej. Podmiot stosujący ujawnia m.in. sztuczne pochodzenie deepfake’u. Przepis zawiera szczególne warunki i wyjątki, m.in. dla standardowej edycji oraz twórczości artystycznej.','W filmie satyrycznym sposób ujawnienia powinien uwzględniać odbiór dzieła. Nie przyjmuj, że satyra automatycznie zwalnia z każdego obowiązku.'],
+['a86','ai','Art. 86',6,'Wyjaśnienie decyzji','Czy art. 86 wymaga decyzji podjętej wyłącznie przez automat?','Nie. Chodzi o decyzję podmiotu stosującego na podstawie wyniku systemu wysokiego ryzyka z załącznika III z wyjątkiem pkt 2. Musi mieć skutek prawny lub podobnie istotny wpływ oceniany przez osobę jako niekorzystny dla jej zdrowia, bezpieczeństwa lub praw podstawowych. Wyjaśnienie obejmuje rolę AI i główne elementy decyzji.','Zbadaj ograniczenia z ust. 2 i to, czy podobne prawo zapewnia już inne prawo UE (ust. 3). Terminów z art. 113 lit. c nie przenoś automatycznie na rozdział IX.'],
+['a113','ai','Art. 113',0,'Kalendarz stosowania','Od kiedy stosuje się główne obowiązki dla systemów wysokiego ryzyka?','Po nowelizacji 2026/1744 rozdział III sekcje 1–3, poza art. 6 ust. 5, stosuje się od 2 grudnia 2027 r. dla art. 6 ust. 2 i załącznika III oraz od 2 sierpnia 2028 r. dla art. 6 ust. 1 i załącznika I. Ogólną datą stosowania pozostaje 2 sierpnia 2026 r.','Zakaz z art. 5 ust. 1 lit. f stosuje się już od 2 lutego 2025 r. Sprawdź też przepisy przejściowe z art. 111, zwłaszcza dla starszych systemów.'],
+['j2','ja','Art. 2',0,'Technologie związane z AI','Co definiuje japoński art. 2?','Definicja obejmuje technologie pozwalające sztucznie zastępować zdolności intelektualne człowieka w zakresie poznania, wnioskowania i osądu oraz technologie systemów przetwarzających w ten sposób dane wejściowe i wyprowadzających rezultat.','Porównuj zakres technologii z unijnym pojęciem systemu. Sam opis zdolności zastępowania osądu nie upoważnia do delegowania dowolnej decyzji.'],
+['j3','ja','Art. 3 ust. 4',3,'Przejrzystość procesu','Na jakim etapie japońska ustawa uwzględnia przejrzystość?','W świetle ryzyka m.in. wycieku danych, przestępstw i naruszeń praw autorskich ustawa przewiduje potrzebę środków zapewniających przejrzystość badań, rozwoju i wykorzystania technologii AI.','Przed wywiedzeniem indywidualnego roszczenia o wyjaśnienie konkretnej odmowy poszukaj odrębnej podstawy prawnej.'],
+['j7','ja','Art. 7',0,'Obowiązki przedsiębiorców','Czego art. 7 wymaga od przedsiębiorców wykorzystujących AI?','Przepis łączy dążenie do usprawniania działalności i tworzenia nowych gałęzi gospodarki z obowiązkiem współpracy przy realizacji działań państwa i samorządów.','Przy czytaniu rozdziel nakaz dołożenia starań od wyraźnego wymogu współpracy.'],
+['j13','ja','Art. 13',0,'Rola wytycznych','Kto ma zadbać o ramy właściwego korzystania z AI?','Państwo ma opracowywać wytyczne w duchu norm międzynarodowych i podejmować inne potrzebne działania na rzecz odpowiedniego prowadzenia badań, rozwoju oraz korzystania z AI.','Przepis ustawowy powierzający zadanie państwu sam przez się nie nadaje każdej wskazówce ministerstwa mocy ustawy.'],
+['j15','ja','Art. 14–15',7,'Kadry i edukacja','Do kogo japońskie przepisy kierują zadania edukacyjne?','Państwo ma współpracować m.in. z samorządami, instytucjami badawczymi i przedsiębiorcami przy kształceniu specjalistów oraz upowszechniać edukację, wiedzę i zainteresowanie AI.','Porównaj adresata tych przepisów z dostawcami i podmiotami stosującymi wymienionymi w art. 4 AI Act.'],
+['j16','ja','Art. 16',5,'Analiza naruszeń','Jak państwo ma reagować na przypadki naruszeń praw związane z AI?','Państwo ma gromadzić informacje, badać przypadki naruszeń praw i interesów wynikłych z niewłaściwych metod lub celów, rozważać środki zaradcze i przekazywać wskazówki, porady oraz informacje.','Odróżnij analizę incydentu przez państwo od pozwu poszkodowanego o odszkodowanie.'],
+['j18','ja','Art. 18–19',0,'Plan i koordynacja','Jak ustawa organizuje politykę AI?','Rząd uchwala podstawowy plan dotyczący AI. Przy gabinecie działa centrala strategii AI koordynująca kierunki działań.','Ocena obowiązków przedsiębiorcy wymaga zajrzenia także do innych przepisów, w tym art. 7.'],
+['g223','gd','Art. 22 ust. 3',1,'Interwencja i zakwestionowanie decyzji','Które wyjątki wiążą się z gwarancjami z ust. 3?','Przy niezbędności umownej i wyraźnej zgodzie administrator zapewnia co najmniej możliwość ludzkiej interwencji, przedstawienia własnego stanowiska i zakwestionowania decyzji. Przy podstawie ustawowej odpowiednie zabezpieczenia ma przewidzieć prawo.','Osoba, która wyraziła wyraźną zgodę na automatyczną ocenę, nadal może domagać się interwencji.'],
+['g4','gd','Art. 4 pkt 4',4,'Profilowanie osób','Czy każde profilowanie jest decyzją z art. 22?','Profilowanie polega na zautomatyzowanej ocenie pewnych cech osoby z użyciem jej danych, np. wiarygodności lub zachowania. Może istnieć bez późniejszej decyzji o istotnym skutku.','Model oblicza skłonność do zakupów. Najpierw ustal, w jakim celu wynik jest potem używany.'],
+['g15','gd','Art. 15 ust. 1 lit. h',3,'Informacje o zasadach działania','Jaką informację obejmuje dostęp do danych w kontekście decyzji automatycznych?','Co najmniej w przypadkach z art. 22 ust. 1 i 4 osoba może uzyskać istotne informacje o zasadach podejmowania decyzji, znaczeniu i przewidywanych konsekwencjach przetwarzania.','Użyteczna odpowiedź pomaga zrozumieć, które dane i mechanizmy doprowadziły do danego rezultatu. Zobacz sprawę C‑203/22.'],
+['p102','pl','Art. 10 ust. 1–2',1,'Nadzór nad platformą','Jakie warunki ma spełniać nadzór nad algorytmami platform?','Dyrektywa wymaga zasobów ludzkich, kompetencji i uprawnień, w tym do uchylania decyzji automatycznych. Ocenę wpływu decyzji przeprowadza się z udziałem przedstawicieli pracowników regularnie, co najmniej raz na dwa lata.','Pracownik zespołu kontroli powinien móc uchylić decyzję, którą ma weryfikować.'],
+['p11','pl','Art. 11',6,'Wyjaśnienie i weryfikacja','Kiedy platforma powinna odpowiedzieć na wniosek o weryfikację?','Wyjaśnienia decyzji podjętej lub wspieranej automatycznie powinny być dostępne bez zbędnej zwłoki. Odpowiedź na wniosek o weryfikację ma być pisemna i uzasadniona, bez zbędnej zwłoki, maksymalnie w dwa tygodnie od otrzymania wniosku. Ust. 5 wyłącza określonych użytkowników biznesowych.','Oddziel termin odpowiedzi na wniosek od terminu skorygowania decyzji naruszającej prawa.'],
+['ap17','ap','Art. 17–18',4,'Cel wykorzystania informacji','Czy dane zebrane w jednym celu można dowolnie przeznaczyć na trening AI?','Przedsiębiorca określa cel możliwie szczegółowo. Zmiana powinna pozostawać w racjonalnym związku z pierwotnym celem. Wyjście poza zakres potrzebny do realizacji celu co do zasady wymaga uprzedniej zgody, z wyjątkami ustawowymi.','Dane z reklamacji mają trafić do treningu. Porównaj cele, rodzaj danych i podstawę prawną przed zmianą wykorzystania.'],
+['ap19','ap','Art. 19',4,'Niewłaściwe wykorzystanie','Co ogranicza art. 19 APPI?','Przedsiębiorca nie może wykorzystywać informacji osobowych w sposób, który może sprzyjać bezprawnym lub niesprawiedliwym działaniom albo do nich prowadzić.','Sprawdź, kto korzysta z profilu klienta i jak ma go wykorzystać. To odrębne pytanie od progu automatyzacji.'],
+['ap27','ap','Art. 27',4,'Dane przekazane osobie trzeciej','Czy przesłanie danych do zewnętrznej usługi zawsze wymaga zgody?','Zasadą przy udostępnieniu danych osobowych osobie trzeciej jest uprzednia zgoda. Sprawdź wyjątki oraz ust. 5, w tym powierzenie w granicach koniecznych do realizacji celu. Dla zagranicy znaczenie ma także art. 28.','Oddziel przetwarzanie na zlecenie od wykorzystania danych przez usługodawcę do własnych celów.'],
+['ap33','ap','Art. 33–34',4,'Ujawnienie i korekta danych','Czy dostęp do danych oznacza prawo do pełnej logiki modelu?','APPI umożliwia żądanie ujawnienia określonych danych będących w dyspozycji przedsiębiorcy oraz korekty, uzupełnienia lub usunięcia informacji niezgodnych z faktami. Obowiązują warunki i wyjątki. Te przepisy same nie ustanawiają ogólnego prawa do kodu modelu.','Korekta błędnej kwoty zadłużenia jest innym roszczeniem niż wyjaśnienie sposobu ustalania punktacji.'],
+['ap35','ap','Art. 35',4,'Zaprzestanie użycia danych','Kiedy można żądać wstrzymania wykorzystania danych?','Ustawa wymienia odrębne przesłanki, m.in. naruszenie ograniczeń celu lub zakazu niewłaściwego użycia, wadliwe pozyskanie, a w określonych sytuacjach brak dalszej potrzeby lub ryzyko naruszenia praw i interesów osoby.','Wskaż konkretne naruszenie i oczekiwany środek. Brak akceptacji wyniku AI sam nie przesądza o usunięciu danych.'],
+['c41','ch','Art. 41 ust. 1–2',6,'Dobra administracja','Kto jest adresatem art. 41 Karty?','Instytucje, organy i jednostki organizacyjne UE mają działać bezstronnie, sprawiedliwie i w rozsądnym terminie. Prawo obejmuje wysłuchanie przed indywidualnym środkiem niekorzystnym, dostęp do akt z ograniczeniami i uzasadnienie decyzji.','Gdy organ Unii stosuje punktację, sprawdź, kiedy zainteresowany mógł przedstawić swoje racje. Dla organu krajowego osobno ustal podstawę.'],
+['ad8','ad','Art. 8',6,'Uzasadnienie odmowy','Kiedy organ powinien podać powód odmowy po złożeniu wniosku?','Co do zasady jednocześnie z odmową udzielenia żądanego zezwolenia itp. Przy jasnych kryteriach obiektywnych i oczywistym braku ich spełnienia widocznym z dokumentów uzasadnienie może być przedstawione na żądanie.','Odróżnij prosty brak wymaganego stażu od nieprzejrzystej oceny ryzyka. Przy pisemnej odmowie zasadą jest uzasadnienie na piśmie.'],
+['ad13','ad','Art. 13–14',6,'Niekorzystne rozstrzygnięcie','Co poprzedza wydanie niekorzystnego aktu i kiedy organ przedstawia powody?','Zależnie od kategorii sprawy organ zapewnia wysłuchanie lub możliwość złożenia wyjaśnień, z wyjątkami. Co do zasady powody przekazuje wraz z aktem. Pilna konieczność może uzasadniać późniejsze ich wskazanie na warunkach ustawy.','Przy cofnięciu zezwolenia sprawdź rodzaj wymaganej procedury, wyjątki i treść wyjaśnień przekazanych stronie.'],
+['gu3','gu','Cz. 2.C · zasada 3(2)',1,'Interwencja we właściwym momencie','Jak wytyczne łączą równe traktowanie z interwencją?','Zalecają rozważyć interwencję człowieka we właściwym czasie, aby zapobiegać niesprawiedliwym wynikom, oraz przeciwdziałać bezkrytycznej akceptacji rekomendacji systemu.','Oceniający może najpierw sprawdzić materiał samodzielnie, a dopiero później porównać wniosek z rekomendacją AI. To przykład wdrożenia zalecenia.',19],
+['gu6','gu','Cz. 2.C · zasada 6',3,'Przejrzystość i logi','Jak wytyczne wspierają późniejsze odtworzenie działania AI?','Zalecają w miarę możliwości dokumentowanie działania AI, m.in. danych wejściowych i wyjściowych, oraz dostosowanie informacji o celu, ograniczeniach i użyciu systemu do odbiorcy.','W procedurze reklamacyjnej pomocny jest zapis wersji systemu i przesłanek decyzji z uwzględnieniem zasad ochrony danych.',20],
+['cc415','cc','Art. 415',5,'Niewykonanie zobowiązania','Od czego zacząć analizę odpowiedzialności kontraktowej?','Ustal treść zobowiązania, brak należytego wykonania lub niemożliwość wykonania, szkodę i związek przyczynowy. Uwzględnij okoliczności, których w świetle źródła zobowiązania i zasad obrotu nie można przypisać dłużnikowi.','Klient miał otrzymać zweryfikowane zestawienie. Ustal, do czego zobowiązała się firma korzystająca z AI.'],
+['cc709','cc','Art. 709',5,'Odpowiedzialność deliktowa','Czy błędna odpowiedź AI sama przesądza o odpowiedzialności z art. 709?','Należy zbadać umyślność lub niedbalstwo, naruszenie cudzego prawa lub prawnie chronionego interesu, szkodę oraz związek przyczynowy.','Przy wadliwym scoringu określ, kto mógł zapobiec błędowi i jakie skutki przyniósł on konkretnej osobie.']
+].map(([id,doc,no,t,name,q,desc,ex,page])=>({id,doc,no,t,name,q,desc,ex,page,z:D[doc].z,kind:'rule'}));
+const R=Object.fromEntries(rules.map(x=>[x.id,x]));
+const cases=[
+['sch','SCHUFA Holding','C‑634/21 · 7.12.2023','Scoring może stanowić samodzielną decyzję w rozumieniu art. 22 RODO, jeśli od wyniku w decydującym stopniu zależy zawarcie, wykonanie lub zakończenie umowy przez podmiot trzeci.','Zbadaj rzeczywistą rolę punktacji u odbiorcy. Sam podział pracy między biuro informacji i bank nie wyłącza art. 22.','62021CJ0634',['g22','g4'],1],
+['dun','Dun & Bradstreet Austria','C‑203/22 · 27.02.2025','Informacje o zasadach automatycznej decyzji mają pozwalać zrozumieć, jak użyto danych tej osoby, i skutecznie zakwestionować wynik. Sam wzór matematyczny może być dla odbiorcy bezużyteczny.','Wyjaśnienie może pokazać, jak zmiana danych wpłynęłaby na wynik. Przy tajemnicy przedsiębiorstwa potrzebne jest wyważenie chronionych praw przez właściwy organ lub sąd.','62022CJ0203',['g15','g22'],3]
+].map(([id,name,no,desc,ex,celex,refs,t])=>({id,name,no,desc,ex,refs,t,z:'eu',kind:'case',url:'https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:'+celex}));
+const terms=[
+['System AI','AI system','System wnioskujący z danych wejściowych, jak wytworzyć wynik dla określonych celów.','a3 j2'],
+['Agent AI','AIエージェント · ē ai ējento','System, który realizując cel, może sam wybierać kolejne działania, narzędzia i źródła. To opis funkcji. Zakres obowiązków zależy od zastosowania.','m43 a3'],
+['Nadzór człowieka','Human oversight','Możliwość śledzenia działania AI, oceny wyniku i skutecznej ingerencji. Nadzór nad systemem i podjęcie konkretnej decyzji to dwie różne czynności.','a14 a26 gu3 p10'],
+['Błąd automatyzacji','Automation bias','Skłonność do nadmiernego polegania na sugestii automatu, nawet gdy dostępne dane przemawiają przeciw niej.','a14 gu3'],
+['AI wspomagająca','補助／支援型 · hojo / shien-gata','W typologii METI człowiek zachowuje obowiązek własnej oceny przy podejmowaniu decyzji.','m22'],
+['Poleganie na AI','依拠／代替型 · ikyo / daitai-gata','Model, w którym zakłada się oparcie działania na wyniku AI zastępującej daną czynność. Liczy się m.in. staranność przygotowania procesu.','m22 m43'],
+['Podmiot stosujący','Deployer','Podmiot korzystający z AI pod swoją kontrolą, z wyjątkiem osobistej działalności pozazawodowej. Trzeba odróżnić go od osoby, której dotyczy wynik.','a26 a14'],
+['Dostawca','Provider','Podmiot, który opracowuje lub zleca opracowanie systemu AI albo modelu ogólnego przeznaczenia i pod własną nazwą wprowadza go do obrotu lub oddaje system do użytku.','a3 a50'],
+['Wysokie ryzyko','High-risk AI','Kategoria prawna ustalana według przeznaczenia i przesłanek AI Act. Sama złożoność modelu o niej nie przesądza.','a6 a113'],
+['Profilowanie','Profiling','Zautomatyzowana ocena określonych cech osoby na podstawie jej danych.','g4 g22'],
+['Scoring','Ocena punktowa','Wynik określający np. prawdopodobieństwo spłaty zobowiązania. Znaczenie prawne zależy m.in. od roli wyniku w decyzji.','g22 a6'],
+['Przejrzystość','透明性 · tōmeisei','Informacje pozwalające ustalić, że użyto AI, w jakim celu i w jaki sposób. Zakres zależy od przepisu i adresata.','j3 gu6 a50'],
+['Prawo do wyjaśnienia','Right to explanation','Uprawnienie o różnych podstawach i zakresach. Rozdziel dostęp do danych, wyjaśnienie roli AI oraz przyczyny rozstrzygnięcia.','a86 g15 ap33 ad8'],
+['Soft law','Prawo miękkie','Niewiążące wskazówki i standardy postępowania. Mogą pomóc w interpretacji staranności lub zaprojektowaniu kontroli.','gu3 m43 j13'],
+['Sprawiedliwość proceduralna','Procedural fairness','Ocena tego, czy strona mogła przedstawić argumenty, poznać powody i podważyć rozstrzygnięcie. Zakres gwarancji wynika z konkretnej procedury.','c41 ad13 p11'],
+['Interwencja człowieka','Human intervention','Możliwość poddania wyniku realnej ocenie osoby mającej kompetencje do działania. Może mieć inny moment niż wymóg ludzkiego autorstwa decyzji.','g223 p10 gu3'],
+['Informacje osobowe','個人情報 · kojin jōhō','W APPI punktem wyjścia są informacje odnoszące się do żyjącej osoby dającej się zidentyfikować, w tym przez proste zestawienie z innymi informacjami, lub zawierające określony kod identyfikacyjny.','ap17 ap33'],
+['Obowiązek staranności','注意義務 · chūi gimu','Wymagany w danych okolicznościach standard postępowania. Przy agencie AI może dotyczyć kontroli procesu przed działaniem i po wykryciu błędu.','cc709 m43'],
+['Deepfake','Treść syntetyczna','Obraz, dźwięk lub wideo wytworzone albo zmienione przez AI, przypominające istniejące osoby, obiekty, miejsca, podmioty lub zdarzenia i myląco sprawiające wrażenie autentycznych.','a50d'],
+['Kompetencje w zakresie AI','AI literacy','Umiejętności i wiedza potrzebne, aby świadomie posługiwać się AI i rozpoznawać związane z nią możliwości, ryzyka oraz szkody.','a4 j15']
+].map(([name,no,desc,a],i)=>{let refs=a.split(' ');return {id:'t'+i,name,no,desc,refs,zones:[...new Set(refs.map(k=>R[k].z))],kind:'term',t:R[refs[0]].t}});
+const data=[...docs,...rules,...terms,...cases],all=Object.fromEntries(data.map(x=>[x.id,x]));
+const delay=['a6','a14','a12','a26'];
+const related=id=>rules.filter(r=>r.doc===id);
+const soft=d=>['me','gu'].includes(d);
+function getUrl(x){
+ if(!x.doc)return x.url;
+ let url=D[x.doc].url;
+ if(x.page)return url+'#page='+x.page;
+ const num=x.no.match(/^Art[.] (\d+)/)?.[1];
+ if(!num||x.doc==='ch')return url;
+ return url+(x.z==='eu'?'#art_':'#Mp-At_')+num;
+}
+const ref=id=>D[R[id].doc].name+' · '+R[id].no;
+const pairs=[
+['Ludzki osąd','Kiedy ostatnie słowo należy do człowieka?','Przy ograniczeniu konta osoby pracującej przez platformę dyrektywa wymaga decyzji człowieka. Odrębnie AI Act przewiduje nadzór nad systemami wysokiego ryzyka, a RODO reguluje pewne decyzje wyłącznie automatyczne.','p10 a14 g22','METI rozróżnia wsparcie osądu i powierzenie AI określonej czynności. Bada się, czy poleganie na AI jest dopuszczalne i rozsądne. Wytyczne biznesowe zalecają interwencję w odpowiednim czasie.','m22 gu3','Platforma automatycznie blokuje konto kuriera. Pracownik ma 48 godzin na ewentualne cofnięcie blokady. Czy zapewniono decyzję człowieka?','Według art. 10 ust. 5 dyrektywy decyzję o blokadzie musi podjąć człowiek. Późniejsza kontrola to inny etap. W Japonii z samej typologii METI nie wynika odpowiedź o legalności blokady. Sprawdź przepisy sektorowe, umowę i staranność organizacji procesu.'],
+['Agent AI','Kto kontroluje działania agenta?','Najpierw ustal zadanie i role. Samodzielne korzystanie z narzędzi nie przesądza o wysokim ryzyku. Dla interakcji z klientem istotne może być ujawnienie użycia AI.','a3 a6 a50','METI na przykładzie agenta obsługi klienta wskazuje na projekt procesu, dobór narzędzi, przekazanie sprawy człowiekowi oraz reagowanie na błędne wyniki. Odpowiedzialność ocenia się według właściwej podstawy prawnej.','m43 cc415 cc709','Agent sam potwierdza zwrot 20 000 zł, choć pracownik mógł zatwierdzić tylko 2000 zł. Co ustalisz najpierw?','Oddziel skuteczność oświadczenia od odpowiedzialności za szkodę. Zbadaj zakres uprawnień, limity narzędzia i możliwość zatrzymania czynności. Samo oznaczenie chatbota jako AI nie rozstrzyga skuteczności zwrotu.'],
+['Scoring','Czy punktacja kredytowa jest decyzją?','W sprawie SCHUFA TSUE podkreślił, jak wiele zależy od faktycznej roli punktacji. AI Act osobno wymienia ocenę zdolności kredytowej osób fizycznych w załączniku III pkt 5 lit. b, z wyjątkiem wykrywania oszustw finansowych.','g22 sch a6','APPI reguluje m.in. cel użycia informacji, sposoby niedopuszczalnego wykorzystania oraz dostęp i korektę. Te przepisy nie odtwarzają wprost testu wyłącznie automatycznej decyzji z art. 22 RODO.','ap17 ap19 ap33','Bank odmawia kredytu każdemu poniżej progu. Doradca zatwierdza wynik jednym kliknięciem. Co jest istotne?','Ustal, czy doradca znał okoliczności i mógł faktycznie zmienić wynik. Osobno zbadaj, czy dane były poprawne. Każde z tych pytań może prowadzić do innego środka ochrony.'],
+['Wyjaśnienia','Jakich informacji można żądać?','Rozróżnij dostęp do informacji o przetwarzaniu z RODO, wyjaśnienie roli AI i głównych elementów decyzji z AI Act oraz wyjaśnienia od platformy. Każde uprawnienie ma własny zakres.','g15 dun a86 p11','APPI pozwala w określonych granicach żądać dostępu do danych i ich korekty. Ustawa o AI wyznacza kierunek przejrzystości, a wytyczne rekomendują rejestrowanie informacji pomocnych w ocenie zdarzenia.','ap33 j3 gu6','Osoba dostała wyłącznie tabelę ze współczynnikami modelu. Czy to wystarczy?','W zakresie objętym wyrokiem Dun & Bradstreet informacja musi być zrozumiała dla tej osoby. Sama tabela może nie pokazać, jak użyto jej danych. W Japonii rozpocznij od identyfikacji konkretnego uprawnienia.'],
+['Administracja','Czy strona może przedstawić swoje racje?','Art. 41 Karty obejmuje m.in. wysłuchanie i uzasadnienie działania administracji Unii. Dla organu państwa członkowskiego trzeba ustalić właściwe źródła gwarancji.','c41','Japońska ustawa rozdziela odmowę uwzględnienia wniosku i niekorzystne rozstrzygnięcie. Tryb zależy od kategorii sprawy oraz ustawowych wyjątków.','ad8 ad13','Model sugeruje cofnięcie zezwolenia. Urząd powtarza w piśmie wyłącznie wynik punktowy. Czego brakuje do oceny?','Ustal właściwy organ, etap i podstawę prawną. Sprawdź możliwość wypowiedzenia się strony oraz to, czy wyjaśniono powody. Sam log techniczny nie odpowiada jeszcze na argumenty zainteresowanego.'],
+['Kompetencje','Kto odpowiada za przygotowanie ludzi?','Art. 4 AI Act zobowiązuje dostawców i podmioty stosujące do wspierania kompetencji osób pracujących z AI w ich imieniu. Liczą się konkretne zadania i kontekst.','a4 a26','Art. 14 i 15 japońskiej ustawy o AI określają zadania państwa w dziedzinie kadr i edukacji. Wytyczne podpowiadają także, jak przeciwdziałać nadmiernemu zaufaniu do wyników.','j15 gu3','Firma kupiła pracownikom jeden kurs. Czy to zamyka temat kompetencji?','Sprawdź, czy treść kursu odpowiada ryzyku i rolom konkretnych osób. Oddziel prawne obowiązki organizacji od publicznych zadań edukacyjnych.'],
+['Moc prawna','Jak czytać ustawę i wytyczne razem?','Rozporządzenie wiąże bezpośrednio w zakresie i terminach stosowania. Dyrektywa określa rezultat dla państw członkowskich, dlatego w praktyce istotne są przepisy wdrażające.','a113 p10','Ustawa o AI nakłada m.in. obowiązek współpracy i przewiduje działania państwa. Ministerialne wytyczne pomagają organizować pracę. Kodeks cywilny określa przesłanki odpowiedzialności.','j7 j13 gu3 cc709','Autor raportu pisze, że Japonia reguluje AI wyłącznie za pomocą dobrowolnych zaleceń. Jak to sprawdzić?','Wskaż obowiązek współpracy w art. 7 ustawy nr 53, następnie przeanalizuj właściwe przepisy APPI i kodeksu cywilnego. Każdemu źródłu przypisz adresata i rodzaj powinności.']
+];
+const quizzes=[
+['a50','Kiedy co do zasady należy poinformować rozmówcę, że rozmawia z systemem AI?','Najpóźniej przy pierwszej interakcji','Przy zamknięciu konta','Dopiero po złożeniu reklamacji','Art. 50 ust. 1 i 5 uwzględnia m.in. wyjątek, gdy charakter interakcji jest oczywisty w danym kontekście.'],
+['ap17','Co sprawdzić przed zmianą celu wykorzystania danych w świetle APPI?','Związek z celem pierwotnym i podstawę dalszego użycia','Wyłącznie liczbę rekordów','Tylko koszt treningu','Istotne są granice dopuszczalnej zmiany celu oraz to, czy potrzebna jest zgoda.'],
+['a6','Czy wszystkie modele generatywne są automatycznie systemami wysokiego ryzyka?','Nie, zbadaj system i jego przeznaczenie','Tak, jeśli model ma ponad miliard parametrów','Tak, jeśli generuje dowolny tekst','Zbadaj przesłanki art. 6 i odpowiednie załączniki. Sam rozmiar modelu nie rozstrzyga tej klasyfikacji.'],
+['j15','Komu art. 15 japońskiej ustawy o AI powierza zadanie upowszechniania edukacji o AI?','Państwu','Każdej osobie używającej chatbota','Wyłącznie producentom modeli','Przepis stanowi element publicznej polityki edukacyjnej.'],
+['j2','Co jest przedmiotem definicji w art. 2 japońskiej ustawy o AI?','Technologie związane z AI','Wyłącznie modele językowe','Wszystkie zautomatyzowane decyzje administracyjne','Definicja obejmuje technologie zastępujące m.in. ludzkie wnioskowanie oraz technologie odpowiednich systemów przetwarzania informacji.'],
+['p10','Które źródło zastrzega dla człowieka decyzję o zawieszeniu konta kuriera platformy?','Art. 10 ust. 5 dyrektywy 2024/2831','Art. 14 AI Act','Art. 22 ust. 3 RODO','Dyrektywa wskazuje, kto podejmuje decyzję. Prawo do późniejszej interwencji jest odrębną gwarancją.'],
+['a14','Co najlepiej ilustruje skuteczny nadzór przewidziany w art. 14 AI Act?','Możliwość zrozumienia i odrzucenia wyniku','Obowiązkowy podpis pod każdym wynikiem','Dostęp wyłącznie do miesięcznej statystyki','Dla nadzoru liczą się możliwości działania, które trzeba dostosować do ryzyka.'],
+['a113','Która data dotyczy zasadniczo sekcji 1–3 rozdziału III AI Act dla załącznika III po nowelizacji, z wyjątkiem art. 6 ust. 5?','2 grudnia 2027 r.','2 sierpnia 2026 r.','2 sierpnia 2028 r.','Dla systemów z art. 6 ust. 1 i załącznika I wyznaczono inny termin.'],
+['a4','Na czym polega wymóg kompetencji z art. 4 AI Act?','Wsparcie rozwoju kompetencji odpowiednio do kontekstu','Jednakowy certyfikat dla każdego użytkownika','Wyłącznie szkolenie programistów','Przepis obejmuje różne role i nie ustanawia gwarantowanego poziomu każdego pracownika.'],
+['j7','Które stwierdzenie o japońskiej ustawie o AI jest trafne?','Łączy starania przedsiębiorców z wymogiem współpracy','To w całości niewiążąca rekomendacja','To odpowiednik art. 22 RODO','Art. 7 różnicuje charakter powinności.'],
+['m43','Agent myli się w sprawie świadczenia. Co w modelu polegania na AI zaleca badać METI?','Sposób zaprojektowania i prowadzenia procesu','Jedynie wersję modelu w dniu zdarzenia','Wyłącznie podpis użytkownika pod regulaminem','Ważne mogą być przekazanie sprawy człowiekowi oraz poprawki po wcześniejszych błędach.'],
+['g22','Co jest konieczne dla zastosowania zasady z art. 22 ust. 1 RODO?','Wyłączna automatyzacja i prawny lub podobnie istotny skutek','Dowolne profilowanie osoby','Użycie generatywnego modelu językowego','Samo użycie AI lub profilowanie nie wystarcza. Przeanalizuj następnie wyjątki.'],
+['g223','Do których podstaw z art. 22 ust. 2 wprost odwołuje się ust. 3?','Niezbędność umowna i wyraźna zgoda','Wyłącznie przepis krajowy','Każdy uzasadniony interes administratora','Ust. 3 odsyła do lit. a oraz c. Lit. b wymaga ochrony przewidzianej w prawie.'],
+['sch','Co było istotne w sprawie SCHUFA?','Jak silnie wynik determinuje decyzję odbiorcy','Samo umieszczenie danych w chmurze','Czy biuro kredytowe podpisało umowę kredytu','Wynik wyliczony przez zewnętrzne biuro może w praktyce przesądzać o decyzji.'],
+['dun','Co według TSUE może nie wystarczyć do zrozumienia zautomatyzowanej oceny?','Przekazanie samej skomplikowanej formuły','Objaśnienie użycia konkretnych danych','Przystępny opis zasad i ich zastosowania','Wyjaśnienie powinno umożliwić osobie zrozumienie wyniku i jego zakwestionowanie.'],
+['ap33','Które żądanie najbliżej odpowiada art. 34 APPI?','Korekta niezgodnej z faktami kwoty zobowiązania','Wydanie kodu źródłowego każdej aplikacji','Powszechny zakaz profilowania','Przepis dotyczy korekty określonych danych niezgodnych z faktami.'],
+['gu3','Jaki charakter mają AI Guidelines for Business wydane przez MIC i METI?','Niewiążące wskazówki dobrej praktyki','Kodeks postępowania sądowego','Ustawa parlamentu','Odróżniaj je od japońskiej ustawy o AI i przepisów APPI.'],
+['ad8','Który przepis omawia w Japonii powody odmowy udzielenia zezwolenia na wniosek?','Art. 8 ustawy o procedurze administracyjnej','Art. 709 kodeksu cywilnego','Art. 13 ustawy o AI','Odmowę na wniosek odróżnia się od niekorzystnego aktu, np. cofnięcia uprawnienia.'],
+['cc709','Co należy do analizy na gruncie art. 709 japońskiego kodeksu cywilnego?','Niedbalstwo lub umyślność oraz związek szkody z naruszeniem','Sama błędna prognoza','Samo wykorzystanie komercyjnego modelu','Ocena deliktowa wymaga także wskazania naruszonego prawa lub chronionego interesu.'],
+['a86','Co odróżnia art. 86 AI Act od art. 22 ust. 1 RODO?','Art. 86 nie wymaga wyłącznie automatycznej decyzji','Art. 86 dotyczy każdej usługi internetowej','Art. 86 daje zawsze dostęp do kodu','Znaczenie mają rodzaj systemu, rola wyniku i wpływ na osobę.'],
+['j16','Na czym skupia się art. 16 japońskiej ustawy o AI?','Badaniu incydentów i działaniach państwa','Automatycznym wypłacaniu odszkodowań','Licencjonowaniu każdego chatbota','Badanie incydentu nie zastępuje indywidualnej oceny szkody.'],
+['a5','Czy można używać AI do wnioskowania o emocjach uczniów z ich mimiki dla oceny zaangażowania na lekcji?','Takie zastosowanie objęte jest zakazem','Tak, jeśli model ma wysoką skuteczność','Tak, wystarczy opinia wychowawcy','Szczególne wyjątki dotyczą celów medycznych i bezpieczeństwa.'],
+['p11','Jaki jest maksymalny termin udzielenia odpowiedzi na wniosek o weryfikację według art. 11 ust. 2 dyrektywy platformowej?','Dwa tygodnie od otrzymania wniosku','Dwa miesiące od blokady','Rok od wyjaśnienia','Platforma powinna zareagować bez zbędnej zwłoki i odpowiednio uzasadnić pisemną odpowiedź.']
+];
+
+</script><script>
+const multi=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const star=multi(10,i=>{let a=i*Math.PI/5;return Math.sin(a)*(i%2?.51:1.28)+','+(-Math.cos(a)*(i%2?.51:1.28))});
+const euro=(flag=false)=>multi(12,i=>{let a=i*Math.PI/6;return '<polygon fill="#ffda50" points="'+star+'" transform="translate('+(18+8*Math.sin(a))+' '+(12-8*Math.cos(a))+')"/>'});
+const flag=z=>z==='eu'?'<svg class="flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#1847ad"/>'+euro()+'</svg>':'<svg class="flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="white"/><circle r="7" cx="18" cy="12" fill="#d33550"/></svg>';
+function scene(){
+let seed=140;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+function tree(x,y,w,c){
+return '<g fill="'+c+'" transform="translate('+x+' '+y+') scale('+w+')"><path d="M-2 0Q-3 -18 0 -32L2 0M0 -9L-19 -17L0 -12L12 -28Z"/>'+multi(15,i=>{let a=rand()*2-1,h=rand()*28+8;return '<ellipse cx="'+(a*(41-h)*.68)+'" cy="-'+h+'" rx="'+(rand()*10+6)+'" ry="'+(rand()*5+3)+'"/>'})+'</g>'}
+const blue='#24486f',deep='#142f55',lite='#97b9dc',cream='#f8fcff',dark='#346295';
+return `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="scene" viewBox="0 0 720 280">
+<defs><linearGradient id="fade"><stop stop-color="#eaf3ff"/><stop offset="1" stop-color="#eaf3ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#a7cae6"/><stop offset="1" stop-color="#ddebfa"/></linearGradient>
+<linearGradient id="fuji" x2=".3" y2="1"><stop stop-color="#5080b6"/><stop offset="1" stop-color="#b3d2ee"/></linearGradient>
+<clipPath id="peak"><path d="M170 203Q314 164 389 75L404 76L420 74L432 78Q506 164 646 210H170Z"/></clipPath></defs>
+<circle cx="548" cy="94" r="63" fill="#ed5b55"/>
+<g fill="#fff" opacity=".8"><path d="M51 83h296l-104 -7q-25 -23 -54 -14q-35 -20 -73 8ZM245 48h198l-86 -5q-26 -21 -63 -2ZM494 89h211l-23 -7q-24 -20 -44 -7q-30 -29 -69 -6q-22 -8 -39 7Z"/><path d="M403 121H650L493 114Z"/></g>
+<g clip-path="url(#peak)"><path fill="url(#fuji)" d="M143 66h556v158H143z"/><path fill="#4776ac" opacity=".64" d="M416 74l-19 73 18 -42 4 27 3 -22 31 68 -15 -63 82 100 79 -16L425 70Z"/>
+${multi(76,i=>{let x=380+rand()*65,y=88+rand()*18,w=(x-410)*4+(rand()-.5)*36;return `<path d="M${x} ${y}l${w} ${rand()*90+20} -${rand()*12} -3Z" opacity="${.13+rand()*.21}" fill="${i%2?cream:dark}"/>`})}
+<path fill="${cream}" d="M326 67h148l19 66 -39 -25 16 24 -38 -32 14 29 -21 -31 2 18 -13 -26 -10 28 1 -21 -30 47 17 -45 -37 39 15 -28 -52 35Z"/></g>
+<path fill="#a2c6e7" d="M0 204l88 -66 66 40 122 -27 52 16 58 -15 34 12 70 -18 16 9 44 -10 33 12 70 -17 67 8v77H0Z"/>
+${multi(80,i=>tree(i*10,198+Math.sin(i/4)*9,.25+rand()*.5,'#79a3cc'))}
+<path fill="#729ac4" d="M50 209q181 -31 365 -19t309 -11v49H50z"/>
+<path fill="url(#sea)" d="M0 210h720v70H0Z"/>
+${multi(145,i=>`<path stroke="${i%2?cream:'#6997c5'}" stroke-width="${rand()*1+.5}" opacity=".72" d="M${rand()*720} ${211+rand()*69}h${rand()*55+8}"/>`)}
+<path d="M442 212L505 199 568 204 642 171 720 159V240H557Z" fill="#416d9a"/>
+${multi(19,i=>tree(492+i*15,210-Math.max(0,i-8)*4,.42+rand()*.73,dark))}
+<g transform="translate(602 0)"><path d="M-1 75L0 6 2 75Z" fill="${deep}"/>
+${multi(8,i=>`<ellipse cy="${20+4*i}" rx="${2+i*.45}" ry="1.7" fill="${deep}"/>`)}
+${multi(5,i=>{let w=41+i*5,y=49+i*29;return `<g transform="translate(0 ${y})"><path fill="${blue}" d="M${-w*.56} 17h${w*1.12}v30H${-w*.56}Z"/>
+<path fill="#f3c1a0" d="M${-w*.5} 28h${w}v13H${-w*.5}Z"/>
+${multi(7,k=>`<path d="M${(k-3)*w/6} 25v15" stroke="${deep}" stroke-width="3"/>`)}
+<path d="M${-w*.69} 37h${1.38*w}v3H${-w*.69}Z" fill="${deep}"/>
+<path fill="${deep}" d="M0 -3Q${w*.74} 24 ${w} 16L${w-7} 23H${-w+7}l-7 -7Q${-w*.74} 24 0 -3Z"/>
+<path d="M${-w+7} 23H${w-7}l-6 4H${-w+13}Z" fill="#ae4538"/>
+<path d="M${-w} 16q${w*.25} 6 ${w} -19 Q${w*.72} 22 ${w} 16" stroke="#4874a0" fill="none" stroke-width="1.5"/></g>`})}
+</g>
+<g transform="translate(124 0)">
+<path d="M46 111V34" stroke="#2b4d7b" stroke-width="2.5"/><circle cx="46" cy="33" r="3" fill="#315986"/>
+<path d="M47 36c31 -9 48 10 76 1v39c-32 9 -49 -8 -76 -2Z" fill="#1548b1"/>
+<g transform="translate(49 35) scale(1.9 1.8) rotate(4 17 10)">${euro()}</g>
+<path d="M19 141h185v85H19Z" fill="${dark}"/><path fill="${blue}" d="M73 135h114v84H73z"/>
+<path d="M1 139l96 -45 112 31V143Z" fill="#618eba"/>
+<path fill="${blue}" d="M0 138l96 -47 102 47v9H0Z"/>
+<path fill="#c6def1" d="M7 138l89 -43 91 43Z"/><path fill="${dark}" d="M26 134l70 -34 72 34Z"/>
+<path fill="#9abedc" d="M39 132l57 -28 58 28Z"/>
+<path fill="#f4fbff" d="M2 139h200v5H2zm8 10h183v5H10Z"/>
+${multi(8,i=>`<g transform="translate(${13+i*23.2},0)"><path fill="${cream}" d="M0 154h16v6h-3l1 51h2v5H-1v-5h2l1 -51h-2Z"/><path fill="#92b6d7" d="M9 160h5v51H9Z"/><path stroke-width="1" stroke="#7899be" d="M4 162v47m3 -47v47M0 157H16M0 212H16"/></g>`)}
+<path fill="#c2dbf0" stroke="${blue}" stroke-width="1.3" d="M5 216h188v5H5Zm-5 5h200v5H0Z"/></g>
+${multi(14,i=>tree(26+i*7,229,.5+rand()*1.05,blue))}
+${multi(9,i=>tree(317+i*9,227-(i%3)*3,.45+rand()*.5,i%2?blue:dark))}
+<path fill="${deep}" d="M0 222h341l69 8 -140 2 -101 11L0 256Z"/>
+<path fill="#39618d" d="M82 220h207l32 7H0Z"/>
+<path fill="${deep}" d="M720 212H539l-33 10h70l69 16 75 17Z"/>
+${multi(13,i=>tree(553+i*15,225+i*3,.5+i*.12+rand()*.6,i%2?deep:blue))}
+${multi(18,i=>tree(i*14,289+rand()*23,.44+rand()*1.5,deep))}
+<path d="M0 285L155 260 316 283M720 285H533L720 236" fill="${deep}"/>
+<g fill="none" stroke="${blue}" stroke-width="1.8" stroke-linecap="round">${[[296,93],[320,76],[336,89],[484,56]].map(([x,y])=>`<path d="M${x} ${y}q6 0 9 4q2 -5 9 -6"/>`).join('')}</g>
+<path d="M0 0h158v280H0Z" fill="url(#fade)"/></svg>`
+}
+
+</script><script>
+'use strict';
+const paths={
+book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14',
+scale:'M12 4v16M7 21h10M4 7l16-3M5 7l-4 8h8L5 7m-4 8q4 5 8 0M19 4l-4 8h8l-4-8m-4 8q4 5 8 0',
+cards:'M4 8h13a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM6 5h14a2 2 0 0 1 2 2v9M9 2h10',
+quiz:'M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6v5H9zM8 14l3 3 5-6',
+save:'M6 3h12q1 0 1 2v16l-7-5-7 5V5q0-2 1-2Z',search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5.5 5.5',
+doc:'M6 2h8l5 5v13c0 1-1 2-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM14 2v6h5M8 12h7M8 16h6',
+filter:'M3 7h3m5 0h10M6 5h5v4H6zM3 17h10m5 0h3m-8-2h5v4h-5z',down:'M6 9l6 6 6-6',
+close:'M6 6l12 12M18 6L6 18',ok:'M4 12l5 5 11-11',stack:'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',term:'M4 20L11 4h2l7 16M7 14h10',
+shuffle:'M3 6h2q3 0 6 6t6 6h4M3 18h2q2 0 4-3M13 8q2-2 4-2h4M18 3l3 3-3 3M18 15l3 3-3 3',repeat:'M3 11a9 9 0 1 1 3 8M3 4v7h7',globe:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3q-8 9 0 18 8-9 0-18Z',eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',gavel:'M4 21l10-10M9 6l4-4 9 9-4 4zM2 22h8M8 7l6-6M17 16l6-6'};
+function ic(k,n=20){return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+const logo='<svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path fill="#12396f" d="M1 8Q12 6 19 14V37Q11 31 1 32Z"/><path fill="#2360d0" d="M39 8Q29 7 21 14V37Q29 31 39 32Z"/><path d="M6 3Q13 4 18 9" fill="none" stroke="#2863c0" stroke-width="2.6"/><circle cx="26" cy="5.6" r="4.8" fill="#e45454"/></svg>';
+const $=s=>document.querySelector(s),root=$('#main'),dlg=$('#detail'),navs=[['lib','book','Biblioteka'],['compare','scale','Porównania'],['flash','cards','Fiszki'],['quiz','quiz','Quiz']],zone={eu:'Unia Europejska',jp:'Japonia'},tabnames={doc:'Akty i wytyczne',rule:'Przepisy',term:'Pojęcia',case:'Orzeczenia'},tabico={doc:'book',rule:'doc',term:'term',case:'gavel'};
+let storageOK=true;const get=(k,def)=>{try{return JSON.parse(localStorage.getItem('lex-jp-v1-'+k))??def}catch{storageOK=false;return def}},set=(k,v)=>{try{localStorage.setItem('lex-jp-v1-'+k,JSON.stringify(v))}catch{storageOK=false}};
+const saved=new Set(get('saved',[]).filter(k=>all[k])),known=new Set(get('known',[]).filter(k=>R[k]));
+let best=get('best',0),attempts=get('tries',0),page='lib',cat='doc',country='',topi='',query='',pair=0,detail=[],timer,focusOrigin;
+const sceneHTML=scene();
+const act=(a,id='')=>'data-a="'+a+'" data-id="'+id+'"';
+const btn=(a,t,id='',cls='btn')=>'<button class="'+cls+'" '+act(a,id)+'>'+t+'</button>';
+const primary=(a,t,id='')=>btn(a,t,id,'btn primary');
+const link=(a,t,id='')=>btn(a,t,id,'link');
+const region=z=>'<span class="region '+z+'">'+flag(z)+zone[z]+'</span>';
+const regions=x=>'<div class="tags">'+(x.zones||[x.z]).map(region).join('')+'</div>';
+function mark(id){let y=saved.has(id),label=y?'Usuń z zapisanych':'Zapisz';return '<button class="mark '+(y?'on':'')+'" '+act('save',id)+' aria-pressed="'+y+'" title="'+label+'" aria-label="'+label+' – '+all[id].name+'">'+ic('save',21)+'</button>'}
+const shuffle=ls=>{let a=[...ls];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const normalize=s=>String(s).toLowerCase().replaceAll('ł','l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u3000-\u9fff]+/g,' ').trim();
+const topicList=topics.map((t,i)=>[i,t]);
+function select(name,placeholder,items,value,icon='filter'){
+return '<label class="sel">'+ic(icon,17)+'<select aria-label="'+placeholder+'" data-filter="'+name+'">'+[['',placeholder],...items].map(([k,v])=>'<option value="'+k+'" '+(String(k)===String(value)?'selected':'')+'>'+v+'</option>').join('')+'</select>'+ic('down',16)+'</label>'}
+function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;$('#toast').classList.add('show');timer=setTimeout(()=>$('#toast').classList.remove('show'),2100)}
+function head(){
+$('#header').innerHTML=btn('home',logo+'<span>Prawo <span>AI</span></span>','','brand')+'<nav class="nav" aria-label="Główne sekcje">'+navs.map(([k,i,t])=>'<button '+act('go',k)+(page===k?' class="on" aria-current="page"':'')+'>'+ic(i)+t+'</button>').join('')+'</nav>'+btn('go',ic('save',18)+'Zapisane <span class="qty">'+saved.size+'</span>','saved','saved '+(page==='saved'?'on':''));
+}
+const safe=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function pageh(h,p){return '<div class="pageh"><h1>'+h+'</h1><p>'+p+'</p></div>'}
+function library(){
+const saveView=page==='saved';
+root.innerHTML=(saveView?pageh('Zapisane','Twoje zakładki w tej przeglądarce.'):'<section class="hero"><div><h1>Prawo AI w UE i Japonii</h1><p>Poznaj przepisy, porównaj oba systemy i sprawdź swoją wiedzę.</p><div class="row">'+primary('go',ic('cards')+(known.size?'Wróć do fiszek':'Rozpocznij naukę'),'flash')+'<span class="count"><span class="ring" style="--progress:'+100*known.size/rules.length+'%"></span><span>Opanowane fiszki <strong>'+known.size+' / '+rules.length+'</strong></span></span></div></div>'+sceneHTML+'</section>')+
+'<div class="subhead"><h2>'+(saveView?'Materiały':'Biblioteka')+'</h2><label class="search">'+ic('search',21)+'<input type="search" autocomplete="off" id="search" aria-label="Szukaj w bibliotece" placeholder="Szukaj w bibliotece…" value="'+safe(query)+'"><span id="sx"></span></label></div><div class="tabs" id="tabs"></div><div class="top" id="filters"></div><div id="result" aria-live="polite"></div>';
+results();
+}
+const flds=x=>[x.name,x.no,x.full,x.type,x.desc,x.q,x.ex,x.info,x.z&&zone[x.z],x.doc&&D[x.doc].name,x.doc&&D[x.doc].no,x.doc&&D[x.doc].full,x.kind==='case'&&'TSUE Trybunał Sprawiedliwości',x.z==='eu'&&'UE',x.z==='jp'&&'JP',x.t!==undefined&&topics[x.t],x.refs?.map(ref).join(' '),x.kind==='doc'&&related(x.id).map(a=>a.name).join(' '),x.kind==='rule'&&x.no.includes('Art.')?'artykuł':''].filter(Boolean).join(' ');
+const indexes=Object.fromEntries(data.map(x=>[x.id,normalize(flds(x))]));
+function tile(x){
+let n=related(x.id).length,isDoc=x.kind==='doc',isRule=x.kind==='rule';
+let meta=isRule?D[x.doc].name+' · '+x.no:x.no;
+let left=isDoc?ic('doc',17)+n+(soft(x.id)?' omówienia':n===1?' przepis':n<5?' przepisy':' przepisów'):isRule?ic('book',17)+'Omówienie':x.kind==='case'?ic('gavel',17)+'Wyrok TSUE':ic('stack',17)+'Powiązania · '+x.refs.length;
+let right=isDoc?x.type:isRule?(soft(x.doc)?'Materiał niewiążący':delay.includes(x.id)?'Odroczone stosowanie':topics[x.t]):x.kind==='case'?topics[x.t]:'Pojęcie';
+return '<article class="tile"><div class="row space">'+regions(x)+mark(x.id)+'</div><h3>'+btn('open',x.name,x.id,'open')+'</h3><div class="meta">'+meta+'</div><p>'+(isRule?x.q:x.desc)+'</p><div class="tilefoot"><span class="row">'+left+'</span><span>'+right+'</span></div></article>'
+}
+function results(){
+let isSaved=page==='saved',words=normalize(query).split(' ').filter(Boolean);
+let items=data.filter(x=>(!isSaved||saved.has(x.id))&&(!country||(x.zones||[x.z]).includes(country))&&(topi===''||(x.kind==='doc'?related(x.id).some(r=>r.t==topi):x.t==topi))&&words.every(w=>indexes[x.id].includes(w)));
+let tabs=words.length||isSaved?{any:'Wszystkie',...tabnames}:tabnames;
+if(!tabs[cat])cat='doc';
+const match=k=>items.filter(x=>k==='any'||x.kind===k);
+let shown=match(cat);
+$('#sx').innerHTML=query?'<button aria-label="Wyczyść wyszukiwanie" class="icon" data-a="clear">'+ic('close',17)+'</button>':'<span class="kbd">/</span>';
+$('#tabs').innerHTML=Object.entries(tabs).map(([k,v])=>'<button aria-pressed="'+(k===cat)+'" class="tab '+(cat===k?'on':'')+'" '+act('tab',k)+'>'+ic(tabico[k]||'grid',18)+v+'<span class="qty">'+match(k).length+'</span></button>').join('');
+$('#filters').innerHTML='<div class="tags">'+[['','Wszystkie'],...Object.entries(zone)].map(([k,v])=>'<button aria-pressed="'+(country===k)+'" class="chip '+(country===k?'on':'')+'" '+act('country',k)+'>'+(k?flag(k):'')+v+'</button>').join('')+'</div>'+select('topic','Wszystkie tematy',topicList,topi);
+$('#result').innerHTML=(cat==='rule'?'<p class="hint">Przepisy w skrócie i osobno oznaczone fragmenty wytycznych. Otwórz kartę, aby sprawdzić przykład i źródło.</p>':'')+'<div class="grid">'+(shown.map(tile).join('')||(isSaved&&!saved.size?empty('Brak zakładek','Zaznacz ikonę zakładki na karcie w bibliotece.',primary('home','Przejdź do biblioteki')):empty('Brak wyników','Zmień temat, wpisz krótszą frazę lub sprawdź pozostałe kategorie.',primary('reset','Wyczyść filtry'))))+'</div>';
+}
+const empty=(h,p,b)=>'<div class="empty"><h2>'+h+'</h2><p>'+p+'</p>'+b+'</div>';
+const infoLinks=(ids,short=false)=>'<div class="slinks">'+ids.map(id=>{let x=all[id];return btn('open','<span>'+(x.doc?(short?D[x.doc].name+' · ':'')+x.no:x.no)+'</span>'+x.name,id,'slink')}).join('')+'</div>';
+function go(k){if(k==='lib'||k==='saved'){cat=k==='lib'?'doc':'any';topi=query=country=''}page=k;draw();window.scrollTo(0,0)}
+function draw(){head();if(page==='lib'||page==='saved')library();else if(page==='compare')compare();else if(page==='flash')flash();else quiz()}
+function outbound(url,label){return '<a target="_blank" rel="noopener noreferrer" class="btn" href="'+url+'">'+ic('globe',17)+label+'</a>'}
+const about='<h2 id="dtitle">O źródłach i postępach</h2><h3>Zakres</h3><p>Wybrane regulacje Unii Europejskiej i Japonii, orzeczenia TSUE oraz wytyczne. Materiał do samodzielnej nauki, sprawdzony 16 grudnia 2026 r. Bez automatycznych aktualizacji.</p><h3>Jak czytać karty</h3><p>Opisy to polskie omówienia. Numer przepisu wskazuje miejsce w źródle. Tłumaczenia japońskich terminów są pomocnicze. W sekcji przepisów wyróżniono też fragmenty niewiążących dokumentów. Przykłady służą nauce i nie stanowią porady prawnej.</p><h3>Twoje dane</h3><p>Zakładki, opanowane fiszki i wyniki quizów są przechowywane lokalnie w tej przeglądarce. Inne urządzenie lub kopia offline mają osobny postęp.</p>';
+function showDetail(id,back=false){
+ if(!dlg.open){detail=[];focusOrigin=document.activeElement}
+ if(!back)detail.push({id,y:0});
+ let x=all[id],s='';
+ if(!x)s=about;
+ else{
+ let d=D[x.doc]||x,rs=x.kind==='doc'?related(x.id).map(a=>a.id):x.refs;
+ s=regions(x)+'<h2 id="dtitle">'+x.name+'</h2><div class="meta">'+(x.doc?d.name+' · ':'')+x.no+'</div>';
+ if(x.kind==='doc')s+='<p>'+x.full+'</p><p>'+x.info+'</p>';
+ else {
+ if(x.doc)s+='<div class="quiet">'+(soft(x.doc)?'Materiał niewiążący · ':d.type+' · ')+link('open',d.name,d.id)+'</div>';
+ if(delay.includes(x.id))s+='<div class="notice"><b>Odroczone stosowanie</b><br>Co do zasady od 2 grudnia 2027 r. dla załącznika III i od 2 sierpnia 2028 r. dla załącznika I. Sprawdź art. 111 oraz '+link('open','art. 113 AI Act','a113')+'.</div>';
+ if(x.doc==='pl')s+='<div class="notice">Wymóg dyrektywy. Termin wdrożenia upłynął 2 grudnia 2026 r. Sprawdź przepisy krajowe.</div>';
+ if(x.doc==='ap')s+='<div class="example">Sprawdź zakres i terminy '+link('open','nowelizacji APPI z 2026 r.','ap')+'.</div>';
+ if(x.q)s+='<h3>'+x.q+'</h3>';
+ s+='<p>'+x.desc+'</p>';
+ if(x.ex)s+='<div class="example"><b>'+(x.kind==='case'?'Wniosek z orzeczenia':'Przykład')+'</b>'+x.ex+'</div>';
+ if(x.doc){let others=terms.filter(t=>t.refs.includes(id));if(others.length)s+='<h3>Powiązane pojęcia</h3><div class="tags">'+others.map(t=>btn('open',t.name,t.id,'chip')).join('')+'</div>';let cs=cases.filter(c=>c.refs.includes(id));if(cs.length)s+='<h3>Wyroki TSUE</h3>'+infoLinks(cs.map(c=>c.id))}
+ }
+ if(getUrl(x))s+='<div class="source">'+outbound(getUrl(x),x.kind==='case'?'Wyrok w EUR-Lex':x.z==='eu'?'Tekst w EUR-Lex':soft(d.id)?'Otwórz dokument PDF':'Tekst w e-Gov')+(d.more?outbound(...d.more):'')+'</div>';
+ if(rs)s+='<h3>'+(x.kind==='doc'?(soft(x.id)?'Omówione fragmenty':'Wybrane przepisy'):'Powiązane przepisy i źródła')+'</h3>'+infoLinks(rs,x.kind!=='doc');
+ }
+ dlg.innerHTML='<div class="bar">'+(detail.length>1?btn('back','Wróć','','back'):'<strong>'+(x?({doc:'Dokument',rule:soft(x.doc)?'Wytyczne':'Przepis',case:'Orzeczenie',term:'Pojęcie'}[x.kind]):'Prawo AI')+'</strong>')+'<div class="row">'+(x?mark(id):'')+'<button aria-label="Zamknij" class="icon" data-a="close">'+ic('close',23)+'</button></div></div><div class="panel">'+s+'</div>';
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=detail.at(-1).y;
+ dlg.querySelector('[data-a="close"]').focus({preventScroll:true});
+}
+dlg.addEventListener('close',()=>{if(focusOrigin?.isConnected)focusOrigin.focus({preventScroll:true})});
+dlg.addEventListener('click',e=>{if(e.target===dlg&&e.clientX<dlg.getBoundingClientRect().left)dlg.close()});
+function compare(){
+ const [label,title,left,lr,right,rr,c,answer]=pairs[pair];
+ const side=(zone,t,rs)=>'<section class="pair">'+region(zone)+'<p>'+t+'</p>'+infoLinks(rs.split(' '),true)+'</section>';
+ root.innerHTML=pageh('Porównania','Wybierz zagadnienie i przeanalizuj ten sam problem w dwóch porządkach prawnych.')+'<div class="dual"><div class="topics">'+pairs.map(([label],i)=>btn('pair',label,i,i===pair?'on':'')).join('')+'</div><div><h2>'+title+'</h2><div class="split">'+side('eu',left,lr)+side('jp',right,rr)+'</div><section class="hypo"><h3>Sprawdź się na przykładzie</h3><p>'+c+'</p>'+btn('reveal','Pokaż omówienie')+'<div class="example" hidden id="reveal">'+answer+'</div></section></div></div>';
+}
+
+</script><script>
+let fz='',ft='',mode='',deck=null,pos=0,flip=false,rate=0;
+function fresh(random=false){let pool=rules.filter(r=>(!fz||r.z===fz)&&(ft===''||r.t==ft)&&(!mode||(mode==='new'?!known.has(r.id):mode==='yes'?known.has(r.id):saved.has(r.id)||saved.has(r.doc)||[...saved].some(id=>all[id].refs?.includes(r.id)))));deck=random?shuffle(pool):pool;pos=rate=0;flip=false}
+const progress=(n,total)=>'<div class="track" role="progressbar" aria-label="Postęp sesji" aria-valuenow="'+n+'" aria-valuemin="0" aria-valuemax="'+total+'"><div style="width:'+100*n/total+'%"></div></div>';
+function flash(){
+ if(deck===null)fresh();
+ let h=pageh('Fiszki','Spróbuj odpowiedzieć z pamięci. Następnie odsłoń odpowiedź i oceń, czy ją znasz.')+'<div class="deckopts">'+select('fz','Oba regiony',Object.entries(zone),fz,'globe')+select('ft','Wszystkie tematy',topicList,ft)+select('mode','Wszystkie fiszki',[['new','Do nauki'],['yes','Opanowane'],['saved','Z zakładek']],mode,'cards')+btn('shuffle',ic('shuffle',17)+'Wymieszaj')+'</div>';
+ if(!deck.length)h+=empty('Brak fiszek w tym zestawie',mode==='saved'?'Zapisz w bibliotece wybrane materiały do nauki.':'Zmień kryteria albo wyświetl wszystkie fiszki.',primary('allcards','Wszystkie fiszki'));
+ else if(pos>=deck.length)h+=empty('Koniec zestawu','Opanowane w tej sesji: '+rate+' z '+deck.length+'. Łącznie znasz '+known.size+' z '+rules.length+' fiszek.','<div class="row" style="justify-content:center;flex-wrap:wrap">'+btn('again','Powtórz zestaw')+(rate<deck.length?primary('weak','Powtórz trudne'):primary('go','Przejdź do quizu','quiz'))+'</div>');
+ else {
+ let r=deck[pos];
+ h+='<section class="study"><div class="row space"><div class="row">'+region(r.z)+'<span class="quiet">'+(pos+1)+' z '+deck.length+'</span></div>'+mark(r.id)+'</div>'+progress(pos,deck.length)+'<div class="meta">'+ref(r.id)+(delay.includes(r.id)?' · Odroczone stosowanie':'')+(soft(r.doc)?' · Materiał niewiążący':'')+'</div><h2>'+r.q+'</h2>';
+ if(!flip)h+='<div class="row space">'+primary('flip',ic('eye')+'Pokaż odpowiedź')+'<span class="quiet">Opanowane łącznie · '+known.size+' / '+rules.length+'</span></div>';
+ else h+='<p>'+r.desc+'</p><div class="example">'+r.ex+'</div>'+link('open','Zobacz źródło i powiązania',r.id)+'<div class="row space" style="margin-top:24px">'+btn('rate',ic('repeat',18)+'Do powtórki','no')+primary('rate',ic('ok',18)+'Znam','yes')+'</div>';
+ h+='</section>'
+ }
+ root.innerHTML='<div class="narrow">'+h+'</div>';
+}
+let qs=null,step=0,selected=null,missed=[],options=[],score=0,qz='',qt='',finished=false;
+function pool(){return quizzes.filter(q=>(!qz||all[q[0]].z===qz)&&(qt===''||all[q[0]].t==qt))}
+function start(arr){qs=shuffle(arr).slice(0,5);step=score=0;selected=null;finished=false;missed=[];options=shuffle([0,1,2]);quiz()}
+function quiz(){
+ let h=pageh('Quiz','W każdej rundzie odpowiadasz na maksymalnie pięć pytań. Po każdej odpowiedzi poznasz uzasadnienie.');
+ if(!qs){
+ let n=pool().length;
+ h+='<div class="deckopts">'+select('qz','Oba regiony',Object.entries(zone),qz,'globe')+select('qt','Wszystkie tematy',topicList,qt)+'</div>';
+ h+='<section class="study"><div class="meta">'+ic('quiz')+' Pytania w puli · '+n+'</div><h2>'+(n?'Sprawdź swoją wiedzę':'Brak pytań dla tych filtrów')+'</h2><p>Ukończone rundy: '+attempts+' · Najlepszy wynik: '+(attempts?best+'%':'—')+'</p>'+(n?primary('start','Rozpocznij quiz'):btn('clearquiz','Wyczyść filtry'))+'</section>';
+ }else if(step===qs.length){
+ if(!finished){attempts++;best=Math.max(best,Math.round(score*100/qs.length));set('best',best);set('tries',attempts);finished=true}
+ h+='<section class="study"><div class="result">'+score+' / '+qs.length+'</div><h2>'+(missed.length?'Warto jeszcze powtórzyć':'Wszystkie odpowiedzi poprawne')+'</h2>'+(missed.length?infoLinks(missed.map(q=>q[0]),true):'<p>Możesz teraz wybrać kolejną rundę.</p>')+'<div class="row">'+(missed.length?btn('retry','Powtórz błędy'):'')+primary('newquiz','Nowa runda')+'</div></section>'
+ }else{
+ let [id,q,a,b,c,exp]=qs[step],ans=[a,b,c],done=selected!==null;
+ h+='<section class="study"><div class="row space"><b>Pytanie '+(step+1)+' z '+qs.length+'</b><span>Poprawne · '+score+'</span></div>'+progress(step+Number(done),qs.length)+'<h2>'+q+'</h2><div class="choices">'+options.map((num,i)=>'<button class="answerbtn '+(done?(!num?'ok':num===selected?'bad':''):'')+'" '+act('pick',num)+(done?' disabled':'')+'><b>'+'ABC'[i]+'</b>'+ans[num]+(done&&(!num||num===selected)?ic(!num?'ok':'close',17):'')+'</button>').join('')+'</div>';
+ if(done)h+='<div role="status" class="answer '+(!selected?'ok':'bad')+'"><b>'+(!selected?'Poprawna odpowiedź':'Poprawna odpowiedź to '+'ABC'[options.indexOf(0)])+'</b>'+exp+link('open','Otwórz omówienie',id)+'</div>'+primary('next',step===qs.length-1?'Zobacz wynik':'Następne pytanie');
+ h+='</section>';
+ }
+ root.innerHTML='<div class="narrow">'+h+'</div>'
+}
+function toStudy(){if(window.scrollY>100)window.scrollTo(0,0)}
+document.addEventListener('click',ev=>{
+ let b=ev.target.closest('[data-a]');if(!b)return;
+ let {a,id}=b.dataset;
+ switch(a){
+ case 'go':go(id);break;
+ case 'home':go('lib');break;
+ case 'about':showDetail('about');break;
+ case 'open':if(dlg.open)detail.at(-1).y=dlg.scrollTop;showDetail(id);break;
+ case 'back':detail.pop();showDetail(detail.at(-1).id,true);break;
+ case 'close':dlg.close();break;
+ case 'save':{
+ let adding=!saved.has(id);if(adding)saved.add(id);else saved.delete(id);set('saved',[...saved]);
+ head();document.querySelectorAll('.mark[data-id="'+id+'"]').forEach(el=>{el.outerHTML=mark(id)});
+ if(page==='saved')results();
+ if(!dlg.open)toast(!storageOK?'Zapis tylko do końca sesji':adding?'Dodano do zapisanych':'Usunięto z zapisanych');
+ else dlg.querySelector('.mark')?.focus({preventScroll:true});break}
+ case 'tab':cat=id;results();$('#tabs .on').scrollIntoView({block:'nearest',inline:'nearest'});break;
+ case 'country':country=id;results();break;
+ case 'clear':query='';cat=page==='lib'?'doc':'any';$('#search').value='';results();$('#search').focus();break;
+ case 'reset':country=query=topi='';cat=page==='lib'?'doc':'any';library();break;
+ case 'pair':pair=Number(id);compare();break;
+ case 'reveal':$('#reveal').hidden=!$('#reveal').hidden;b.textContent=$('#reveal').hidden?'Pokaż omówienie':'Ukryj omówienie';b.setAttribute('aria-expanded',!$('#reveal').hidden);break;
+ case 'allcards':fz=ft=mode='';fresh();flash();break;
+ case 'shuffle':fresh(true);flash();break;
+ case 'flip':flip=true;flash();break;
+ case 'rate':if(flip){let key=deck[pos].id;if(id==='yes'){known.add(key);rate++}else known.delete(key);set('known',[...known]);pos++;flip=false;flash();toStudy()}break;
+ case 'again':pos=rate=0;flip=false;flash();break;
+ case 'weak':deck=deck.filter(x=>!known.has(x.id));pos=rate=0;flip=false;flash();break;
+ case 'clearquiz':qz=qt='';quiz();break;
+ case 'start':start(pool());break;
+ case 'pick':if(selected===null){selected=Number(id);if(!selected)score++;else missed.push(qs[step]);quiz();root.querySelector('[data-a="next"]').focus({preventScroll:true})}break;
+ case 'next':if(selected!==null){step++;selected=null;options=shuffle([0,1,2]);quiz();toStudy()}break;
+ case 'newquiz':qs=null;quiz();break;
+ case 'retry':start(missed);toStudy();break;
+ }
+});
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;cat=query||page==='saved'?'any':'doc';results()}});
+document.addEventListener('change',e=>{let v=e.target.value;switch(e.target.dataset.filter){
+case 'topic':topi=v;results();return;
+case 'fz':fz=v;break;case 'ft':ft=v;break;case 'mode':mode=v;break;
+case 'qt':qt=v;quiz();return;case 'qz':qz=v;quiz();return;default:return}fresh();flash()});
+document.addEventListener('keydown',e=>{if(dlg.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='Escape'&&e.target.id==='search'){$('[data-a="clear"]')?.click();return}
+ if(e.target.matches('input,select,textarea'))return;
+ if(e.key==='/'){e.preventDefault();if(!$('#search'))go('lib');$('#search').focus()}
+});
+draw();
+
+</script></body></html>
