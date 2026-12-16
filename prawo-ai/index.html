@@ -46,6 +46,27 @@ dialog::backdrop{background:#0b1c3e66;backdrop-filter:blur(2px)}body:has(dialog[
 @media(max-width:800px){.hero p{max-width:310px}}
 @media(max-width:530px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.tab{justify-content:space-between;padding:10px 4px;font-size:.88rem}.tabs .qty{display:inline-grid}.tab:first-child:nth-last-child(5){grid-column:span 2}.hero .scene{margin-top:-10px}.hero p{max-width:100%}.hero .btn{font-size:.875rem}.tile .region{font-size:.8rem}}
 @media(max-width:360px){.tabs .qty{display:none}.chip{padding-inline:7px}.flag{width:16px;height:auto}}
+.source-short{position:relative;z-index:1;display:inline;color:var(--blue);text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#9bb6df;font-weight:600}
+.source-short:hover,.jump:hover{text-decoration-color:currentColor}
+.quotations{margin:21px 0}
+.panel .quotations h3{margin:0 0 2px}
+.citation{margin:13px 0 17px;border-radius:4px 12px 12px 4px;background:#f6f8fc;border-left:3px solid #3263bc;padding:16px 18px 10px;overflow-wrap:anywhere}
+.citation figcaption,.cite-actions,.annexlinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;justify-content:space-between}
+.citation figcaption{font-size:.92rem;color:var(--dark);flex-wrap:nowrap;align-items:baseline}
+.citation figcaption>span{font-size:.75rem;letter-spacing:.07em;color:var(--muted);font-weight:650}
+.citation blockquote{margin:11px 0 14px;white-space:pre-line;font:1.07rem/1.53 var(--serif);color:var(--ink);user-select:text}
+.citation blockquote:lang(ja){font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;font-size:.97rem;line-height:1.85;line-break:strict}
+.translated{border-top:1px solid var(--line);margin:12px 0 13px;padding-top:10px}
+.translated b{color:#415979;font-size:.82rem}
+.panel .translated p{font-size:.96rem;margin-top:3px;white-space:pre-line}
+.cite-actions{border-top:1px solid var(--line);padding-top:5px}
+.jump,.copy-cite{font-size:.9rem;font-weight:600;display:inline-flex;align-items:center;min-height:37px;gap:5px;text-align:left;color:var(--blue)}
+.jump{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#aec1de}
+.copy-cite{color:#39506e}
+.copy-cite:hover{color:var(--blue);text-decoration:underline}
+.copy-manual{width:100%;height:130px;font:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:8px}
+.annexlinks{justify-content:flex-start}.quote-note{font-size:.9rem}
+@media(max-width:480px){.citation{padding:13px 13px 7px}.jump,.copy-cite{font-size:.86rem;min-height:40px}.cite-actions{gap:0 10px}.panel .citation blockquote{font-size:1rem}.panel .citation blockquote:lang(ja){font-size:.94rem}.tilefoot{flex-wrap:wrap}}
 
 </style>
 </head>
@@ -75,7 +96,7 @@ const rules=[
 ['m22','me','Część 2.2',1,'Wsparcie czy zastąpienie osądu?','Jak METI rozróżnia dwie funkcje AI?','W modelu pomocniczym człowiek sam ocenia wynik. W modelu opartym na poleganiu na AI system ma przejąć określone zadanie lub osąd. Analiza uwzględnia m.in. konieczność i racjonalność powierzenia zadania, ograniczenia prawne oraz ryzyko dla innych.','O tym, czy wolno polegać na wyniku, nie przesądza nazwa „asystent”. Porównaj treść zadania z rzeczywistym wykorzystaniem rekomendacji.',20],
 ['g22','gd','Art. 22 ust. 1–2',1,'Decyzja wyłącznie automatyczna','Kiedy wchodzi w grę art. 22 ust. 1 RODO?','Gdy indywidualna decyzja opiera się wyłącznie na automatycznym przetwarzaniu danych osobowych i wywołuje skutki prawne lub podobnie istotnie wpływa na osobę. Wyjątki dotyczą niezbędności dla zawarcia lub wykonania umowy, upoważnienia prawnego z zabezpieczeniami albo wyraźnej zgody. Ust. 4 ogranicza wykorzystanie danych szczególnych kategorii.','Sam algorytm układający playlistę zwykle nie spełnia progu istotności. Automatyczna odmowa kredytu wymaga już takiej analizy.'],
 ['p10','pl','Art. 10 ust. 5',1,'Decyzja zastrzeżona dla człowieka','Czy można automatycznie zamknąć konto kuriera platformy, a potem dać mu odwołanie?','Dyrektywa wymaga decyzji człowieka przy ograniczeniu, zawieszeniu lub rozwiązaniu stosunku umownego, ograniczeniu, zawieszeniu lub usunięciu konta osoby wykonującej pracę przez platformę oraz przy równoważnej szkodzie.','Wykrycie anomalii można oddzielić od decyzji o zawieszeniu. Późniejsze odwołanie samo nie spełnia wymogu dotyczącego autora decyzji.'],
-['m43','me','Część 4.3',5,'Agent AI w obsłudze klienta','Co badać, gdy agent sam wybiera narzędzia i popełnia błąd?','W przykładzie 7 METI rozważa m.in. projekt i prowadzenie procesu, dobór systemu, przekazanie trudnych spraw człowiekowi oraz reagowanie na błędy. Przy uzasadnionym poleganiu na AI środek ciężkości oceny staranności może przejść na organizację pracy.','Agent mylnie obiecał dofinansowanie kursu. Sprawdź dostępne mu źródła, ścieżkę eskalacji i reakcję firmy na wcześniejsze pomyłki.',70],
+['m43','me','Część 4.3',5,'Agent AI w obsłudze klienta','Co badać, gdy agent sam wybiera narzędzia i popełnia błąd?','W przykładzie 7 METI rozważa m.in. projekt i prowadzenie procesu, dobór systemu, przekazanie trudnych spraw człowiekowi oraz reagowanie na błędy. Przy uzasadnionym poleganiu na AI środek ciężkości oceny staranności może przejść na organizację pracy.','Agent mylnie obiecał dofinansowanie kursu. Sprawdź dostępne mu źródła, ścieżkę eskalacji i reakcję firmy na wcześniejsze pomyłki.',73],
 ['a3','ai','Art. 3 pkt 1',0,'Definicja systemu AI','Które cechy systemu AI wskazuje unijny prawodawca?','To system maszynowy działający z różnym stopniem autonomii. Dla celów wyraźnych lub dorozumianych wnioskuje z danych wejściowych, jak generować np. prognozy, treści, zalecenia lub decyzje wpływające na otoczenie. Po wdrożeniu może się adaptować.','System o zamrożonych parametrach także może spełniać definicję. Zdolność do dalszej adaptacji jest fakultatywna.'],
 ['a4','ai','Art. 4 ust. 1',7,'Kompetencje w zakresie AI','Czy art. 4 wymaga od każdego pracownika takiego samego certyfikatu?','Dostawcy i podmioty stosujące mają wspierać rozwijanie kompetencji personelu i innych osób obsługujących lub używających AI w ich imieniu. Uwzględniają wiedzę, doświadczenie, kontekst oraz osoby, wobec których stosuje się AI. Przepis nie wymaga zagwarantowania określonego poziomu kompetencji każdej osoby.','Innego przygotowania potrzebuje pracownik oceniający wnioski kredytowe, innego osoba porządkująca materiały promocyjne.'],
 ['a5','ai','Art. 5 ust. 1 lit. f',2,'Rozpoznawanie emocji','Gdzie obowiązuje szczególny zakaz wnioskowania o emocjach?','AI Act zakazuje wprowadzania do obrotu, oddawania do użytku w tym celu lub stosowania AI do wnioskowania o emocjach w miejscu pracy i instytucjach edukacyjnych. Przewidziano wyjątek dla względów medycznych lub bezpieczeństwa. Zobacz także definicję w art. 3 pkt 39.','Analiza mimiki podczas lekcji w celu przypisania uczniom emocji wymaga w pierwszej kolejności zbadania zakazu.'],
@@ -142,14 +163,7 @@ const data=[...docs,...rules,...terms,...cases],all=Object.fromEntries(data.map(
 const delay=['a6','a14','a12','a26'];
 const related=id=>rules.filter(r=>r.doc===id);
 const soft=d=>['me','gu'].includes(d);
-function getUrl(x){
- if(!x.doc)return x.url;
- let url=D[x.doc].url;
- if(x.page)return url+'#page='+x.page;
- const num=x.no.match(/^Art[.] (\d+)/)?.[1];
- if(!num||x.doc==='ch')return url;
- return url+(x.z==='eu'?'#art_':'#Mp-At_')+num;
-}
+function getUrl(x){return x.doc?citeTarget(x):x.url}
 const ref=id=>D[R[id].doc].name+' · '+R[id].no;
 const pairs=[
 ['Ludzki osąd','Kiedy ostatnie słowo należy do człowieka?','Przy ograniczeniu konta osoby pracującej przez platformę dyrektywa wymaga decyzji człowieka. Odrębnie AI Act przewiduje nadzór nad systemami wysokiego ryzyka, a RODO reguluje pewne decyzje wyłącznie automatyczne.','p10 a14 g22','METI rozróżnia wsparcie osądu i powierzenie AI określonej czynności. Bada się, czy poleganie na AI jest dopuszczalne i rozsądne. Wytyczne biznesowe zalecają interwencję w odpowiednim czasie.','m22 gu3','Platforma automatycznie blokuje konto kuriera. Pracownik ma 48 godzin na ewentualne cofnięcie blokady. Czy zapewniono decyzję człowieka?','Według art. 10 ust. 5 dyrektywy decyzję o blokadzie musi podjąć człowiek. Późniejsza kontrola to inny etap. W Japonii z samej typologii METI nie wynika odpowiedź o legalności blokady. Sprawdź przepisy sektorowe, umowę i staranność organizacji procesu.'],
@@ -249,6 +263,492 @@ ${multi(18,i=>tree(i*14,289+rand()*23,.44+rand()*1.5,deep))}
 
 </script><script>
 'use strict';
+const quotations = {
+ "a14": [
+  [
+   "Art. 14 ust. 1",
+   "art_14",
+   "Systemy AI wysokiego ryzyka projektuje się i rozwija w taki sposób, w tym poprzez uwzględnienie odpowiednich narzędzi interfejsu człowiek-maszyna, aby w okresie ich wykorzystywania systemu AI mogły być skutecznie nadzorowane przez osoby fizyczne."
+  ],
+  [
+   "Art. 14 ust. 4 lit. d",
+   "art_14",
+   "podjęcie decyzji, w każdej konkretnej sytuacji, o niekorzystaniu z systemu AI wysokiego ryzyka lub w inny sposób zignorowanie, unieważnienie lub odwrócenie wyniku systemu AI wysokiego ryzyka;"
+  ],
+  [
+   "Art. 14 ust. 4 lit. e",
+   "art_14",
+   "ingerowanie w działanie systemu AI wysokiego ryzyka lub przerwanie działania systemu za pomocą przycisku „stop” lub podobnej procedury, która pozwala na zatrzymanie systemu w stanie bezpiecznym."
+  ]
+ ],
+ "a3": [
+  [
+   "Art. 3 pkt 1",
+   "art_3",
+   "„system AI” oznacza system maszynowy, który został zaprojektowany do działania z różnym poziomem autonomii po jego wdrożeniu oraz który może wykazywać zdolność adaptacji po jego wdrożeniu, a także który – na potrzeby wyraźnych lub dorozumianych celów – wnioskuje, jak generować na podstawie otrzymanych danych wejściowych wyniki, takie jak predykcje, treści, zalecenia lub decyzje, które mogą wpływać na środowisko fizyczne lub wirtualne;"
+  ]
+ ],
+ "a4": [
+  [
+   "Art. 4 ust. 1",
+   "art_4",
+   "Dostawcy i podmioty stosujące systemy AI podejmują środki, które wspierają rozwój kompetencji w zakresie AI wśród swojego personelu i innych osób zajmujących się działaniem i wykorzystaniem systemów AI w ich imieniu, z uwzględnieniem ich wiedzy technicznej, doświadczenia, wykształcenia i wyszkolenia oraz kontekstu, w którym systemy AI mają być wykorzystywane, a także biorąc pod uwagę osoby lub grupy osób, wobec których systemy AI mają być wykorzystywane. Taki obowiązek nie oznacza, że dostawcy lub podmioty mają zapewniać osiągnięcie określonego poziomu kompetencji w zakresie AI przez poszczególne osoby."
+  ]
+ ],
+ "a5": [
+  [
+   "Art. 5 ust. 1 lit. f",
+   "art_5",
+   "wprowadzania do obrotu, oddawania do użytku w tym konkretnym celu lub wykorzystywania systemów AI do wyciągania wniosków na temat emocji osoby fizycznej w miejscu pracy lub instytucjach edukacyjnych, z wyjątkiem przypadków, w których system AI ma zostać wdrożony lub wprowadzony do obrotu ze względów medycznych lub bezpieczeństwa;"
+  ]
+ ],
+ "a6": [
+  [
+   "Art. 6 ust. 1",
+   "art_6",
+   "Bez względu na to, czy system AI wprowadza się do obrotu lub oddaje do użytku niezależnie od produktów, o których mowa w lit. a) i b), taki system AI uznaje się za system wysokiego ryzyka, jeżeli spełnione są oba poniższe warunki:\na) system AI jest przeznaczony do wykorzystania jako związany z bezpieczeństwem element produktu objętego unijnym prawodawstwem harmonizacyjnym wymienionym w załączniku I lub sam system AI jest takim produktem;\nb) produkt, którego związanym z bezpieczeństwem elementem jest zgodnie z lit. a) system AI, lub sam system AI jako produkt podlegają – na podstawie unijnego prawodawstwa harmonizacyjnego wymienionego w załączniku I – ocenie zgodności przez stronę trzecią w związku z wprowadzeniem tego produktu do obrotu lub oddaniem go do użytku."
+  ],
+  [
+   "Art. 6 ust. 2",
+   "art_6",
+   "Oprócz systemów AI wysokiego ryzyka, o których mowa w ust. 1, za systemy wysokiego ryzyka uznaje się systemy AI, o których mowa w załączniku III."
+  ],
+  [
+   "Art. 6 ust. 3 akapit trzeci",
+   "art_6",
+   "Niezależnie od akapitu pierwszego system AI, o którym mowa w załączniku III, zawsze uznaje się za system wysokiego ryzyka, w przypadku gdy system ten dokonuje profilowania osób fizycznych."
+  ]
+ ],
+ "a12": [
+  [
+   "Art. 12 ust. 1",
+   "art_12",
+   "Systemy AI wysokiego ryzyka muszą dysponować technicznymi możliwościami automatycznego rejestrowania zdarzeń (zwanymi dalej „rejestrami zdarzeń”) w całym cyklu życia danego systemu."
+  ],
+  [
+   "Art. 26 ust. 6 akapit pierwszy",
+   "art_26",
+   "Podmioty stosujące systemy AI wysokiego ryzyka przechowują generowane automatycznie przez system AI wysokiego ryzyka rejestry zdarzeń – w zakresie, w jakim rejestry te znajdują się pod ich kontrolą – przez stosowny ze względu na przeznaczenie danego systemu AI wysokiego ryzyka okres, wynoszący co najmniej sześć miesięcy, o ile mające zastosowanie prawo Unii lub prawo krajowe, w szczególności prawo Unii dotyczące ochrony danych osobowych, nie stanowi inaczej."
+  ]
+ ],
+ "a26": [
+  [
+   "Art. 26 ust. 2",
+   "art_26",
+   "Podmioty stosujące powierzają sprawowanie nadzoru ze strony człowieka osobom fizycznym, które mają niezbędne kompetencje, przeszkolenie i uprawnienia, a także niezbędne wsparcie."
+  ],
+  [
+   "Art. 26 ust. 1",
+   "art_26",
+   "Podmioty stosujące systemy AI wysokiego ryzyka podejmują – na podstawie ust. 3 i 6 – odpowiednie środki techniczne i organizacyjne w celu zapewnienia, aby systemy takie były wykorzystywane zgodnie z dołączoną do nich instrukcją obsługi."
+  ]
+ ],
+ "a50": [
+  [
+   "Art. 50 ust. 1 zdanie pierwsze",
+   "art_50",
+   "Dostawcy zapewniają, aby systemy AI przeznaczone do wchodzenia w bezpośrednią interakcję z osobami fizycznymi projektowano i rozwijano w taki sposób, aby zainteresowane osoby fizyczne były informowane o tym, że prowadzą interakcję z systemem AI, chyba że jest to oczywiste z punktu widzenia osoby fizycznej, która jest dostatecznie poinformowana, uważna i ostrożna, z uwzględnieniem okoliczności i kontekstu wykorzystywania."
+  ],
+  [
+   "Art. 50 ust. 5",
+   "art_50",
+   "Informacje, o których mowa w ust. 1–4, są przekazywane zainteresowanym osobom fizycznym w jasny i wyraźny sposób, najpóźniej w momencie pierwszej interakcji lub pierwszego stosowania. Informacje te muszą spełniać mające zastosowanie wymogi dostępności."
+  ]
+ ],
+ "a50d": [
+  [
+   "Art. 50 ust. 2 zdanie pierwsze",
+   "art_50",
+   "Dostawcy systemów AI, w tym systemów AI ogólnego zastosowania, generujących treści w postaci syntetycznych dźwięków, obrazów, wideo lub tekstu, zapewniają, aby wyniki systemu AI zostały oznakowane w formacie nadającym się do odczytu maszynowego i były wykrywalne jako sztucznie wygenerowane lub zmanipulowane."
+  ],
+  [
+   "Art. 50 ust. 4 akapit pierwszy, zdanie pierwsze",
+   "art_50",
+   "Podmioty stosujące system AI, który generuje obrazy, treści audio lub wideo stanowiące treści deepfake lub który manipuluje takimi obrazami lub treściami, ujawniają, że treści te zostały sztucznie wygenerowane lub zmanipulowane."
+  ]
+ ],
+ "a86": [
+  [
+   "Art. 86 ust. 1",
+   "art_86",
+   "Każda osoba, na którą AI ma wpływ, będąca przedmiotem decyzji podjętej przez podmiot stosujący na podstawie wyników systemu AI wysokiego ryzyka wymienionego w załączniku III, z wyjątkiem systemów wymienionych w pkt 2 tego załącznika, która to decyzja wywołuje skutki prawne lub w podobny sposób oddziałuje na tę osobę na tyle znacząco, że uważa ona, iż ma to niepożądany wpływ na jej zdrowie, bezpieczeństwo lub prawa podstawowe, ma prawo uzyskania od podmiotu stosującego jasnego i merytorycznego wyjaśnienia roli tego systemu AI w procedurze podejmowania decyzji oraz głównych elementów podjętej decyzji."
+  ]
+ ],
+ "a113": [
+  [
+   "Art. 113 akapit trzeci lit. c",
+   "art_113",
+   "rozdział III sekcje 1, 2 i 3, z wyjątkiem art. 6 ust. 5, stosuje się od dnia:\n(i) 2 grudnia 2027 r. w odniesieniu do systemów AI sklasyfikowanych jako systemy wysokiego ryzyka zgodnie z art. 6 ust. 2 i załącznikiem III; oraz\n(ii) 2 sierpnia 2028 r. w odniesieniu do systemów AI sklasyfikowanych jako systemy wysokiego ryzyka zgodnie z art. 6 ust. 1 i załącznikiem I;"
+  ],
+  [
+   "Art. 113 akapit drugi",
+   "art_113",
+   "Niniejsze rozporządzenie stosuje się od dnia 2 sierpnia 2026 r."
+  ]
+ ],
+ "g22": [
+  [
+   "Art. 22 ust. 1",
+   "022.001",
+   "Osoba, której dane dotyczą, ma prawo do tego, by nie podlegać decyzji, która opiera się wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowaniu, i wywołuje wobec tej osoby skutki prawne lub w podobny sposób istotnie na nią wpływa."
+  ],
+  [
+   "Art. 22 ust. 2",
+   "022.002",
+   "Ust. 1 nie ma zastosowania, jeżeli ta decyzja:\na) jest niezbędna do zawarcia lub wykonania umowy między osobą, której dane dotyczą, a administratorem;\nb) jest dozwolona prawem Unii lub prawem państwa członkowskiego, któremu podlega administrator i które przewiduje właściwe środki ochrony praw, wolności i prawnie uzasadnionych interesów osoby, której dane dotyczą; lub\nc) opiera się na wyraźnej zgodzie osoby, której dane dotyczą."
+  ]
+ ],
+ "g223": [
+  [
+   "Art. 22 ust. 3",
+   "022.003",
+   "W przypadkach, o których mowa w ust. 2 lit. a) i c), administrator wdraża właściwe środki ochrony praw, wolności i prawnie uzasadnionych interesów osoby, której dane dotyczą, a co najmniej prawa do uzyskania interwencji ludzkiej ze strony administratora, do wyrażenia własnego stanowiska i do zakwestionowania tej decyzji."
+  ]
+ ],
+ "g4": [
+  [
+   "Art. 4 pkt 4",
+   "art_4",
+   "„profilowanie” oznacza dowolną formę zautomatyzowanego przetwarzania danych osobowych, które polega na wykorzystaniu danych osobowych do oceny niektórych czynników osobowych osoby fizycznej, w szczególności do analizy lub prognozy aspektów dotyczących efektów pracy tej osoby fizycznej, jej sytuacji ekonomicznej, zdrowia, osobistych preferencji, zainteresowań, wiarygodności, zachowania, lokalizacji lub przemieszczania się;"
+  ]
+ ],
+ "g15": [
+  [
+   "Art. 15 ust. 1 lit. h",
+   "015.001",
+   "informacje o zautomatyzowanym podejmowaniu decyzji, w tym o profilowaniu, o którym mowa w art. 22 ust. 1 i 4, oraz – przynajmniej w tych przypadkach – istotne informacje o zasadach ich podejmowania, a także o znaczeniu i przewidywanych konsekwencjach takiego przetwarzania dla osoby, której dane dotyczą."
+  ]
+ ],
+ "p10": [
+  [
+   "Art. 10 ust. 5",
+   "010.005",
+   "Każda decyzja o ograniczeniu, zawieszeniu lub rozwiązaniu stosunku umownego lub o ograniczeniu, zawieszeniu lub usunięciu konta osoby wykonującej pracę za pośrednictwem platform lub każda inna decyzja powodująca równoważną szkodę musi być podejmowana przez człowieka."
+  ]
+ ],
+ "p102": [
+  [
+   "Art. 10 ust. 1",
+   "010.001",
+   "Państwa członkowskie zapewniają, aby cyfrowe platformy pracy nadzorowały i regularnie, a w każdym razie co dwa lata oceniały, z udziałem przedstawicieli pracowników, wpływ indywidualnych decyzji podejmowanych lub wspieranych przez zautomatyzowane systemy monitorujące i zautomatyzowane systemy decyzyjne na osoby wykonujące pracę za pośrednictwem platform, w tym w stosownym przypadku na ich warunki pracy i równe traktowanie w pracy."
+  ],
+  [
+   "Art. 10 ust. 2",
+   "010.002",
+   "Państwa członkowskie wymagają, aby cyfrowe platformy pracy zapewniały wystarczające zasoby ludzkie do skutecznego nadzorowania i oceniania wpływu indywidualnych decyzji podejmowanych lub wspieranych przez zautomatyzowane systemy monitorujące lub zautomatyzowane systemy decyzyjne. Osoby, którym cyfrowa platforma pracy powierzyła funkcję nadzoru i oceny, muszą posiadać kompetencje, wyszkolenie i uprawnienia niezbędne do wykonywania tej funkcji, w tym do uchylania automatycznych decyzji. Osoby te są chronione przed zwolnieniem lub środkami równoważnymi, środkami dyscyplinarnymi i innym niekorzystnym traktowaniem w związku z wykonywanymi przez nie funkcjami."
+  ]
+ ],
+ "p11": [
+  [
+   "Art. 11 ust. 2",
+   "011.002",
+   "Osoby wykonujące pracę za pośrednictwem platform oraz, zgodnie z prawem krajowym lub praktyką krajową, przedstawiciele osób wykonujących pracę za pośrednictwem platform działający w ich imieniu mają prawo zwrócić się z wnioskiem do cyfrowej platformy pracy o zweryfikowanie decyzji, o których mowa w ust. 1. Bez zbędnej zwłoki, a w każdym razie terminie dwóch tygodni od otrzymania wniosku cyfrowa platforma pracy odpowiada na taki wniosek, udzielając osobie wykonującej pracę za pośrednictwem platform dostatecznie precyzyjnej i odpowiednio uzasadnionej odpowiedzi w pisemnym dokumencie, który może mieć formę elektroniczną."
+  ],
+  [
+   "Art. 11 ust. 1 akapit pierwszy, zdanie pierwsze",
+   "011.001",
+   "Państwa członkowskie zapewniają, aby osoby wykonujące pracę za pośrednictwem platform miały prawo bez zbędnej zwłoki uzyskać od cyfrowej platformy pracy wyjaśnienia w formie ustnej lub pisemnej dotyczące decyzji podjętej lub wspieranej przez zautomatyzowany system decyzyjny."
+  ]
+ ],
+ "c41": [
+  [
+   "Art. 41 ust. 1–2",
+   "",
+   "1. Każdy ma prawo do bezstronnego i sprawiedliwego rozpatrzenia swojej sprawy w rozsądnym terminie przez instytucje, organy i jednostki organizacyjne Unii.\n2. Prawo to obejmuje:\na) prawo każdego do bycia wysłuchanym, zanim zostaną podjęte indywidualne środki mogące negatywnie wpłynąć na jego sytuację;\nb) prawo każdego do dostępu do akt jego sprawy, przy poszanowaniu uprawnionych interesów poufności oraz tajemnicy zawodowej i handlowej;\nc) obowiązek administracji uzasadniania swoich decyzji."
+  ]
+ ],
+ "j2": [
+  [
+   "Art. 2",
+   "Mp-Ch_1-At_2",
+   "この法律において、「人工知能関連技術」とは、人工的な方法により人間の認知、推論及び判断に係る知的な能力を代替する機能を実現するために必要な技術並びに入力された情報を当該技術を利用して処理し、その結果を出力する機能を実現するための情報処理システムに関する技術をいう。",
+   "W rozumieniu tej ustawy „technologie związane ze sztuczną inteligencją” oznaczają technologie niezbędne do sztucznego zastępowania ludzkich zdolności intelektualnych w zakresie poznania, wnioskowania i osądu oraz technologie systemów informatycznych, które wykorzystują je do przetwarzania informacji wejściowych i zwracania wyniku."
+  ]
+ ],
+ "j3": [
+  [
+   "Art. 3 ust. 4",
+   "Mp-Ch_1-At_3-Pr_4",
+   "人工知能関連技術の研究開発及び活用は、不正な目的又は不適切な方法で行われた場合には、犯罪への利用、個人情報の漏えい、著作権の侵害その他の国民生活の平穏及び国民の権利利益が害される事態を助長するおそれがあることに鑑み、その適正な実施を図るため、人工知能関連技術の研究開発及び活用の過程の透明性の確保その他の必要な施策が講じられなければならない。",
+   "Badania, rozwój i wykorzystywanie technologii AI w niewłaściwym celu lub w nieodpowiedni sposób mogą sprzyjać przestępstwom, wyciekom informacji osobowych, naruszeniom praw autorskich i innym zagrożeniom dla spokoju życia obywateli oraz ich praw i interesów. Aby działania te przebiegały prawidłowo, należy zapewnić przejrzystość procesu badań, rozwoju i wykorzystywania technologii AI oraz podjąć inne niezbędne środki."
+  ]
+ ],
+ "j7": [
+  [
+   "Art. 7",
+   "Mp-Ch_1-At_7",
+   "人工知能関連技術を活用した製品又はサービスの開発又は提供をしようとする者その他の人工知能関連技術を事業活動において活用しようとする者（以下「活用事業者」という。）は、基本理念にのっとり、自ら積極的な人工知能関連技術の活用により事業活動の効率化及び高度化並びに新産業の創出に努めるとともに、第四条の規定に基づき国が実施する施策及び第五条の規定に基づき地方公共団体が実施する施策に協力しなければならない。",
+   "Podmioty zamierzające rozwijać lub oferować produkty i usługi wykorzystujące technologie AI, a także inne podmioty zamierzające wykorzystywać te technologie w działalności gospodarczej, powinny zgodnie z podstawowymi zasadami dążyć do zwiększenia efektywności i doskonalenia działalności oraz tworzenia nowych gałęzi przemysłu przez aktywne korzystanie z AI. Muszą też współpracować przy realizacji działań państwa na podstawie art. 4 i samorządów na podstawie art. 5."
+  ]
+ ],
+ "j13": [
+  [
+   "Art. 13",
+   "Mp-Ch_2-At_13",
+   "国は、人工知能関連技術の研究開発及び活用の適正な実施を図るため、国際的な規範の趣旨に即した指針の整備その他の必要な施策を講ずるものとする。",
+   "Aby zapewnić prawidłowy przebieg badań, rozwoju i wykorzystywania technologii AI, państwo opracowuje wytyczne zgodne z duchem norm międzynarodowych oraz podejmuje inne niezbędne środki."
+  ]
+ ],
+ "j15": [
+  [
+   "Art. 14",
+   "Mp-Ch_2-At_14",
+   "国は、地方公共団体、研究開発機関及び活用事業者と緊密な連携協力を図りながら、人工知能関連技術の基礎研究から国民生活及び経済活動における活用に至るまでの各段階において必要となる専門的かつ幅広い知識を有する多様な分野の人材の確保、養成及び資質の向上に必要な施策を講ずるものとする。",
+   "Państwo, w ścisłej współpracy z samorządami, instytucjami badawczo-rozwojowymi i przedsiębiorcami korzystającymi z AI, podejmuje środki służące pozyskiwaniu, kształceniu i podnoszeniu kwalifikacji kadr z różnych dziedzin. Chodzi o osoby o szerokiej wiedzy specjalistycznej potrzebnej na każdym etapie, od badań podstawowych po zastosowania w życiu codziennym i gospodarce."
+  ],
+  [
+   "Art. 15",
+   "Mp-Ch_2-At_15",
+   "国は、国民が広く人工知能関連技術に対する理解と関心を深めるよう、人工知能関連技術に関する教育及び学習の振興、広報活動の充実その他の必要な施策を講ずるものとする。",
+   "Aby pogłębiać w społeczeństwie zrozumienie technologii AI i zainteresowanie nimi, państwo wspiera edukację i naukę w tym zakresie, rozwija działalność informacyjną oraz podejmuje inne niezbędne środki."
+  ]
+ ],
+ "j16": [
+  [
+   "Art. 16",
+   "Mp-Ch_2-At_16",
+   "国は、国内外の人工知能関連技術の研究開発及び活用の動向に関する情報の収集、不正な目的又は不適切な方法による人工知能関連技術の研究開発又は活用に伴って国民の権利利益の侵害が生じた事案の分析及びそれに基づく対策の検討その他の人工知能関連技術の研究開発及び活用の推進に資する調査及び研究を行い、その結果に基づいて、研究開発機関、活用事業者その他の者に対する指導、助言、情報の提供その他の必要な措置を講ずるものとする。",
+   "Państwo zbiera informacje o krajowych i zagranicznych tendencjach w badaniach, rozwoju i wykorzystywaniu AI. Analizuje przypadki naruszeń praw i interesów obywateli w związku z niewłaściwymi celami lub metodami tych działań, rozważa środki zaradcze i prowadzi inne badania służące rozwojowi i wykorzystaniu AI. Na podstawie wyników udziela instytucjom badawczym, przedsiębiorcom i innym podmiotom wskazówek, porad i informacji oraz podejmuje inne niezbędne środki."
+  ]
+ ],
+ "j18": [
+  [
+   "Art. 18 ust. 1",
+   "Mp-Ch_3-At_18-Pr_1",
+   "政府は、基本理念にのっとり、前章に定める基本的施策を踏まえ、人工知能関連技術の研究開発及び活用の推進に関する基本的な計画（以下「人工知能基本計画」という。）を定めるものとする。",
+   "Rząd, zgodnie z podstawowymi zasadami i uwzględniając środki określone w poprzednim rozdziale, ustala podstawowy plan wspierania badań, rozwoju i wykorzystywania technologii AI, zwany dalej podstawowym planem AI."
+  ],
+  [
+   "Art. 19",
+   "Mp-Ch_4-At_19",
+   "人工知能関連技術の研究開発及び活用の推進に関する施策を総合的かつ計画的に推進するため、内閣に、人工知能戦略本部（以下「本部」という。）を置く。",
+   "W celu kompleksowej i planowej realizacji polityki wspierania badań, rozwoju i wykorzystywania technologii AI przy gabinecie tworzy się centralę strategii AI, zwaną dalej centralą."
+  ]
+ ],
+ "ap17": [
+  [
+   "Art. 17 ust. 1",
+   "Mp-Ch_4-Se_2-At_17-Pr_1",
+   "個人情報取扱事業者は、個人情報を取り扱うに当たっては、その利用の目的（以下「利用目的」という。）をできる限り特定しなければならない。",
+   "Przedsiębiorca przetwarzający informacje osobowe musi możliwie precyzyjnie określić cel ich wykorzystania, zwany dalej celem wykorzystania."
+  ],
+  [
+   "Art. 17 ust. 2",
+   "Mp-Ch_4-Se_2-At_17-Pr_2",
+   "個人情報取扱事業者は、利用目的を変更する場合には、変更前の利用目的と関連性を有すると合理的に認められる範囲を超えて行ってはならない。",
+   "Przy zmianie celu wykorzystania przedsiębiorca nie może wykroczyć poza zakres, który można rozsądnie uznać za związany z dotychczasowym celem."
+  ],
+  [
+   "Art. 18 ust. 1",
+   "Mp-Ch_4-Se_2-At_18-Pr_1",
+   "個人情報取扱事業者は、あらかじめ本人の同意を得ないで、前条の規定により特定された利用目的の達成に必要な範囲を超えて、個人情報を取り扱ってはならない。",
+   "Bez uprzedniej zgody osoby, której dotyczą informacje, przedsiębiorca nie może ich przetwarzać poza zakresem niezbędnym do osiągnięcia celu określonego zgodnie z poprzednim artykułem."
+  ]
+ ],
+ "ap19": [
+  [
+   "Art. 19",
+   "Mp-Ch_4-Se_2-At_19",
+   "個人情報取扱事業者は、違法又は不当な行為を助長し、又は誘発するおそれがある方法により個人情報を利用してはならない。",
+   "Przedsiębiorca przetwarzający informacje osobowe nie może wykorzystywać ich w sposób, który może sprzyjać działaniom bezprawnym lub nieuczciwym albo je wywoływać."
+  ]
+ ],
+ "ap27": [
+  [
+   "Art. 27 ust. 1, wprowadzenie",
+   "Mp-Ch_4-Se_2-At_27-Pr_1",
+   "個人情報取扱事業者は、次に掲げる場合を除くほか、あらかじめ本人の同意を得ないで、個人データを第三者に提供してはならない。",
+   "Z wyjątkiem przypadków wymienionych poniżej przedsiębiorca przetwarzający informacje osobowe nie może przekazywać danych osobowych osobie trzeciej bez uprzedniej zgody osoby, której dane dotyczą."
+  ],
+  [
+   "Art. 27 ust. 5, wprowadzenie i pkt 1",
+   "Mp-Ch_4-Se_2-At_27-Pr_5",
+   "次に掲げる場合において、当該個人データの提供を受ける者は、前各項の規定の適用については、第三者に該当しないものとする。\n一　個人情報取扱事業者が利用目的の達成に必要な範囲内において個人データの取扱いの全部又は一部を委託することに伴って当該個人データが提供される場合",
+   "W poniższych przypadkach odbiorcy danych osobowych nie uważa się za osobę trzecią na potrzeby stosowania poprzednich ustępów.\n1. Gdy przekazanie danych następuje w związku z powierzeniem przez przedsiębiorcę całości lub części ich przetwarzania w zakresie niezbędnym do osiągnięcia celu wykorzystania."
+  ]
+ ],
+ "ap33": [
+  [
+   "Art. 33 ust. 1",
+   "Mp-Ch_4-Se_2-At_33-Pr_1",
+   "本人は、個人情報取扱事業者に対し、当該本人が識別される保有個人データの電磁的記録の提供による方法その他の個人情報保護委員会規則で定める方法による開示を請求することができる。",
+   "Osoba może żądać od przedsiębiorcy ujawnienia pozostających w jego dyspozycji danych osobowych, które ją identyfikują, w postaci zapisu elektronicznego albo w inny sposób określony przepisami Komisji Ochrony Informacji Osobowych."
+  ],
+  [
+   "Art. 34 ust. 1",
+   "Mp-Ch_4-Se_2-At_34-Pr_1",
+   "本人は、個人情報取扱事業者に対し、当該本人が識別される保有個人データの内容が事実でないときは、当該保有個人データの内容の訂正、追加又は削除（以下この条において「訂正等」という。）を請求することができる。",
+   "Jeżeli identyfikujące daną osobę dane osobowe pozostające w dyspozycji przedsiębiorcy są niezgodne z faktami, osoba ta może żądać od niego ich sprostowania, uzupełnienia lub usunięcia, zwanych w tym artykule łącznie sprostowaniem i podobnymi czynnościami."
+  ]
+ ],
+ "ap35": [
+  [
+   "Art. 35 ust. 1",
+   "Mp-Ch_4-Se_2-At_35-Pr_1",
+   "本人は、個人情報取扱事業者に対し、当該本人が識別される保有個人データが第十八条若しくは第十九条の規定に違反して取り扱われているとき、又は第二十条の規定に違反して取得されたものであるときは、当該保有個人データの利用の停止又は消去（以下この条において「利用停止等」という。）を請求することができる。",
+   "Osoba może żądać od przedsiębiorcy zaprzestania wykorzystywania lub usunięcia identyfikujących ją danych pozostających w jego dyspozycji, jeśli przetwarza je z naruszeniem art. 18 lub 19 albo uzyskał je z naruszeniem art. 20. W tym artykule środki te określa się łącznie jako zaprzestanie wykorzystania i podobne czynności."
+  ],
+  [
+   "Art. 35 ust. 5",
+   "Mp-Ch_4-Se_2-At_35-Pr_5",
+   "本人は、個人情報取扱事業者に対し、当該本人が識別される保有個人データを当該個人情報取扱事業者が利用する必要がなくなった場合、当該本人が識別される保有個人データに係る第二十六条第一項本文に規定する事態が生じた場合その他当該本人が識別される保有個人データの取扱いにより当該本人の権利又は正当な利益が害されるおそれがある場合には、当該保有個人データの利用停止等又は第三者への提供の停止を請求することができる。",
+   "Osoba może żądać od przedsiębiorcy zaprzestania wykorzystywania lub usunięcia danych albo zaprzestania ich przekazywania osobom trzecim, gdy nie potrzebuje on już tych danych, gdy wystąpiła sytuacja określona w głównej części art. 26 ust. 1 lub gdy w inny sposób przetwarzanie identyfikujących ją danych grozi naruszeniem jej praw lub uzasadnionych interesów."
+  ]
+ ],
+ "ad8": [
+  [
+   "Art. 8 ust. 1",
+   "Mp-Ch_2-At_8-Pr_1",
+   "行政庁は、申請により求められた許認可等を拒否する処分をする場合は、申請者に対し、同時に、当該処分の理由を示さなければならない。ただし、法令に定められた許認可等の要件又は公にされた審査基準が数量的指標その他の客観的指標により明確に定められている場合であって、当該申請がこれらに適合しないことが申請書の記載又は添付書類その他の申請の内容から明らかであるときは、申請者の求めがあったときにこれを示せば足りる。",
+   "Organ odmawiający udzielenia zezwolenia lub podobnego uprawnienia musi jednocześnie wskazać wnioskodawcy przyczyny odmowy. Gdy wymogi prawne lub publicznie ogłoszone kryteria oceny są jasno wyrażone za pomocą wskaźników liczbowych albo innych obiektywnych wskaźników, a z wniosku, załączników lub innej części zgłoszenia jasno wynika, że kryteriów nie spełniono, wystarczy podać powody na żądanie wnioskodawcy."
+  ],
+  [
+   "Art. 8 ust. 2",
+   "Mp-Ch_2-At_8-Pr_2",
+   "前項本文に規定する処分を書面でするときは、同項の理由は、書面により示さなければならない。",
+   "Jeżeli rozstrzygnięcie wskazane w zdaniu głównym poprzedniego ustępu ma formę pisemną, powody także należy przedstawić na piśmie."
+  ]
+ ],
+ "ad13": [
+  [
+   "Art. 13 ust. 1, wprowadzenie",
+   "Mp-Ch_3-Se_1-At_13-Pr_1",
+   "行政庁は、不利益処分をしようとする場合には、次の各号の区分に従い、この章の定めるところにより、当該不利益処分の名あて人となるべき者について、当該各号に定める意見陳述のための手続を執らなければならない。",
+   "Organ zamierzający wydać niekorzystne rozstrzygnięcie musi wobec jego przyszłego adresata przeprowadzić procedurę umożliwiającą wyrażenie stanowiska, zgodnie z tym rozdziałem i odpowiednio do kategorii wymienionych w następnych punktach."
+  ],
+  [
+   "Art. 14 ust. 1",
+   "Mp-Ch_3-Se_1-At_14-Pr_1",
+   "行政庁は、不利益処分をする場合には、その名あて人に対し、同時に、当該不利益処分の理由を示さなければならない。ただし、当該理由を示さないで処分をすべき差し迫った必要がある場合は、この限りでない。",
+   "Organ wydający niekorzystne rozstrzygnięcie musi jednocześnie wskazać adresatowi jego powody. Wyjątek zachodzi, gdy istnieje pilna konieczność wydania rozstrzygnięcia bez wskazania tych powodów."
+  ]
+ ],
+ "cc415": [
+  [
+   "Art. 415 ust. 1",
+   "Mp-Pa_3-Ch_1-Se_2-Ss_1-At_415-Pr_1",
+   "債務者がその債務の本旨に従った履行をしないとき又は債務の履行が不能であるときは、債権者は、これによって生じた損害の賠償を請求することができる。ただし、その債務の不履行が契約その他の債務の発生原因及び取引上の社会通念に照らして債務者の責めに帰することができない事由によるものであるときは、この限りでない。",
+   "Gdy dłużnik nie wykonuje zobowiązania zgodnie z jego treścią albo wykonanie jest niemożliwe, wierzyciel może żądać naprawienia wynikłej stąd szkody. Wyjątek zachodzi, gdy przyczyny niewykonania nie można przypisać dłużnikowi w świetle umowy lub innego źródła zobowiązania oraz ogólnie przyjętych zasad obrotu."
+  ]
+ ],
+ "cc709": [
+  [
+   "Art. 709",
+   "Mp-Pa_3-Ch_5-At_709",
+   "故意又は過失によって他人の権利又は法律上保護される利益を侵害した者は、これによって生じた損害を賠償する責任を負う。",
+   "Kto umyślnie lub przez niedbalstwo narusza cudze prawo albo interes chroniony przez prawo, ma obowiązek naprawić wynikłą stąd szkodę."
+  ]
+ ],
+ "m22": [
+  [
+   "Część 2.2 · tabela, s. 18",
+   "page=20",
+   "AI が判断の補助ないし支援としてのみ用いられ、最終的に人の判断や行動を介在させることが予定されている類型。",
+   "Typ zastosowania, w którym AI służy wyłącznie jako pomoc lub wsparcie osądu, a na końcu przewiduje się udział człowieka podejmującego decyzję lub działanie."
+  ],
+  [
+   "Część 2.2 · tabela, s. 18",
+   "page=20",
+   "人の判断や行動を代替する前提で提供され、AI の出力に依拠しながら用いることが予定されている類型。",
+   "Typ zastosowania, w którym AI udostępnia się z założeniem, że zastąpi osąd lub działanie człowieka, a użytkownik będzie polegał na jej wyniku."
+  ]
+ ],
+ "m43": [
+  [
+   "Część 4.3 · przykład 7, s. 71",
+   "page=73",
+   "上記の検討において依拠／代替型AI に該当する場合、Q の注意義務は、AI システムを組み入れた業務プロセスの適正な構築及び運用に関する義務へと転換する。",
+   "Jeżeli z powyższej analizy wynika, że chodzi o AI, na której się polega i która zastępuje człowieka, obowiązek staranności podmiotu Q przesuwa się na właściwe zaprojektowanie i prowadzenie procesu pracy obejmującego system AI."
+  ]
+ ],
+ "gu3": [
+  [
+   "Część 2.C · zasada 3(2), s. 18",
+   "page=19",
+   "To prevent AI from generating unfair results, consider implementing timely human interventions",
+   "Aby zapobiec niesprawiedliwym wynikom AI, należy rozważyć wprowadzenie interwencji człowieka we właściwym czasie."
+  ]
+ ],
+ "gu6": [
+  [
+   "Część 2.C · zasada 6(1), s. 19",
+   "page=20",
+   "record or store logs of AI training processes, inference processes",
+   "rejestrować lub przechowywać zapisy procesów trenowania AI i wnioskowania"
+  ]
+ ]
+};
+
+const celexPL = {ai:'02024R1689-20260727', gd:'32016R0679', pl:'32024L2831', ch:'12016P041'};
+const euHtml = 'https://eur-lex.europa.eu/legal-content/PL/TXT/HTML/?uri=CELEX:';
+function citeTarget(rule, i=0, highlight=true) {
+  const [,anchor,original] = quotations[rule.id][i];
+  const base = rule.z==='eu' ? euHtml+celexPL[rule.doc] : D[rule.doc].url;
+  if (!anchor) return base;
+  let uri=base+'#'+anchor;
+  // The consolidated AI Act has article IDs, but unnumbered paragraph elements.
+  // Browsers without scroll-to-text support still land on the article.
+  if (highlight && (rule.doc==='ai' || rule.id==='g15' || rule.id==='g4')) {
+    const phrase=original.split('\n')[0].split(' ').slice(0,14).join(' ').replace(/[.,:;]+$/,'');
+    uri+=':~:text='+encodeURIComponent(phrase).replaceAll('-','%2D');
+  }
+  return uri;
+}
+function citeLibraryLink(rule){
+  const doc = D[rule.doc], unit=quotations[rule.id][0][0];
+  const name=soft(rule.doc)?'s. '+quotations[rule.id][0][1].split('=')[1]+' PDF':rule.no;
+  const title='Otwórz w źródle · '+doc.name+' · '+unit;
+  return doc.name+' · <a class="source-short" href="'+safe(citeTarget(rule))+'" rel="noopener noreferrer" target="_blank" title="'+safe(title)+'" aria-label="'+safe(title)+'">'+safe(name)+' <span aria-hidden="true">↗</span></a>';
+}
+function refText(rule,i){
+  const d=D[rule.doc], [unit,anchor,original]=quotations[rule.id][i];
+  const name=rule.doc==='ch'?d.full:rule.z==='eu'?d.no+' ('+d.name+')':d.full.split(' · ')[0]+' ('+d.name+', '+d.no+')';
+  const date=rule.doc==='ai'?', tekst skonsolidowany z 27.07.2026':'';
+  return original+'\n\n'+name+date+', '+unit+'\n'+citeTarget(rule,i,false);
+}
+function quotePanels(rule) {
+  const isGuide=soft(rule.doc), isEU=rule.z==='eu', english=rule.doc==='gu';
+  const label=isGuide?'Fragment wytycznych': 'Cytat z przepisu';
+  const lang=isEU?'pl':english?'en':'ja';
+  const origin=isEU?'EUR-Lex':isGuide?'METI':'e-Gov';
+  const doc=D[rule.doc];
+  const blocks=quotations[rule.id].map(([unit,anchor,quote,translation],i)=>{
+    const dest=citeTarget(rule,i);
+    const action=isGuide?'Otwórz PDF na s. '+anchor.slice(5):'Otwórz w '+origin;
+    return '<figure class="citation" lang="pl"><figcaption><strong>'+safe(unit)+'</strong><span>'+({pl:'PL',en:'EN',ja:'JA'})[lang]+'</span></figcaption>'+
+      '<blockquote lang="'+lang+'" cite="'+safe(dest)+'">'+safe(quote)+'</blockquote>'+
+      (translation?'<div class="translated"><b>Przekład roboczy na polski</b><p>'+safe(translation)+'</p></div>':'')+
+      '<div class="cite-actions"><a class="jump" target="_blank" rel="noopener noreferrer" href="'+safe(dest)+'" aria-label="'+safe(action+' · '+doc.name+' · '+unit)+'">'+action+' <span aria-hidden="true">↗</span></a>'+
+      '<button class="copy-cite" '+act('copyQuote',rule.id)+' data-index="'+i+'" title="Kopiuj oryginał z oznaczeniem i adresem źródła" aria-live="polite">Kopiuj cytat</button></div></figure>';
+  }).join('');
+  const head=quotations[rule.id].length>1 ? (isGuide?'Fragmenty przewodnika':'Cytaty z przepisów') : label;
+  let extra='';
+  if (rule.id==='a6') extra='<div class="annexlinks">'+outbound(euHtml+celexPL.ai+'#anx_I','Załącznik I ↗')+outbound(euHtml+celexPL.ai+'#anx_III','Załącznik III ↗')+'</div>';
+  if (rule.id==='m43') extra='<p class="quote-note">Początek przykładu 7 znajdziesz na <a href="'+doc.url+'#page=72" target="_blank" rel="noopener noreferrer">s. 72 pliku PDF ↗</a>.</p>';
+  const context=isGuide?'Materiał niewiążący · '+(english?'wersja angielska':'oryginał japoński'):rule.doc==='ai'?'EUR-Lex · tekst skonsolidowany z 27.07.2026':isEU?'EUR-Lex · polska wersja językowa':'e-Gov · oryginał japoński';
+  return '<section class="quotations"><h3>'+head+'</h3><div class="quiet">'+context+'</div>'+blocks+extra+'</section>';
+}
+async function copyQuote(rule,button){
+  const value=refText(rule,Number(button.dataset.index));
+  try{
+    await navigator.clipboard.writeText(value);
+    button.textContent='Skopiowano ze źródłem';
+    setTimeout(()=>{if(button.isConnected)button.textContent='Kopiuj cytat'},2200);
+  }catch{
+    let box=button.closest('figure').querySelector('textarea');
+    if(!box){
+      box=document.createElement('textarea');
+      box.className='copy-manual';box.readOnly=true;
+      box.setAttribute('aria-label','Zaznaczony cytat ze źródłem do skopiowania');
+      button.closest('figure').append(box);
+    }
+    button.textContent='Skopiuj zaznaczony tekst';
+    box.value=value;box.focus();box.select();
+  }
+}
+
+</script><script>
+'use strict';
 const paths={
 book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14',
 scale:'M12 4v16M7 21h10M4 7l16-3M5 7l-4 8h8L5 7m-4 8q4 5 8 0M19 4l-4 8h8l-4-8m-4 8q4 5 8 0',
@@ -291,12 +791,12 @@ root.innerHTML=(saveView?pageh('Zapisane','Twoje zakładki w tej przeglądarce.'
 '<div class="subhead"><h2>'+(saveView?'Materiały':'Biblioteka')+'</h2><label class="search">'+ic('search',21)+'<input type="search" autocomplete="off" id="search" aria-label="Szukaj w bibliotece" placeholder="Szukaj w bibliotece…" value="'+safe(query)+'"><span id="sx"></span></label></div><div class="tabs" id="tabs"></div><div class="top" id="filters"></div><div id="result" aria-live="polite"></div>';
 results();
 }
-const flds=x=>[x.name,x.no,x.full,x.type,x.desc,x.q,x.ex,x.info,x.z&&zone[x.z],x.doc&&D[x.doc].name,x.doc&&D[x.doc].no,x.doc&&D[x.doc].full,x.kind==='case'&&'TSUE Trybunał Sprawiedliwości',x.z==='eu'&&'UE',x.z==='jp'&&'JP',x.t!==undefined&&topics[x.t],x.refs?.map(ref).join(' '),x.kind==='doc'&&related(x.id).map(a=>a.name).join(' '),x.kind==='rule'&&x.no.includes('Art.')?'artykuł':''].filter(Boolean).join(' ');
+const flds=x=>[x.name,quotations[x.id]?.map(([unit,anchor,q,tr])=>[unit,q,tr].join(' ')).join(' '),x.no,x.full,x.type,x.desc,x.q,x.ex,x.info,x.z&&zone[x.z],x.doc&&D[x.doc].name,x.doc&&D[x.doc].no,x.doc&&D[x.doc].full,x.kind==='case'&&'TSUE Trybunał Sprawiedliwości',x.z==='eu'&&'UE',x.z==='jp'&&'JP',x.t!==undefined&&topics[x.t],x.refs?.map(ref).join(' '),x.kind==='doc'&&related(x.id).map(a=>a.name).join(' '),x.kind==='rule'&&x.no.includes('Art.')?'artykuł':''].filter(Boolean).join(' ');
 const indexes=Object.fromEntries(data.map(x=>[x.id,normalize(flds(x))]));
 function tile(x){
 let n=related(x.id).length,isDoc=x.kind==='doc',isRule=x.kind==='rule';
-let meta=isRule?D[x.doc].name+' · '+x.no:x.no;
-let left=isDoc?ic('doc',17)+n+(soft(x.id)?' omówienia':n===1?' przepis':n<5?' przepisy':' przepisów'):isRule?ic('book',17)+'Omówienie':x.kind==='case'?ic('gavel',17)+'Wyrok TSUE':ic('stack',17)+'Powiązania · '+x.refs.length;
+let meta=isRule?citeLibraryLink(x):x.no;
+let left=isDoc?ic('doc',17)+n+(soft(x.id)?' omówienia':n===1?' przepis':n<5?' przepisy':' przepisów'):isRule?ic('book',17)+'Opis i cytat':x.kind==='case'?ic('gavel',17)+'Wyrok TSUE':ic('stack',17)+'Powiązania · '+x.refs.length;
 let right=isDoc?x.type:isRule?(soft(x.doc)?'Materiał niewiążący':delay.includes(x.id)?'Odroczone stosowanie':topics[x.t]):x.kind==='case'?topics[x.t]:'Pojęcie';
 return '<article class="tile"><div class="row space">'+regions(x)+mark(x.id)+'</div><h3>'+btn('open',x.name,x.id,'open')+'</h3><div class="meta">'+meta+'</div><p>'+(isRule?x.q:x.desc)+'</p><div class="tilefoot"><span class="row">'+left+'</span><span>'+right+'</span></div></article>'
 }
@@ -310,14 +810,14 @@ let shown=match(cat);
 $('#sx').innerHTML=query?'<button aria-label="Wyczyść wyszukiwanie" class="icon" data-a="clear">'+ic('close',17)+'</button>':'<span class="kbd">/</span>';
 $('#tabs').innerHTML=Object.entries(tabs).map(([k,v])=>'<button aria-pressed="'+(k===cat)+'" class="tab '+(cat===k?'on':'')+'" '+act('tab',k)+'>'+ic(tabico[k]||'grid',18)+v+'<span class="qty">'+match(k).length+'</span></button>').join('');
 $('#filters').innerHTML='<div class="tags">'+[['','Wszystkie'],...Object.entries(zone)].map(([k,v])=>'<button aria-pressed="'+(country===k)+'" class="chip '+(country===k?'on':'')+'" '+act('country',k)+'>'+(k?flag(k):'')+v+'</button>').join('')+'</div>'+select('topic','Wszystkie tematy',topicList,topi);
-$('#result').innerHTML=(cat==='rule'?'<p class="hint">Przepisy w skrócie i osobno oznaczone fragmenty wytycznych. Otwórz kartę, aby sprawdzić przykład i źródło.</p>':'')+'<div class="grid">'+(shown.map(tile).join('')||(isSaved&&!saved.size?empty('Brak zakładek','Zaznacz ikonę zakładki na karcie w bibliotece.',primary('home','Przejdź do biblioteki')):empty('Brak wyników','Zmień temat, wpisz krótszą frazę lub sprawdź pozostałe kategorie.',primary('reset','Wyczyść filtry'))))+'</div>';
+$('#result').innerHTML=(cat==='rule'?'<p class="hint">Otwórz kartę, aby przeczytać objaśnienie i cytat. Podkreślony odnośnik ↗ prowadzi do tekstu źródłowego.</p>':'')+'<div class="grid">'+(shown.map(tile).join('')||(isSaved&&!saved.size?empty('Brak zakładek','Zaznacz ikonę zakładki na karcie w bibliotece.',primary('home','Przejdź do biblioteki')):empty('Brak wyników','Zmień temat, wpisz krótszą frazę lub sprawdź pozostałe kategorie.',primary('reset','Wyczyść filtry'))))+'</div>';
 }
 const empty=(h,p,b)=>'<div class="empty"><h2>'+h+'</h2><p>'+p+'</p>'+b+'</div>';
 const infoLinks=(ids,short=false)=>'<div class="slinks">'+ids.map(id=>{let x=all[id];return btn('open','<span>'+(x.doc?(short?D[x.doc].name+' · ':'')+x.no:x.no)+'</span>'+x.name,id,'slink')}).join('')+'</div>';
 function go(k){if(k==='lib'||k==='saved'){cat=k==='lib'?'doc':'any';topi=query=country=''}page=k;draw();window.scrollTo(0,0)}
 function draw(){head();if(page==='lib'||page==='saved')library();else if(page==='compare')compare();else if(page==='flash')flash();else quiz()}
 function outbound(url,label){return '<a target="_blank" rel="noopener noreferrer" class="btn" href="'+url+'">'+ic('globe',17)+label+'</a>'}
-const about='<h2 id="dtitle">O źródłach i postępach</h2><h3>Zakres</h3><p>Wybrane regulacje Unii Europejskiej i Japonii, orzeczenia TSUE oraz wytyczne. Materiał do samodzielnej nauki, sprawdzony 16 grudnia 2026 r. Bez automatycznych aktualizacji.</p><h3>Jak czytać karty</h3><p>Opisy to polskie omówienia. Numer przepisu wskazuje miejsce w źródle. Tłumaczenia japońskich terminów są pomocnicze. W sekcji przepisów wyróżniono też fragmenty niewiążących dokumentów. Przykłady służą nauce i nie stanowią porady prawnej.</p><h3>Twoje dane</h3><p>Zakładki, opanowane fiszki i wyniki quizów są przechowywane lokalnie w tej przeglądarce. Inne urządzenie lub kopia offline mają osobny postęp.</p>';
+const about='<h2 id="dtitle">O źródłach i postępach</h2><h3>Zakres</h3><p>Wybrane regulacje Unii Europejskiej i Japonii, orzeczenia TSUE oraz wytyczne. Materiał do samodzielnej nauki, sprawdzony 16 grudnia 2026 r. Bez automatycznych aktualizacji.</p><h3>Jak czytać karty</h3><p>Cytaty obejmują wybrane przepisy lub ich fragmenty. Teksty unijne pochodzą z polskiej wersji EUR-Lex, a japońskie ustawy z e-Gov. Wyróżniono niewiążące wytyczne METI i MIC. Numery stron drukowanych mogą różnić się od numerów stron pliku PDF. Przekłady na polski z japońskiego i angielskiego są robocze. Przycisk „Kopiuj cytat” kopiuje oryginał, oznaczenie i link. Dla pełnego kontekstu sprawdź także wyjątki i terminy stosowania w podlinkowanym akcie. Przykłady służą nauce i nie stanowią porady prawnej.</p><h3>Twoje dane</h3><p>Zakładki, opanowane fiszki i wyniki quizów są przechowywane lokalnie w tej przeglądarce. Inne urządzenie lub kopia offline mają osobny postęp.</p>';
 function showDetail(id,back=false){
  if(!dlg.open){detail=[];focusOrigin=document.activeElement}
  if(!back)detail.push({id,y:0});
@@ -334,10 +834,12 @@ function showDetail(id,back=false){
  if(x.doc==='ap')s+='<div class="example">Sprawdź zakres i terminy '+link('open','nowelizacji APPI z 2026 r.','ap')+'.</div>';
  if(x.q)s+='<h3>'+x.q+'</h3>';
  s+='<p>'+x.desc+'</p>';
+ if(x.kind==='rule')s+=quotePanels(x);
  if(x.ex)s+='<div class="example"><b>'+(x.kind==='case'?'Wniosek z orzeczenia':'Przykład')+'</b>'+x.ex+'</div>';
  if(x.doc){let others=terms.filter(t=>t.refs.includes(id));if(others.length)s+='<h3>Powiązane pojęcia</h3><div class="tags">'+others.map(t=>btn('open',t.name,t.id,'chip')).join('')+'</div>';let cs=cases.filter(c=>c.refs.includes(id));if(cs.length)s+='<h3>Wyroki TSUE</h3>'+infoLinks(cs.map(c=>c.id))}
  }
- if(getUrl(x))s+='<div class="source">'+outbound(getUrl(x),x.kind==='case'?'Wyrok w EUR-Lex':x.z==='eu'?'Tekst w EUR-Lex':soft(d.id)?'Otwórz dokument PDF':'Tekst w e-Gov')+(d.more?outbound(...d.more):'')+'</div>';
+ if(!x.doc&&getUrl(x))s+='<div class="source">'+outbound(getUrl(x),x.kind==='case'?'Wyrok w EUR-Lex':x.z==='eu'?'Tekst w EUR-Lex':soft(d.id)?'Otwórz dokument PDF':'Tekst w e-Gov')+(d.more?outbound(...d.more):'')+'</div>';
+ if(x.doc&&d.more)s+='<div class="source">'+outbound(...d.more)+'</div>';
  if(rs)s+='<h3>'+(x.kind==='doc'?(soft(x.id)?'Omówione fragmenty':'Wybrane przepisy'):'Powiązane przepisy i źródła')+'</h3>'+infoLinks(rs,x.kind!=='doc');
  }
  dlg.innerHTML='<div class="bar">'+(detail.length>1?btn('back','Wróć','','back'):'<strong>'+(x?({doc:'Dokument',rule:soft(x.doc)?'Wytyczne':'Przepis',case:'Orzeczenie',term:'Pojęcie'}[x.kind]):'Prawo AI')+'</strong>')+'<div class="row">'+(x?mark(id):'')+'<button aria-label="Zamknij" class="icon" data-a="close">'+ic('close',23)+'</button></div></div><div class="panel">'+s+'</div>';
@@ -365,7 +867,7 @@ function flash(){
  let r=deck[pos];
  h+='<section class="study"><div class="row space"><div class="row">'+region(r.z)+'<span class="quiet">'+(pos+1)+' z '+deck.length+'</span></div>'+mark(r.id)+'</div>'+progress(pos,deck.length)+'<div class="meta">'+ref(r.id)+(delay.includes(r.id)?' · Odroczone stosowanie':'')+(soft(r.doc)?' · Materiał niewiążący':'')+'</div><h2>'+r.q+'</h2>';
  if(!flip)h+='<div class="row space">'+primary('flip',ic('eye')+'Pokaż odpowiedź')+'<span class="quiet">Opanowane łącznie · '+known.size+' / '+rules.length+'</span></div>';
- else h+='<p>'+r.desc+'</p><div class="example">'+r.ex+'</div>'+link('open','Zobacz źródło i powiązania',r.id)+'<div class="row space" style="margin-top:24px">'+btn('rate',ic('repeat',18)+'Do powtórki','no')+primary('rate',ic('ok',18)+'Znam','yes')+'</div>';
+ else h+='<p>'+r.desc+'</p><div class="example">'+r.ex+'</div>'+link('open','Zobacz cytat i źródło',r.id)+'<div class="row space" style="margin-top:24px">'+btn('rate',ic('repeat',18)+'Do powtórki','no')+primary('rate',ic('ok',18)+'Znam','yes')+'</div>';
  h+='</section>'
  }
  root.innerHTML='<div class="narrow">'+h+'</div>';
@@ -401,6 +903,7 @@ document.addEventListener('click',ev=>{
  case 'open':if(dlg.open)detail.at(-1).y=dlg.scrollTop;showDetail(id);break;
  case 'back':detail.pop();showDetail(detail.at(-1).id,true);break;
  case 'close':dlg.close();break;
+ case 'copyQuote':copyQuote(R[id],b);break;
  case 'save':{
  let adding=!saved.has(id);if(adding)saved.add(id);else saved.delete(id);set('saved',[...saved]);
  head();document.querySelectorAll('.mark[data-id="'+id+'"]').forEach(el=>{el.outerHTML=mark(id)});
@@ -437,6 +940,17 @@ document.addEventListener('keydown',e=>{if(dlg.open||e.altKey||e.ctrlKey||e.meta
  if(e.target.matches('input,select,textarea'))return;
  if(e.key==='/'){e.preventDefault();if(!$('#search'))go('lib');$('#search').focus()}
 });
+function openRoute(){
+ const key=window.location?.hash?.slice(1)||'';
+ if(key!=='przepisy'&&!Object.hasOwn(R,key))return;
+ if(dlg.open)dlg.close();
+ page='lib';cat='rule';topi=query=country='';
+ draw();
+ $('#tabs')?.scrollIntoView?.({block:'start'});
+ if(key!=='przepisy')showDetail(key);
+}
 draw();
+openRoute();
+window.addEventListener?.('hashchange',openRoute);
 
 </script></body></html>
