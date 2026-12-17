@@ -87,6 +87,8 @@ dialog::backdrop{background:#0b1c3e66;backdrop-filter:blur(2px)}body:has(dialog[
 .readact:hover{background:#f3f7ff;border-color:#95b8ef}.actsign{display:grid;place-items:center;flex:none;width:45px;height:49px;border-radius:7px;background:var(--dark);color:white;font:31px var(--serif);box-shadow:inset 5px 0 #2754a0}.acttitle b{display:block;font:700 1.27rem/1.26 var(--serif)}.acttitle>span{display:block;font-size:.88rem;color:var(--muted);margin-top:3px}.readact strong{margin-left:auto;color:var(--blue);font-size:.93rem;white-space:nowrap}.readact strong span{font-size:1.16rem}
 @media(max-width:570px){.readact{gap:10px;padding:13px 11px}.actsign{width:34px;height:42px;font-size:26px}.acttitle b{font-size:1.05rem}.acttitle>span{font-size:.76rem;line-height:1.4}.readact strong{font-size:.8rem}}
 
+.model-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:11px;padding:0 4px;font-size:.88rem;font-weight:600}.model-links a{text-decoration:none}.model-links a:hover{text-decoration:underline}
+
 </style>
 </head>
 <body><a class="skip" href="#main">Przejdź do treści</a>
@@ -95,7 +97,8 @@ dialog::backdrop{background:#0b1c3e66;backdrop-filter:blur(2px)}body:has(dialog[
 <footer class="wrap"><span>Materiały do nauki · 17 grudnia 2026</span><button data-a="about" class="link">O źródłach i postępach</button></footer>
 <dialog id="detail" aria-labelledby="dtitle"></dialog><div class="toast" id="toast" role="status"></div>
 <script>
-const topics=['Podstawy','Nadzór człowieka','Ryzyko','Przejrzystość','Dane osobowe','Odpowiedzialność','Procedura','Kompetencje'];
+const gpaiTopic=8;
+const topics=['Podstawy','Nadzór człowieka','Ryzyko','Przejrzystość','Dane osobowe','Odpowiedzialność','Procedura','Kompetencje','Modele AI ogólnego przeznaczenia'];
 const eu='https://eur-lex.europa.eu/eli/',jp='https://laws.e-gov.go.jp/law/',meti='https://www.meti.go.jp/shingikai/mono_info_service/';
 const docs=[
 ['ai','eu','AI Act','Rozporządzenie (UE) 2024/1689','Rozporządzenie','Klasyfikacja ryzyka, zakazane praktyki i obowiązki związane ze stosowaniem AI.',eu+'reg/2024/1689/2026-07-27/pol','Akt w sprawie sztucznej inteligencji','Tekst skonsolidowany z 27 lipca 2026 r. Wymogi stosuje się etapami. Przy systemach wysokiego ryzyka zacznij od art. 6, 111 i 113.',[eu+'reg/2026/1744/oj/pol','Nowelizacja 2026/1744']],
@@ -111,6 +114,21 @@ const docs=[
 ].map(([id,z,name,no,type,desc,url,full,info,more])=>({id,z,name,no,type,desc,url,full,info,more,kind:'doc'}));
 const D=Object.fromEntries(docs.map(x=>[x.id,x]));
 const rules=[
+["a51", "ai", "Art. 51 ust. 2", gpaiTopic, "Ryzyko systemowe i próg obliczeń", "Kiedy model ogólnego przeznaczenia ma ryzyko systemowe?", "Art. 51 przewiduje klasyfikację na podstawie zdolności dużego oddziaływania albo decyzji Komisji. Przekroczenie 10²⁵ FLOP użytych do treningu tworzy domniemanie zdolności dużego oddziaływania. Kryteria decyzji Komisji zawiera załącznik XIII.", "Model poniżej progu może wymagać odrębnej oceny według kryteriów z załącznika XIII."],
+["a52", "ai", "Art. 52 ust. 1", gpaiTopic, "Powiadomienie Komisji o modelu", "Ile czasu ma dostawca na powiadomienie Komisji?", "Po spełnieniu przesłanki z art. 51 ust. 1 lit. a lub stwierdzeniu, że zostanie spełniona, dostawca powiadamia Komisję niezwłocznie, najpóźniej w ciągu dwóch tygodni. Ust. 2 pozwala przedstawić uzasadnienie, dlaczego wyjątkowo model nie stwarza ryzyka systemowego.", "Dostawca ustala jeszcze w toku treningu, że próg zostanie przekroczony. Dokumentuje datę uzyskania tej informacji."],
+["a53-obowiazki", "ai", "Art. 53 ust. 1", gpaiTopic, "Dokumentacja i prawa autorskie", "Jakie obowiązki ma dostawca modelu ogólnego przeznaczenia?", "Art. 53 ust. 1 obejmuje dokumentację dla organów, informacje dla integratorów, politykę przestrzegania prawa autorskiego UE oraz publiczne streszczenie treści treningowych. Wyjątek otwartej licencji z ust. 2 obejmuje lit. a i b pod określonymi warunkami i nie ma zastosowania do modeli z ryzykiem systemowym.", "Integrator potrzebuje informacji o ograniczeniach modelu, aby ocenić jego przydatność do swojego systemu. Zakres informacji opisuje załącznik XII."],
+["a54", "ai", "Art. 54 ust. 1", gpaiTopic, "Przedstawiciel dostawcy spoza UE", "Kiedy dostawca z Japonii musi ustanowić przedstawiciela w Unii?", "Dostawca z państwa trzeciego ustanawia przedstawiciela w UE przed wprowadzeniem modelu do obrotu w Unii. Ust. 3 określa minimalny zakres zadań, a ust. 6 przewiduje wyjątek dla określonych modeli udostępnianych na otwartej licencji, z wyłączeniem modeli z ryzykiem systemowym.", "Dostawca z Tokio przed udostępnieniem modelu w UE sprawdza warunki licencji, jawność parametrów i status ryzyka systemowego."],
+["a55-obowiazki", "ai", "Art. 55 ust. 1", gpaiTopic, "Incydenty, ograniczanie ryzyka i cyberbezpieczeństwo", "Co oprócz testów musi robić dostawca modelu z ryzykiem systemowym?", "Poza oceną i testami dostawca ocenia i ogranicza ryzyko systemowe, dokumentuje poważne incydenty i przekazuje bez zbędnej zwłoki odpowiednie informacje o nich oraz o możliwych działaniach naprawczych. Zapewnia też odpowiedni poziom cyberbezpieczeństwa modelu i jego infrastruktury fizycznej.", "Po poważnym incydencie dostawca ustala jego skutki, dokumentuje dostępne ustalenia i zgłasza informacje właściwym organom."],
+["a56", "ai", "Art. 56 ust. 6", gpaiTopic, "Kodeksy praktyk dla dostawców", "Jaką funkcję pełnią kodeksy praktyk?", "Kodeksy pomagają dostawcom wykazać spełnienie obowiązków z art. 53 i 55 na zasadach przewidzianych w tych przepisach. Art. 56 określa udział Urzędu ds. AI, Rady ds. AI i Komisji w opracowywaniu, monitorowaniu i ocenie kodeksów.", "Dostawca mapuje swoje procedury na obowiązki ustawowe oraz zobowiązania przyjęte w kodeksie."],
+["a88", "ai", "Art. 88 ust. 1", gpaiTopic, "Nadzór nad dostawcami modeli", "Kto egzekwuje przepisy rozdziału V?", "Wyłączne uprawnienia do nadzorowania i egzekwowania rozdziału V ma Komisja, która powierza wykonywanie zadań Urzędowi ds. AI. Organy krajowe mogą w warunkach z ust. 2 wnioskować o wykonanie tych uprawnień.", "Krajowy organ bada gotowy system. Gdy problem dotyczy obowiązków dostawcy modelu, sprawdza podstawy zwrócenia się do Komisji."],
+["a89", "ai", "Art. 89 ust. 2", gpaiTopic, "Skarga dostawcy niższego szczebla", "Kto może złożyć skargę w sprawie naruszenia przez dostawcę modelu?", "Dostawca niższego szczebla ma prawo złożyć uzasadnioną skargę. Ust. 2 wymienia informacje potrzebne do jej rozpatrzenia, w tym dane dostawcy, fakty, właściwe przepisy i uzasadnienie.", "Firma integrująca model opisuje braki w dokumentacji, wskazuje art. 53 i dołącza korespondencję z dostawcą."],
+["a90", "ai", "Art. 90 ust. 1", gpaiTopic, "Ostrzeżenie panelu naukowego", "Kiedy panel naukowy może wydać ostrzeżenie kwalifikowane?", "Panel może ostrzec Urząd ds. AI, gdy ma podstawy podejrzewać konkretne ryzyko na poziomie Unii albo spełnienie warunków art. 51. Komisja może następnie skorzystać z uprawnień przewidzianych w tej sekcji.", "Panel wskazuje udokumentowane ryzyko i okoliczności, które uzasadniają dalsze badanie modelu."],
+["a91", "ai", "Art. 91 ust. 1", gpaiTopic, "Żądanie dokumentacji i informacji", "Jak Komisja może pozyskać dokumentację modelu?", "Komisja może żądać informacji i dokumentacji na zasadach art. 91. Sprawdź podstawę i cel żądania, wskazany termin oraz konsekwencje niewykonania.", "Dostawca po otrzymaniu żądania identyfikuje właściwą wersję modelu i kompletuje dokumentację dla organu."],
+["a92", "ai", "Art. 92 ust. 3", gpaiTopic, "Ocena modelu i dostęp techniczny", "Czy Komisja może żądać dostępu do modelu?", "W przypadkach określonych w art. 92 Urząd ds. AI może oceniać model po konsultacji z Radą ds. AI. Na potrzeby oceny Komisja może żądać dostępu m.in. przez API lub za pośrednictwem innych narzędzi, w tym dostępu do kodu źródłowego.", "Dokumenty dostawcy okazują się niewystarczające do oceny wykonania obowiązków. Organ bada potrzebę dostępu do modelu."],
+["a93", "ai", "Art. 93 ust. 1", gpaiTopic, "Środki naprawcze wobec dostawcy", "Jakich środków może zażądać Komisja?", "W warunkach art. 93 Komisja może żądać działań służących zgodności lub ograniczających ryzyko, a w określonych przypadkach także ograniczenia udostępniania, wycofania z rynku lub z użytku. Ust. 3 przewiduje decyzję nadającą moc wiążącą określonym zobowiązaniom dostawcy.", "Po ocenie modelu Komisja bada, czy zobowiązania dostawcy mogą skutecznie ograniczyć stwierdzone ryzyko."],
+["a94", "ai", "Art. 94", gpaiTopic, "Prawa proceduralne dostawcy", "Skąd wynikają gwarancje proceduralne dostawcy?", "Art. 94 nakazuje odpowiednie stosowanie art. 18 rozporządzenia 2019/1020 i zachowuje szczególne gwarancje AI Act. Przy karze sprawdź też prawo do bycia wysłuchanym z art. 101 ust. 2.", "Dostawca analizuje podstawę decyzji i możliwość przedstawienia stanowiska przed przyjęciem środka."],
+["a101", "ai", "Art. 101 ust. 1", gpaiTopic, "Kary dla dostawców modeli", "Jaką maksymalną karę może nałożyć Komisja na dostawcę modelu?", "Przy wskazanych naruszeniach umyślnych lub wynikających z zaniedbania pułap to 3% całkowitego rocznego światowego obrotu w poprzednim roku obrotowym albo 15 mln euro, zależnie od tego, która kwota jest wyższa. Ust. 2 i 5 dotyczą wysłuchania i kontroli sądowej.", "Dostawca nie zapewnia dostępu wymaganego zgodnie z art. 92. Przy ocenie sankcji sprawdza się podstawę żądania i przesłanki art. 101."],
+["a111", "ai", "Art. 111 ust. 3", gpaiTopic, "Termin dla wcześniej wprowadzonych modeli", "Kiedy starszy model musi spełnić wymogi AI Act?", "Dostawcy modeli ogólnego przeznaczenia wprowadzonych do obrotu przed 2 sierpnia 2025 r. mają czas na dostosowanie do 2 sierpnia 2027 r. Przy kolejnych wersjach trzeba ustalić datę wprowadzenia właściwego modelu.", "Usługa działa od 2026 r. na bazie modelu wprowadzonego w 2024 r. Termin dla modelu ustala się odrębnie od terminów dla gotowego systemu."],
 ['a14','ai','Art. 14',1,'Nadzór człowieka','Co musi móc zrobić osoba nadzorująca system wysokiego ryzyka?','System trzeba zaprojektować tak, aby osoby fizyczne mogły skutecznie go nadzorować. Odpowiednio do ryzyka powinny rozumieć ograniczenia, dostrzegać błędy i nadmierne zaufanie do AI, interpretować wynik, pominąć go lub odwrócić oraz móc bezpiecznie zatrzymać działanie.','Rekruter widzi negatywną ocenę. Sprawdź, czy może ją zakwestionować i poprowadzić rekrutację inaczej.'],
 ['m22','me','Część 2.2',1,'Wsparcie czy zastąpienie osądu?','Jak METI rozróżnia dwie funkcje AI?','W modelu pomocniczym człowiek sam ocenia wynik. W modelu opartym na poleganiu na AI system ma przejąć określone zadanie lub osąd. Analiza uwzględnia m.in. konieczność i racjonalność powierzenia zadania, ograniczenia prawne oraz ryzyko dla innych.','O tym, czy wolno polegać na wyniku, nie przesądza nazwa „asystent”. Porównaj treść zadania z rzeczywistym wykorzystaniem rekomendacji.',20],
 ['g22','gd','Art. 22 ust. 1–2',1,'Decyzja wyłącznie automatyczna','Kiedy wchodzi w grę art. 22 ust. 1 RODO?','Gdy indywidualna decyzja opiera się wyłącznie na automatycznym przetwarzaniu danych osobowych i wywołuje skutki prawne lub podobnie istotnie wpływa na osobę. Wyjątki dotyczą niezbędności dla zawarcia lub wykonania umowy, upoważnienia prawnego z zabezpieczeniami albo wyraźnej zgody. Ust. 4 ogranicza wykorzystanie danych szczególnych kategorii.','Sam algorytm układający playlistę zwykle nie spełnia progu istotności. Automatyczna odmowa kredytu wymaga już takiej analizy.'],
@@ -203,6 +221,7 @@ const rules=[
 ["ad7", "ad", "Art. 7", 6, "Wniosek z brakami formalnymi", "Czy system może pozostawić niekompletny wniosek bez dalszego biegu?", "Organ musi bez zwłoki rozpocząć badanie po dotarciu wniosku do jego urzędu. Przy brakach formalnych powinien szybko wezwać do uzupełnienia w odpowiednim terminie albo odmówić przyznania żądanego uprawnienia. Istotne jest ustalenie momentu wpływu.", "Portal po odebraniu dokumentu nie przekazuje go dalej z powodu niskiej pewności odczytu. Sprawdź, czy wniosek już dotarł do organu."],
 ["ad9", "ad", "Art. 9 ust. 1", 6, "Informacja o stanie sprawy", "Jakiej odpowiedzi na pytanie o przebieg procedury powinien udzielić organ?", "Na żądanie wnioskodawcy organ ma starać się wskazać etap badania wniosku i przewidywany termin rozstrzygnięcia. Wyjaśnienie stanu sprawy i podanie przyczyn późniejszej odmowy z art. 8 pełnią różne funkcje.", "Chatbot urzędu odpowiada tylko „sprawa w toku”. Porównaj tę odpowiedź z informacją, której uzyskanie ma ułatwiać art. 9."]
 ].map(([id,doc,no,t,name,q,desc,ex,page])=>({id,doc,no,t,name,q,desc,ex,page,z:D[doc].z,kind:'rule'}));
+const modelCards=new Set(['a53','a55', ...rules.filter(rule=>rule.t===gpaiTopic).map(rule=>rule.id)]);
 const R=Object.fromEntries(rules.map(x=>[x.id,x]));
 const cases=[
 ['sch','SCHUFA Holding','C‑634/21 · 7.12.2023','Scoring może stanowić samodzielną decyzję w rozumieniu art. 22 RODO, jeśli od wyniku w decydującym stopniu zależy zawarcie, wykonanie lub zakończenie umowy przez podmiot trzeci.','Zbadaj rzeczywistą rolę punktacji u odbiorcy. Sam podział pracy między biuro informacji i bank nie wyłącza art. 22.','62021CJ0634',['g22','g4'],1],
@@ -326,8 +345,12 @@ for(const [id,keys] of Object.entries({"a8": ["t8", "eu-purpose"], "a9": ["eu-ri
     if(!t.refs.includes(id))t.refs.push(id);
   }
 }
+for(const term of terms.filter(t=>t.id==='eu-model'||t.id==='eu-systemic')){
+ const ids=term.id==='eu-model'?'a53-obowiazki a54 a56 a88 a89 a91 a92 a94 a101 a111':'a51 a52 a55-obowiazki a90 a93';
+ term.refs.push(...ids.split(' '));
+}
 const data=[...docs,...rules,...terms,...cases],all=Object.fromEntries(data.map(x=>[x.id,x]));
-const additions=new Set(["a8", "a9", "a10", "a11", "a13", "a15", "a16", "a20", "a23", "a25", "a27", "a53", "a55", "a85", "g5", "g6", "g9", "g16", "g17", "g21", "g25", "g28", "g32", "g35", "p7", "p9", "j1", "j4", "j5", "j6", "j8", "j9", "j10", "j11", "j12", "j17", "j20", "j25", "ap20", "ap21", "ap22", "ap23", "ap24", "ap25", "ap26", "ap28", "ap36", "ap37", "ap40", "ad5", "ad7", "ad9"]);
+const additions=new Set([...modelCards,"a8", "a9", "a10", "a11", "a13", "a15", "a16", "a20", "a23", "a25", "a27", "a53", "a55", "a85", "g5", "g6", "g9", "g16", "g17", "g21", "g25", "g28", "g32", "g35", "p7", "p9", "j1", "j4", "j5", "j6", "j8", "j9", "j10", "j11", "j12", "j17", "j20", "j25", "ap20", "ap21", "ap22", "ap23", "ap24", "ap25", "ap26", "ap28", "ap36", "ap37", "ap40", "ad5", "ad7", "ad9"]);
 const delay=[...["a8", "a9", "a10", "a11", "a13", "a15", "a16", "a20", "a23", "a25", "a27"],'a6','a14','a12','a26'];
 const related=id=>rules.filter(r=>r.doc===id);
 const soft=d=>['me','gu'].includes(d);
@@ -446,6 +469,21 @@ ${multi(18,i=>tree(i*14,289+rand()*23,.44+rand()*1.5,deep))}
 </script><script>
 'use strict';
 const quotations = {
+  "a51": [["Art. 51 ust. 2 · fragment", "art_51", "W przypadku modelu AI ogólnego przeznaczenia, którego łączna liczba obliczeń wykorzystywanych do jego trenowania mierzona w operacjach zmiennoprzecinkowych jest większa niż 10²⁵"]],
+  "a52": [["Art. 52 ust. 1 · fragment", "art_52", "W przypadku gdy model AI ogólnego przeznaczenia spełnia warunki, o których mowa w art. 51 ust. 1 lit. a), odpowiedni dostawca powiadamia"]],
+  "a53-obowiazki": [["Art. 53 ust. 1 lit. c · fragment", "art_53", "wprowadzają politykę służącą zapewnieniu zgodności z prawem Unii dotyczącym prawa autorskiego i praw pokrewnych, w szczególności z myślą o identyfikacji i zastosowaniu"]],
+  "a54": [["Art. 54 ust. 1 · fragment", "art_54", "Przed wprowadzeniem swoich modeli AI ogólnego przeznaczenia do obrotu w Unii dostawcy mający siedzibę w państwach trzecich ustanawiają – na podstawie pisemnego"]],
+  "a55-obowiazki": [["Art. 55 ust. 1 lit. b · fragment", "art_55", "oceniają i ograniczają ewentualne ryzyko systemowe na poziomie Unii, w tym jego źródła, które może wynikać z rozwoju, wprowadzania do obrotu lub"]],
+  "a56": [["Art. 56 ust. 6 · fragment", "art_56", "Komisja i Rada ds. AI regularnie monitorują i oceniają realizację przez uczestników celów kodeksów praktyk oraz wkład tych kodeksów w należyte stosowanie"]],
+  "a88": [["Art. 88 ust. 1 · fragment", "art_88", "Komisja ma wyłączne uprawnienia do nadzorowania i egzekwowania przestrzegania przepisów rozdziału V, przy uwzględnieniu gwarancji proceduralnych na podstawie art. 94. Komisja powierza"]],
+  "a89": [["Art. 89 ust. 2 · fragment", "art_89", "Dostawcy niższego szczebla mają prawo wniesienia skargi dotyczącej naruszenia niniejszego rozporządzenia. Skarga musi być należycie uzasadniona i zawierać co najmniej:"]],
+  "a90": [["Art. 90 ust. 1 · fragment", "art_90", "Panel naukowy może wydawać ostrzeżenia kwalifikowane skierowane do Urzędu ds. AI, w przypadku gdy ma powody podejrzewać, że:"]],
+  "a91": [["Art. 91 ust. 1 · fragment", "art_91", "Komisja może zwrócić się do dostawcy danego modelu AI ogólnego przeznaczenia z wnioskiem o przedstawienie dokumentacji sporządzonej przez niego zgodnie art. 53"]],
+  "a92": [["Art. 92 ust. 3 · fragment", "art_92", "Do celów ust. 1 Komisja może zwrócić się z wnioskiem o udzielenie dostępu do danego modelu AI ogólnego przeznaczenia za pośrednictwem API"]],
+  "a93": [["Art. 93 ust. 1 · fragment", "art_93", "W miarę konieczności i w stosownych przypadkach Komisja może zwrócić się do dostawców z żądaniem dotyczącym:"]],
+  "a94": [["Art. 94 · fragment", "art_94", "Art. 18 rozporządzenia (UE) 2019/1020 stosuje się odpowiednio do dostawców modeli AI ogólnego przeznaczenia, bez uszczerbku dla bardziej szczególnych praw proceduralnych przewidzianych"]],
+  "a101": [["Art. 101 ust. 1 · fragment", "art_101", "Komisja może nakładać na dostawców modeli AI ogólnego przeznaczenia kary pieniężne nieprzekraczające 3 % ich całkowitego rocznego światowego obrotu w poprzednim roku"]],
+  "a111": [["Art. 111 ust. 3 · fragment", "art_111", "Dostawcy modeli AI ogólnego przeznaczenia, które zostały wprowadzone do obrotu przed dniem 2 sierpnia 2025 r., podejmują niezbędne kroki w celu spełnienia"]],
  "a8": [["Art. 8 ust. 1 · fragment", "art_8", "przy uwzględnieniu ich przeznaczenia oraz powszechnie uznanego stanu wiedzy technicznej w dziedzinie AI"]],
  "a9": [["Art. 9 ust. 1 · fragment", "art_9", "Ustanawia się, wdraża, dokumentuje i obsługuje system zarządzania ryzykiem w odniesieniu do systemów AI wysokiego ryzyka."]],
  "a10": [["Art. 10 ust. 2 · fragment", "art_10", "Zbiory danych treningowych, walidacyjnych i testowych podlegają praktykom w zakresie zarządzania danymi"]],
@@ -1040,7 +1078,7 @@ function pageh(h,p){return '<div class="pageh"><h1>'+h+'</h1><p>'+p+'</p></div>'
 function library(){
 const saveView=page==='saved';
 root.innerHTML=(saveView?pageh('Zapisane','Twoje zakładki w tej przeglądarce.'):'<section class="hero"><div><h1>Prawo AI w UE i Japonii</h1><p>Poznaj przepisy, porównaj oba systemy i sprawdź swoją wiedzę.</p><div class="row">'+primary('go',ic('cards')+(known.size?'Wróć do fiszek':'Rozpocznij naukę'),'flash')+'<span class="count"><span class="ring" style="--progress:'+100*known.size/rules.length+'%"></span><span>Opanowane fiszki <strong>'+known.size+' / '+rules.length+'</strong></span></span></div></div>'+sceneHTML+'</section>')+
-(!saveView?'<a class="readact" href="./akt.html"><span class="actsign" aria-hidden="true">§</span><span class="acttitle"><b>AI Act · Komentarz</b><span>119 artykułów · 14 załączników · 227 motywów</span></span><strong>Otwórz <span aria-hidden="true">→</span></strong></a>':'')+
+(!saveView?'<a class="readact" href="./akt.html"><span class="actsign" aria-hidden="true">§</span><span class="acttitle"><b>AI Act · Komentarz</b><span>119 artykułów · 14 załączników · 227 motywów</span></span><strong>Otwórz <span aria-hidden="true">→</span></strong></a><div class="model-links"><a href="#modele-ai">Przepisy o modelach AI ogólnego przeznaczenia →</a><a href="./akt.html#51">Rozdział V w komentarzu →</a></div>':'')+
 '<div class="subhead"><h2>'+(saveView?'Materiały':'Biblioteka')+'</h2><label class="search">'+ic('search',21)+'<input type="search" autocomplete="off" id="search" aria-label="Szukaj w bibliotece" placeholder="Szukaj w bibliotece…" value="'+safe(query)+'"><span id="sx"></span></label></div><div class="tabs" id="tabs"></div><div class="top" id="filters"></div><div id="result" aria-live="polite"></div>';
 results();
 }
@@ -1107,7 +1145,7 @@ return '<article class="tile"><div class="row space">'+regions(x)+mark(x.id)+'</
 }
 function results(){
 let isSaved=page==='saved',words=normalize(query).split(' ').filter(Boolean);
-let items=data.filter(x=>(!isSaved||saved.has(x.id))&&(!country||x.z===country)&&inGlossary(x)&&byRuleSource(x)&&(topi===''||(x.kind==='doc'?related(x.id).some(r=>r.t==topi):x.t==topi))&&words.every(w=>indexes[x.id].includes(w)));
+let items=data.filter(x=>(!isSaved||saved.has(x.id))&&(!country||x.z===country)&&inGlossary(x)&&byRuleSource(x)&&(topi===''||(x.kind==='doc'?related(x.id).some(r=>r.t==topi):topi==gpaiTopic?modelCards.has(x.id):x.t==topi))&&words.every(w=>indexes[x.id].includes(w)));
 let tabs=words.length||isSaved?{any:'Wszystkie',...tabnames}:tabnames;
 if(!tabs[cat])cat='doc';
 const match=k=>items.filter(x=>k==='any'||x.kind===k);
@@ -1138,7 +1176,7 @@ function showDetail(id,back=false){
  if(x.doc)s+='<div class="quiet">'+(soft(x.doc)?'Materiał niewiążący · ':d.type+' · ')+link('open',d.name,d.id)+'</div>';
  if(x.id==='a27')s+='<div class="notice"><b>Odroczone stosowanie</b><br>Art. 27 dotyczy systemów z art. 6 ust. 2. Co do zasady ma zastosowanie od 2 grudnia 2027 r. Sprawdź art. 111 i '+link('open','art. 113 AI Act','a113')+'.</div>';
  else if(delay.includes(x.id))s+='<div class="notice"><b>Odroczone stosowanie</b><br>Co do zasady od 2 grudnia 2027 r. dla załącznika III i od 2 sierpnia 2028 r. dla załącznika I. Sprawdź art. 111 oraz '+link('open','art. 113 AI Act','a113')+'.</div>';
- if(['a53','a55'].includes(x.id))s+='<div class="notice">Art. 111 ust. 3 AI Act przewiduje dla dostawców modeli wprowadzonych do obrotu przed 2 sierpnia 2025 r. termin dostosowania do 2 sierpnia 2027 r. '+outbound(euHtml+celexPL.ai+'#art_111','Art. 111 w EUR-Lex')+'</div>';
+ if(modelCards.has(x.id)&&Number(x.no.match(/\d+/)?.[0])>=51&&Number(x.no.match(/\d+/)?.[0])<=56)s+='<div class="notice">Art. 111 ust. 3 AI Act przewiduje dla dostawców modeli wprowadzonych do obrotu przed 2 sierpnia 2025 r. termin dostosowania do 2 sierpnia 2027 r. '+outbound(euHtml+celexPL.ai+'#art_111','Art. 111 w EUR-Lex')+'</div>';
  if(x.doc==='pl')s+='<div class="notice">Wymóg dyrektywy. Termin wdrożenia upłynął 2 grudnia 2026 r. Sprawdź przepisy krajowe.</div>';
  if(x.doc==='ap')s+='<div class="example">Sprawdź zakres i terminy '+link('open','nowelizacji APPI z 2026 r.','ap')+'.</div>';
  if(x.q)s+='<h3>'+x.q+'</h3>';
@@ -1266,6 +1304,12 @@ function openRoute(){
   if(dlg.open)dlg.close();
   resetRules();page='lib';cat='term';topi=query='';country=term?term.z:gloss[key];scope=term&&!primaryTerm(term)?'extra':'law';
   draw();$('#tabs')?.scrollIntoView?.({block:'start'});if(term)showDetail(key);
+  return;
+ }
+ if(key==='modele-ai'){
+  if(dlg.open)dlg.close();
+  page='lib';cat='rule';scope='law';query='';country='eu';topi=String(gpaiTopic);
+  resetRules();ruleSource='ai';draw();$('#tabs')?.scrollIntoView?.({block:'start'});
   return;
  }
  const listings={'przepisy':'','przepisy-ue':'eu','przepisy-jp':'jp','nowe':'','nowe-ue':'eu','nowe-jp':'jp'};
