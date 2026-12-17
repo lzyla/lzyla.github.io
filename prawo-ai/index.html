@@ -68,12 +68,21 @@ dialog::backdrop{background:#0b1c3e66;backdrop-filter:blur(2px)}body:has(dialog[
 .annexlinks{justify-content:flex-start}.quote-note{font-size:.9rem}
 @media(max-width:480px){.citation{padding:13px 13px 7px}.jump,.copy-cite{font-size:.86rem;min-height:40px}.cite-actions{gap:0 10px}.panel .citation blockquote{font-size:1rem}.panel .citation blockquote:lang(ja){font-size:.94rem}.tilefoot{flex-wrap:wrap}}
 
+.glossaryBar{display:flex;align-items:center;gap:15px;margin:-3px 0 20px;font-size:.925rem;color:var(--muted);line-height:1.45}
+.glossaryBar .sel{flex:none}
+.tile .meta:has(.term-lang){display:block}
+.term-lang{display:block;color:#465974;margin:3px 0 7px;line-height:1.5;overflow-wrap:anywhere}
+.term-base{display:flex;align-items:flex-start;flex-direction:column;gap:5px;border-left:3px solid var(--blue);background:#eff5ff;padding:13px 15px;border-radius:0 10px 10px 0}
+.term-base b{font-size:.875rem;color:var(--muted)}
+.term-base .source-short{overflow-wrap:anywhere}
+@media(max-width:800px){.glossaryBar{flex-direction:column;align-items:flex-start;gap:9px}.glossaryBar .sel{max-width:100%}}
+
 </style>
 </head>
 <body><a class="skip" href="#main">Przejdź do treści</a>
 <header><div class="wrap head" id="header"></div></header>
 <main id="main" class="wrap" tabindex="-1"></main>
-<footer class="wrap"><span>Materiały do nauki · 16 grudnia 2026</span><button data-a="about" class="link">O źródłach i postępach</button></footer>
+<footer class="wrap"><span>Materiały do nauki · 17 grudnia 2026</span><button data-a="about" class="link">O źródłach i postępach</button></footer>
 <dialog id="detail" aria-labelledby="dtitle"></dialog><div class="toast" id="toast" role="status"></div>
 <script>
 const topics=['Podstawy','Nadzór człowieka','Ryzyko','Przejrzystość','Dane osobowe','Odpowiedzialność','Procedura','Kompetencje'];
@@ -137,28 +146,116 @@ const cases=[
 ['sch','SCHUFA Holding','C‑634/21 · 7.12.2023','Scoring może stanowić samodzielną decyzję w rozumieniu art. 22 RODO, jeśli od wyniku w decydującym stopniu zależy zawarcie, wykonanie lub zakończenie umowy przez podmiot trzeci.','Zbadaj rzeczywistą rolę punktacji u odbiorcy. Sam podział pracy między biuro informacji i bank nie wyłącza art. 22.','62021CJ0634',['g22','g4'],1],
 ['dun','Dun & Bradstreet Austria','C‑203/22 · 27.02.2025','Informacje o zasadach automatycznej decyzji mają pozwalać zrozumieć, jak użyto danych tej osoby, i skutecznie zakwestionować wynik. Sam wzór matematyczny może być dla odbiorcy bezużyteczny.','Wyjaśnienie może pokazać, jak zmiana danych wpłynęłaby na wynik. Przy tajemnicy przedsiębiorstwa potrzebne jest wyważenie chronionych praw przez właściwy organ lub sąd.','62022CJ0203',['g15','g22'],3]
 ].map(([id,name,no,desc,ex,celex,refs,t])=>({id,name,no,desc,ex,refs,t,z:'eu',kind:'case',url:'https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:'+celex}));
+// The governing act owns the jurisdiction. References are related reading only.
+// Keep the original bookmark IDs for existing concepts.
+const termKinds={def:'Definicja legalna',law:'Przepis',guide:'Wytyczne',judgment:'Orzecznictwo'};
 const terms=[
-['System AI','AI system','System wnioskujący z danych wejściowych, jak wytworzyć wynik dla określonych celów.','a3 j2'],
-['Agent AI','AIエージェント · ē ai ējento','System, który realizując cel, może sam wybierać kolejne działania, narzędzia i źródła. To opis funkcji. Zakres obowiązków zależy od zastosowania.','m43 a3'],
-['Nadzór człowieka','Human oversight','Możliwość śledzenia działania AI, oceny wyniku i skutecznej ingerencji. Nadzór nad systemem i podjęcie konkretnej decyzji to dwie różne czynności.','a14 a26 gu3 p10'],
-['Błąd automatyzacji','Automation bias','Skłonność do nadmiernego polegania na sugestii automatu, nawet gdy dostępne dane przemawiają przeciw niej.','a14 gu3'],
-['AI wspomagająca','補助／支援型 · hojo / shien-gata','W typologii METI człowiek zachowuje obowiązek własnej oceny przy podejmowaniu decyzji.','m22'],
-['Poleganie na AI','依拠／代替型 · ikyo / daitai-gata','Model, w którym zakłada się oparcie działania na wyniku AI zastępującej daną czynność. Liczy się m.in. staranność przygotowania procesu.','m22 m43'],
-['Podmiot stosujący','Deployer','Podmiot korzystający z AI pod swoją kontrolą, z wyjątkiem osobistej działalności pozazawodowej. Trzeba odróżnić go od osoby, której dotyczy wynik.','a26 a14'],
-['Dostawca','Provider','Podmiot, który opracowuje lub zleca opracowanie systemu AI albo modelu ogólnego przeznaczenia i pod własną nazwą wprowadza go do obrotu lub oddaje system do użytku.','a3 a50'],
-['Wysokie ryzyko','High-risk AI','Kategoria prawna ustalana według przeznaczenia i przesłanek AI Act. Sama złożoność modelu o niej nie przesądza.','a6 a113'],
-['Profilowanie','Profiling','Zautomatyzowana ocena określonych cech osoby na podstawie jej danych.','g4 g22'],
-['Scoring','Ocena punktowa','Wynik określający np. prawdopodobieństwo spłaty zobowiązania. Znaczenie prawne zależy m.in. od roli wyniku w decyzji.','g22 a6'],
-['Przejrzystość','透明性 · tōmeisei','Informacje pozwalające ustalić, że użyto AI, w jakim celu i w jaki sposób. Zakres zależy od przepisu i adresata.','j3 gu6 a50'],
-['Prawo do wyjaśnienia','Right to explanation','Uprawnienie o różnych podstawach i zakresach. Rozdziel dostęp do danych, wyjaśnienie roli AI oraz przyczyny rozstrzygnięcia.','a86 g15 ap33 ad8'],
-['Soft law','Prawo miękkie','Niewiążące wskazówki i standardy postępowania. Mogą pomóc w interpretacji staranności lub zaprojektowaniu kontroli.','gu3 m43 j13'],
-['Sprawiedliwość proceduralna','Procedural fairness','Ocena tego, czy strona mogła przedstawić argumenty, poznać powody i podważyć rozstrzygnięcie. Zakres gwarancji wynika z konkretnej procedury.','c41 ad13 p11'],
-['Interwencja człowieka','Human intervention','Możliwość poddania wyniku realnej ocenie osoby mającej kompetencje do działania. Może mieć inny moment niż wymóg ludzkiego autorstwa decyzji.','g223 p10 gu3'],
-['Informacje osobowe','個人情報 · kojin jōhō','W APPI punktem wyjścia są informacje odnoszące się do żyjącej osoby dającej się zidentyfikować, w tym przez proste zestawienie z innymi informacjami, lub zawierające określony kod identyfikacyjny.','ap17 ap33'],
-['Obowiązek staranności','注意義務 · chūi gimu','Wymagany w danych okolicznościach standard postępowania. Przy agencie AI może dotyczyć kontroli procesu przed działaniem i po wykryciu błędu.','cc709 m43'],
-['Deepfake','Treść syntetyczna','Obraz, dźwięk lub wideo wytworzone albo zmienione przez AI, przypominające istniejące osoby, obiekty, miejsca, podmioty lub zdarzenia i myląco sprawiające wrażenie autentycznych.','a50d'],
-['Kompetencje w zakresie AI','AI literacy','Umiejętności i wiedza potrzebne, aby świadomie posługiwać się AI i rozpoznawać związane z nią możliwości, ryzyka oraz szkody.','a4 j15']
-].map(([name,no,desc,a],i)=>{let refs=a.split(' ');return {id:'t'+i,name,no,desc,refs,zones:[...new Set(refs.map(k=>R[k].z))],kind:'term',t:R[refs[0]].t}});
+['t0','ai','3 pkt 1','def',0,'System AI','AI system','System maszynowy o różnym poziomie autonomii, który dla wyraźnych lub dorozumianych celów wnioskuje z danych wejściowych, jak generować wyniki mogące wpływać na otoczenie fizyczne lub wirtualne. Adaptacja po wdrożeniu jest możliwa.','a3 a6 a50'],
+['eu-risk','ai','3 pkt 2','def',2,'Ryzyko','Risk','Połączenie prawdopodobieństwa wystąpienia szkody i jej dotkliwości. Przy ocenie liczy się zarówno częstość błędu, jak i rozmiar jego skutków.','a6'],
+['t7','ai','3 pkt 3','def',5,'Dostawca','Provider','Osoba, organ lub inny podmiot, który rozwija system AI albo model ogólnego przeznaczenia lub zleca rozwój i występuje pod własną nazwą lub znakiem przy wprowadzaniu do obrotu albo oddawaniu systemu do użytku. Działanie może być nieodpłatne.','a4 a50 a50d'],
+['t6','ai','3 pkt 4','def',5,'Podmiot stosujący','Deployer','Osoba, organ lub inny podmiot wykorzystujący system AI pod swoją kontrolą. Wyjątek obejmuje wykorzystywanie w ramach osobistej działalności pozazawodowej.','a26 a86 a4'],
+['eu-operator','ai','3 pkt 8','def',5,'Operator','Operator','Zbiorcza nazwa dla dostawcy, producenta produktu, podmiotu stosującego, upoważnionego przedstawiciela, importera lub dystrybutora. Konkretny obowiązek zależy od roli.','a26 a50'],
+['eu-market','ai','3 pkt 9','def',0,'Wprowadzenie do obrotu','Placing on the market','Pierwsze udostępnienie na rynku Unii systemu AI lub modelu AI ogólnego przeznaczenia. Kolejne udostępnienia tego samego egzemplarza nie są jego pierwszym wprowadzeniem.','a113'],
+['eu-service','ai','3 pkt 11','def',0,'Oddanie do użytku','Putting into service','Dostarczenie systemu do pierwszego użycia bezpośrednio podmiotowi stosującemu albo do własnego użytku w Unii, zgodnie z przeznaczeniem systemu.','a113 a6'],
+['eu-purpose','ai','3 pkt 12','def',0,'Przeznaczenie','Intended purpose','Zastosowanie, kontekst i warunki użycia określone przez dostawcę. Ustala się je m.in. z instrukcji, dokumentacji technicznej, oświadczeń i materiałów promocyjnych.','a6 a3'],
+['eu-bio','ai','3 pkt 34','def',4,'Dane biometryczne w AI Act','Biometric data','Dane osobowe uzyskane w wyniku specjalnego przetwarzania technicznego cech fizycznych, fizjologicznych lub behawioralnych. Przykładami są wizerunek twarzy i dane daktyloskopijne.','a5'],
+['eu-emo','ai','3 pkt 39','def',2,'System rozpoznawania emocji','Emotion recognition system','System AI identyfikujący lub wywodzący emocje albo zamiary osoby fizycznej z jej danych biometrycznych. Samo rozpoznanie słów w tekście nie wystarcza do tej kwalifikacji.','a5'],
+['t19','ai','3 pkt 56','def',7,'Kompetencje w zakresie AI','AI literacy','Umiejętności, wiedza i zrozumienie potrzebne do przemyślanego wdrażania AI oraz rozpoznawania jej możliwości, ryzyka i możliwych szkód. Definicja uwzględnia też osoby, na które AI ma wpływ.','a4'],
+['t18','ai','3 pkt 60','def',3,'Deepfake','Deep fake','Obraz, dźwięk lub wideo wygenerowane albo zmienione przez AI, przypominające istniejące osoby, przedmioty, miejsca, podmioty lub zdarzenia, które można mylnie uznać za autentyczne lub prawdziwe.','a50d'],
+['eu-model','ai','3 pkt 63','def',0,'Model AI ogólnego przeznaczenia','General-purpose AI model · GPAI','Model o znacznej ogólności, zdolny do kompetentnego wykonywania szerokiego zakresu różnych zadań i do integracji z różnymi systemami lub aplikacjami. Przepis wyłącza określone badania, rozwój i prototypowanie przed wprowadzeniem do obrotu.','a3 a113'],
+['eu-systemic','ai','3 pkt 65','def',2,'Ryzyko systemowe','Systemic risk','Ryzyko właściwe modelom ogólnego przeznaczenia o zdolnościach dużego oddziaływania. Ma znaczący wpływ na rynek Unii z powodu zasięgu modeli lub negatywnych skutków, które mogą się szerzyć w całym łańcuchu wartości.','a113'],
+['eu-general','ai','3 pkt 66','def',0,'System AI ogólnego przeznaczenia','General-purpose AI system','System oparty na modelu ogólnego przeznaczenia, który może służyć różnym celom i nadaje się zarówno do bezpośredniego użycia, jak i do integracji z innymi systemami AI.','a3 a50d'],
+['eu-person','gd','4 pkt 1','def',4,'Dane osobowe','Personal data','Informacje o zidentyfikowanej lub możliwej do zidentyfikowania osobie fizycznej. Identyfikacja może być pośrednia, np. z użyciem identyfikatora internetowego lub danych o lokalizacji.','g4 g15'],
+['t9','gd','4 pkt 4','def',4,'Profilowanie','Profiling','Zautomatyzowane przetwarzanie danych osobowych polegające na ocenie czynników osobowych, np. wiarygodności, zachowania lub sytuacji ekonomicznej. Osobno bada się przesłanki decyzji z art. 22.','g4 g22'],
+['eu-pseudo','gd','4 pkt 5','def',4,'Pseudonimizacja','Pseudonymisation','Przypisanie danych konkretnej osobie wymaga dodatkowych informacji. Muszą one być przechowywane oddzielnie i chronione środkami technicznymi oraz organizacyjnymi zapobiegającymi identyfikacji.','g4 g15'],
+['eu-controller','gd','4 pkt 7','def',5,'Administrator danych','Controller','Osoba, organ lub inna jednostka, która samodzielnie lub wspólnie ustala cele i sposoby przetwarzania danych osobowych. Jeżeli określa je prawo, może ono wskazać administratora albo kryteria jego wyznaczenia.','g15 g22'],
+['eu-processor','gd','4 pkt 8','def',5,'Podmiot przetwarzający','Processor','Podmiot przetwarzający dane osobowe w imieniu administratora. Przy zleceniu usługi trzeba ustalić, czy wykonawca działa w tym zakresie na rzecz administratora.','g15'],
+['eu-monitor','pl','2 ust. 1 lit. h','def',6,'Zautomatyzowane systemy monitorujące','Automated monitoring systems','W pracy przez platformę to systemy elektroniczne, które monitorują, nadzorują lub oceniają wyniki pracy albo czynności w środowisku pracy, lub wspomagają te działania.','p102'],
+['eu-decisions','pl','2 ust. 1 lit. i','def',6,'Zautomatyzowane systemy decyzyjne','Automated decision-making systems','Podejmują lub wspierają elektronicznie decyzje istotnie wpływające na osoby pracujące przez platformę, m.in. przy przydziale zadań, określaniu zarobków i blokowaniu konta.','p10 p11 p102'],
+['t8','ai','6','law',2,'System AI wysokiego ryzyka','High-risk AI system','Kwalifikacja wynika z warunków dotyczących produktów z załącznika I albo z zastosowań z załącznika III. Dla tej drugiej grupy art. 6 ust. 3 przewiduje ograniczone odstępstwo. Sprawdź też daty stosowania.','a6 a113'],
+['eu-transparency','ai','13 ust. 1','law',3,'Przejrzystość systemu wysokiego ryzyka','Transparency and provision of information','Działanie systemu ma być dostatecznie przejrzyste, aby podmiot stosujący mógł właściwie interpretować wyniki i ich używać. Art. 50 dotyczy innych, szczególnych obowiązków informacyjnych.','a6 a50 a113'],
+['t2','ai','14 ust. 1','law',1,'Nadzór człowieka','Human oversight','Wymóg projektowy dla systemów wysokiego ryzyka. Rozwiązania techniczne mają umożliwiać osobom fizycznym skuteczny nadzór podczas wykorzystywania systemu.','a14 a26 a113'],
+['t3','ai','14 ust. 4 lit. b','law',1,'Błąd automatyzacji','Automation bias','Tendencja do automatycznego lub nadmiernego polegania na wynikach AI. Rozporządzenie wymaga, aby osoba nadzorująca system wysokiego ryzyka mogła zachować świadomość tego ryzyka.','a14 a113'],
+['t12','ai','86 ust. 1','law',6,'Prawo do wyjaśnienia indywidualnej decyzji','Right to an explanation','Na warunkach art. 86 osoba dotknięta decyzją opartą na wynikach systemu wysokiego ryzyka z załącznika III, poza pkt 2, może uzyskać od stosującego wyjaśnienie roli AI oraz głównych elementów decyzji.','a86 a6'],
+['t15','gd','22 ust. 3','law',1,'Interwencja człowieka','Human intervention','Przy wyjątkach dotyczących umowy lub wyraźnej zgody z art. 22 ust. 2 lit. a i c administrator zapewnia co najmniej możliwość interwencji człowieka, wyrażenia stanowiska i zakwestionowania decyzji.','g223 g22'],
+['t14','ch','41 ust. 1–2','law',6,'Prawo do dobrej administracji','Right to good administration','W relacjach z instytucjami, organami i jednostkami organizacyjnymi UE obejmuje m.in. bezstronne rozpatrzenie sprawy w rozsądnym terminie, wysłuchanie i uzasadnienie decyzji.','c41'],
+['t10','gd','22 ust. 1','judgment',4,'Scoring kredytowy','SCHUFA Holding · C‑634/21','Sposób oceny wiarygodności kredytowej analizowany przez TSUE. Przy decydującej roli punktacji w decyzji kontrahenta jej automatyczne wyliczenie może samo podlegać art. 22 RODO.','g22 g4'],
+['jp-tech','ja','2','def',0,'Technologie związane z AI','人工知能関連技術 · jinkō chinō kanren gijutsu','Technologie niezbędne do sztucznego zastępowania ludzkich zdolności poznawczych, wnioskowania i osądu oraz technologie systemów informatycznych, które za ich pomocą przetwarzają informacje wejściowe i zwracają wynik.','j2'],
+['jp-rd','ja','6 ust. 1','def',0,'Instytucje badawczo-rozwojowe','研究開発機関 · kenkyū kaihatsu kikan','Uczelnie, ustawowo określone podmioty badawczo-rozwojowe oraz inne instytucje prowadzące badania i rozwój technologii związanych z AI. Artykuł 6 określa także ich zadania w kształceniu specjalistów.','j15'],
+['jp-business','ja','7','def',5,'Przedsiębiorcy zamierzający wykorzystywać AI','活用事業者 · katsuyō jigyōsha','Podmioty, które zamierzają rozwijać lub oferować produkty bądź usługi wykorzystujące technologie AI, oraz inne podmioty planujące użycie tych technologii w działalności gospodarczej. Przepis obejmuje różne role rynkowe.','j7'],
+['t11','ja','3 ust. 4','law',3,'Przejrzystość badań, rozwoju i wykorzystania AI','透明性の確保 · tōmeisei no kakuho','Zasada ustawowa obejmująca przejrzystość procesu badań, rozwoju i wykorzystywania AI. Nakazuje podjęcie potrzebnych środków wobec zagrożeń dla praw i interesów ludności. Sama nie przyznaje roszczenia o wyjaśnienie pojedynczej decyzji.','j3 j16'],
+['jp-measures','ja','13','law',0,'Środki zapewniające właściwe wykorzystanie AI','適正性の確保 · tekiseisei no kakuho','Państwo ma m.in. opracowywać wytyczne zgodne z duchem norm międzynarodowych, aby zapewnić prawidłowe prowadzenie badań, rozwój i korzystanie z AI. Sam obowiązek państwa wynika z ustawy.','j13'],
+['jp-education','ja','15','law',7,'Upowszechnianie edukacji o AI','教育の振興等 · kyōiku no shinkō tō','Państwo ma wspierać edukację, uczenie się oraz informowanie społeczeństwa. Celem jest pogłębienie wiedzy o technologiach związanych z AI i zainteresowania nimi.','j15'],
+['jp-plan','ja','18 ust. 1','law',0,'Podstawowy plan w sprawie AI','人工知能基本計画 · jinkō chinō kihon keikaku','Rząd ustala plan wspierania badań, rozwoju i wykorzystania technologii AI. Art. 18 określa jego treść oraz tryb przygotowania i publikacji.','j18'],
+['jp-hq','ja','19','law',0,'Sztab strategii AI','人工知能戦略本部 · jinkō chinō senryaku honbu','Organ ustanowiony przy rządzie Japonii w celu prowadzenia spójnej i planowej polityki wspierania badań, rozwoju oraz wykorzystania technologii AI. Jego zadania precyzuje art. 20.','j18'],
+['t16','ap','2 ust. 1','def',4,'Informacje osobowe','個人情報 · kojin jōhō','Informacje o żyjącej osobie, które pozwalają ją zidentyfikować, w tym przez łatwe zestawienie z innymi informacjami, albo zawierają określony prawem kod identyfikacyjny osoby.','ap17 ap19'],
+['jp-code','ap','2 ust. 2','def',4,'Kod identyfikacyjny osoby','個人識別符号 · kojin shikibetsu fugō','Znaki, liczby, symbole lub inne kody wskazane w rozporządzeniu rządowym. Obejmują określone cyfrowe odwzorowania cech fizycznych oraz niektóre identyfikatory przypisywane osobom.','ap17'],
+['jp-care','ap','2 ust. 3','def',4,'Informacje osobowe wymagające szczególnej ostrożności','要配慮個人情報 · yōhairyo kojin jōhō','Informacje dotyczące m.in. przekonań, statusu społecznego, historii chorób, przeszłości kryminalnej lub pokrzywdzenia przestępstwem. Katalog służy ograniczeniu dyskryminacji, uprzedzeń i innych niekorzystnych skutków.','ap27'],
+['jp-alias','ap','2 ust. 5','def',4,'Informacje przetworzone pseudonimowo','仮名加工情報 · kamei kakō jōhō','Informacje powstałe po zastosowaniu ustawowych zabiegów, wskutek których nie można zidentyfikować konkretnej osoby bez zestawienia z innymi informacjami.','ap17'],
+['jp-anon','ap','2 ust. 6','def',4,'Informacje przetworzone anonimowo','匿名加工情報 · tokumei kakō jōhō','Informacje przetworzone w ustawowo określony sposób tak, aby nie można było zidentyfikować osoby ani odtworzyć pierwotnych informacji osobowych.','ap27'],
+['jp-linked','ap','2 ust. 7','def',4,'Informacje związane z osobą','個人関連情報 · kojin kanren jōhō','Informacje o żyjącej osobie, które nie należą do żadnej z trzech kategorii APPI obejmujących informacje osobowe, przetworzone pseudonimowo lub przetworzone anonimowo.','ap27'],
+['jp-db','ap','16 ust. 1','def',4,'Baza informacji osobowych i podobne zbiory','個人情報データベース等 · kojin jōhō dētabēsu tō','Zbiór uporządkowany tak, aby wyszukiwać określone informacje osobowe za pomocą komputera albo łatwo je odszukiwać w inny przewidziany prawem sposób. Obowiązują wyłączenia określone w rozporządzeniu.','ap17 ap33'],
+['jp-piho','ap','16 ust. 2','def',5,'Podmiot przetwarzający informacje osobowe w działalności','個人情報取扱事業者 · kojin jōhō toriatsukai jigyōsha','Podmiot korzystający w swojej działalności z bazy informacji osobowych lub podobnego zbioru. Przepis wyłącza m.in. organy państwa i samorządy. Kluczowe jest korzystanie ze zbioru na potrzeby działalności.','ap17 ap19 ap27'],
+['jp-data','ap','16 ust. 3','def',4,'Dane osobowe w bazie','個人データ · kojin dēta','Informacje osobowe stanowiące część bazy lub podobnego zbioru z art. 16 ust. 1. Kategoria ma węższy zakres niż ogólne pojęcie informacji osobowych z art. 2 ust. 1.','ap27 ap33'],
+['jp-held','ap','16 ust. 4','def',4,'Dane osobowe pozostające w dyspozycji podmiotu','保有個人データ · hoyū kojin dēta','Dane, które podmiot ma uprawnienie m.in. ujawniać, poprawiać, uzupełniać, usuwać oraz wyłączyć z użycia i przekazywania innym. Ustawa przewiduje wyłączenia związane ze skutkami ujawnienia ich istnienia.','ap33 ap35'],
+['jp-action','ad','2 pkt 2','def',6,'Akt władczy administracji','処分 · shobun','Rozstrzygnięcie organu administracyjnego lub inna czynność stanowiąca wykonywanie władzy publicznej. Ta kategoria pozwala odróżnić działania władcze od zaleceń administracji.','ad8 ad13'],
+['jp-request','ad','2 pkt 3','def',6,'Wniosek o przyznanie uprawnienia','申請 · shinsei','Oparte na przepisach żądanie korzystnego rozstrzygnięcia, np. wydania zezwolenia lub licencji, na które organ powinien udzielić odpowiedzi pozytywnej albo odmownej.','ad8'],
+['jp-adverse','ad','2 pkt 4','def',6,'Niekorzystne rozstrzygnięcie administracyjne','不利益処分 · furieki shobun','Skierowany do określonej osoby akt, który na podstawie prawa bezpośrednio nakłada obowiązek lub ogranicza jej prawa. Wyłączenia obejmują m.in. odmowę udzielenia zezwolenia na wniosek tej osoby.','ad13 ad8'],
+['jp-guidance','ad','2 pkt 6','def',6,'Zalecenia administracyjne','行政指導 · gyōsei shidō','Wskazówki, zalecenia lub rady kierowane przez administrację do określonej osoby w granicach właściwości organu, aby skłonić ją do działania lub zaniechania. Kategoria wyklucza akt władczy.','ad13'],
+['jp-tort','cc','709','law',5,'Czyn niedozwolony','不法行為 · fuhō kōi','Kto umyślnie lub przez niedbalstwo naruszy cudze prawo albo interes chroniony przez prawo, odpowiada za wynikłą z tego szkodę. W sprawie dotyczącej AI trzeba ustalić zachowanie podmiotu i związek przyczynowy.','cc709'],
+['jp-contract','cc','415 ust. 1','law',5,'Niewykonanie zobowiązania','債務不履行 · saimu furikō','Gdy świadczenie nie odpowiada treści zobowiązania lub stało się niemożliwe, wierzyciel może dochodzić naprawienia wynikłej szkody. Znaczenie ma możliwość przypisania przyczyny dłużnikowi w świetle źródła zobowiązania i zasad obrotu.','cc415'],
+['t1','me','część 4.3 · przykład 7','guide',5,'Agent AI','AIエージェント · ē ai ējento','Przykład METI opisuje system dobierający działania i narzędzia przy obsłudze klienta. Jest to opis funkcji używany przy analizie odpowiedzialności.','m43'],
+['t4','me','część 2.2','guide',5,'AI wspomagająca osąd','補助／支援型 · hojo / shien-gata','W typologii METI AI jedynie wspomaga ocenę. Zakłada się, że ostatecznie osoba sama podejmuje decyzję lub działa.','m22'],
+['t5','me','część 2.2','guide',5,'Poleganie na AI zastępującej czynność','依拠／代替型 · ikyo / daitai-gata','Kategoria METI obejmuje sytuacje, w których system zastępuje osąd lub działanie, a użytkownik ma oprzeć się na wyniku AI.','m22 m43'],
+['t13','gu','część 2.C · zasada 6','guide',3,'Wytyczne dla biznesu jako soft law','AI事業者ガイドライン · ē ai jigyōsha gaidorain','Niewiążące wskazówki MIC i METI dotyczą m.in. dokumentowania działania AI, aby można było odtworzyć przebieg zdarzeń.','gu6 gu3'],
+['t17','me','część 4.3 · przykład 7','guide',5,'Obowiązek staranności w przykładzie METI','注意義務 · chūi gimu','W analizie przypadku agenta AI ministerstwo rozważa staranność przy projektowaniu i prowadzeniu procesu, w który włączono system.','m43 cc709']
+].map(([id,law,unit,mode,t,name,no,desc,links])=>{
+ const source=D[law],z=source.z,refs=links.split(' ');
+ if (refs.some(k=>!R[k]||R[k].z!==z)) throw Error('Niespójne źródła hasła '+id);
+ const article=parseInt(unit,10),basis=mode==='judgment'?'C‑634/21':mode==='guide'?unit:'Art. '+unit;
+ return {id,z,law,article,basis,mode,name,no,desc,refs,t,kind:'term',sourceName:mode==='judgment'?'TSUE':source.name};
+});
+const euDefinitions = {
+  "ai1": "„system AI” oznacza system maszynowy, który został zaprojektowany do działania z różnym poziomem autonomii po jego wdrożeniu oraz który może wykazywać zdolność adaptacji po jego wdrożeniu, a także który – na potrzeby wyraźnych lub dorozumianych celów – wnioskuje, jak generować na podstawie otrzymanych danych wejściowych wyniki, takie jak predykcje, treści, zalecenia lub decyzje, które mogą wpływać na środowisko fizyczne lub wirtualne",
+  "ai2": "„ryzyko” oznacza połączenie prawdopodobieństwa wystąpienia szkody oraz jej dotkliwości",
+  "ai3": "„dostawca” oznacza osobę fizyczną lub prawną, organ publiczny, agencję lub inny podmiot, które rozwijają system AI lub model AI ogólnego przeznaczenia lub zlecają rozwój systemu AI lub modelu AI ogólnego przeznaczenia oraz które – odpłatnie lub nieodpłatnie – pod własną nazwą lub własnym znakiem towarowym wprowadzają do obrotu lub oddają do użytku system AI",
+  "ai4": "„podmiot stosujący” oznacza osobę fizyczną lub prawną, organ publiczny, agencję lub inny podmiot, które wykorzystują system AI, nad którym sprawują kontrolę, z wyjątkiem sytuacji, gdy system AI jest wykorzystywany w ramach osobistej działalności pozazawodowej",
+  "ai8": "„operator” oznacza dostawcę, producenta produktu, podmiot stosujący, upoważnionego przedstawiciela, importera lub dystrybutora",
+  "ai9": "„wprowadzenie do obrotu” oznacza udostępnienie po raz pierwszy systemu AI lub modelu AI ogólnego przeznaczenia na rynku Unii",
+  "ai11": "„oddanie do użytku” oznacza dostarczenie systemu AI do pierwszego użycia bezpośrednio podmiotowi stosującemu lub do użytku własnego w Unii, zgodnie z jego przeznaczeniem",
+  "ai12": "„przeznaczenie” oznacza zastosowanie, do jakiego system AI został przeznaczony przez jego dostawcę, w tym konkretny kontekst i warunki wykorzystywania, określone w informacjach dostarczonych przez dostawcę w instrukcji obsługi, materiałach promocyjnych lub sprzedażowych i oświadczeniach, jak również w dokumentacji technicznej",
+  "ai34": "„dane biometryczne” oznaczają dane osobowe będące wynikiem specjalnego przetwarzania technicznego, które dotyczą cech fizycznych, fizjologicznych lub behawioralnych osoby fizycznej, takich jak wizerunek twarzy lub dane daktyloskopijne",
+  "ai39": "„system rozpoznawania emocji” oznacza system AI służący do identyfikacji lub wywnioskowania emocji lub zamiarów osób fizycznych na podstawie danych biometrycznych tych osób",
+  "ai56": "„kompetencje w zakresie AI” oznaczają umiejętności, wiedzę oraz zrozumienie, które pozwalają dostawcom, podmiotom stosującym i osobom, na które AI ma wpływ – z uwzględnieniem ich odnośnych praw i obowiązków w kontekście niniejszego rozporządzenia – w przemyślany sposób wdrażać systemy sztucznej inteligencji oraz mieć świadomość, jakie możliwości i ryzyka wiążą się z AI oraz jakie potencjalne szkody może ona wyrządzić",
+  "ai60": "„deepfake” oznacza wygenerowane przez AI lub zmanipulowane przez AI obrazy, treści dźwiękowe lub treści wideo, które przypominają istniejące osoby, przedmioty, miejsca, podmioty lub zdarzenia, które odbiorca mógłby niesłusznie uznać za autentyczne lub prawdziwe",
+  "ai63": "„model AI ogólnego przeznaczenia” oznacza model AI, w tym model AI trenowany dużą ilością danych z wykorzystaniem nadzoru własnego na dużą skalę, który wykazuje znaczną ogólność i jest w stanie kompetentnie wykonywać szeroki zakres różnych zadań, niezależnie od sposobu, w jaki model ten jest wprowadzany do obrotu, i który można zintegrować z różnymi systemami lub aplikacjami niższego szczebla – z wyłączeniem modeli AI, które są wykorzystywane na potrzeby działań w zakresie badań, rozwoju i tworzenia prototypów przed wprowadzeniem ich do obrotu",
+  "ai65": "„ryzyko systemowe” oznacza ryzyko, które jest charakterystyczne dla modeli AI ogólnego przeznaczenia posiadających zdolności dużego oddziaływania i ma znaczący wpływ na rynek Unii ze względu na zasięg tych modeli lub rzeczywiste lub dające się racjonalnie przewidzieć negatywne skutki dla zdrowia publicznego, porządku publicznego, bezpieczeństwa publicznego, praw podstawowych lub całego społeczeństwa, mogące rozprzestrzenić się na dużą skalę w całym łańcuchu wartości",
+  "ai66": "„system AI ogólnego przeznaczenia” oznacza system AI oparty na modelu AI ogólnego przeznaczenia, który to system może służyć różnym celom, nadający się zarówno do bezpośredniego wykorzystania, jak i do integracji z innymi systemami AI",
+  "gd1": "„dane osobowe” oznaczają informacje o zidentyfikowanej lub możliwej do zidentyfikowania osobie fizycznej („osobie, której dane dotyczą”); możliwa do zidentyfikowania osoba fizyczna to osoba, którą można bezpośrednio lub pośrednio zidentyfikować, w szczególności na podstawie identyfikatora takiego jak imię i nazwisko, numer identyfikacyjny, dane o lokalizacji, identyfikator internetowy lub jeden bądź kilka szczególnych czynników określających fizyczną, fizjologiczną, genetyczną, psychiczną, ekonomiczną, kulturową lub społeczną tożsamość osoby fizycznej",
+  "gd4": "„profilowanie” oznacza dowolną formę zautomatyzowanego przetwarzania danych osobowych, które polega na wykorzystaniu danych osobowych do oceny niektórych czynników osobowych osoby fizycznej, w szczególności do analizy lub prognozy aspektów dotyczących efektów pracy tej osoby fizycznej, jej sytuacji ekonomicznej, zdrowia, osobistych preferencji, zainteresowań, wiarygodności, zachowania, lokalizacji lub przemieszczania się",
+  "gd5": "„pseudonimizacja” oznacza przetworzenie danych osobowych w taki sposób, by nie można ich było już przypisać konkretnej osobie, której dane dotyczą, bez użycia dodatkowych informacji, pod warunkiem że takie dodatkowe informacje są przechowywane osobno i są objęte środkami technicznymi i organizacyjnymi uniemożliwiającymi ich przypisanie zidentyfikowanej lub możliwej do zidentyfikowania osobie fizycznej",
+  "gd7": "„administrator” oznacza osobę fizyczną lub prawną, organ publiczny, jednostkę lub inny podmiot, który samodzielnie lub wspólnie z innymi ustala cele i sposoby przetwarzania danych osobowych; jeżeli cele i sposoby takiego przetwarzania są określone w prawie Unii lub w prawie państwa członkowskiego, to również w prawie Unii lub w prawie państwa członkowskiego może zostać wyznaczony administrator lub mogą zostać określone konkretne kryteria jego wyznaczania",
+  "gd8": "„podmiot przetwarzający” oznacza osobę fizyczną lub prawną, organ publiczny, jednostkę lub inny podmiot, który przetwarza dane osobowe w imieniu administratora",
+  "plh": "„zautomatyzowane systemy monitorujące” oznaczają systemy stosowane do monitorowania, nadzorowania lub oceny lub do wspierania tych działań – za pomocą środków elektronicznych – wyników pracy osób wykonujących pracę za pośrednictwem platform lub czynności wykonywanych w środowisku pracy, w tym poprzez zbieranie danych osobowych",
+  "pli": "„zautomatyzowane systemy decyzyjne” oznaczają systemy stosowane do podejmowania lub wspierania za pomocą środków elektronicznych decyzji mających istotny wpływ na osoby wykonujące pracę za pośrednictwem platform, w tym na warunki pracy pracowników platform, w szczególności decyzji mających wpływ na ich rekrutację, dostęp tych pracowników do zadań i organizację zadań, ich zarobki, w tym wycenę indywidualnych zadań, bezpieczeństwo i zdrowie, czas pracy, dostęp do szkoleń, awans lub jego odpowiednik oraz status umowny, w tym ograniczenie, zawieszenie lub usunięcie ich konta."
+};
+const jpExcerpts = {
+  "jp-rd": "その他の人工知能関連技術の研究開発を行う機関",
+  "t16": "生存する個人に関する情報であって、次の各号のいずれかに該当するもの",
+  "jp-code": "文字、番号、記号その他の符号のうち、政令で定めるもの",
+  "jp-care": "本人の人種、信条、社会的身分、病歴、犯罪の経歴、犯罪により害を被った事実",
+  "jp-alias": "他の情報と照合しない限り特定の個人を識別することができないように",
+  "jp-anon": "当該個人情報を復元することができないようにしたもの",
+  "jp-linked": "個人情報、仮名加工情報及び匿名加工情報のいずれにも該当しないもの",
+  "jp-db": "個人情報を含む情報の集合物",
+  "jp-piho": "個人情報データベース等を事業の用に供している者",
+  "jp-data": "個人情報データベース等を構成する個人情報",
+  "jp-held": "開示、内容の訂正、追加又は削除、利用の停止、消去及び第三者への提供の停止",
+  "jp-action": "行政庁の処分その他公権力の行使に当たる行為",
+  "jp-request": "行政庁が諾否の応答をすべきこととされているもの",
+  "jp-adverse": "義務を課し、又はその権利を制限する処分",
+  "jp-guidance": "指導、勧告、助言その他の行為であって処分に該当しないもの"
+};
 const data=[...docs,...rules,...terms,...cases],all=Object.fromEntries(data.map(x=>[x.id,x]));
 const delay=['a6','a14','a12','a26'];
 const related=id=>rules.filter(r=>r.doc===id);
@@ -166,6 +263,9 @@ const soft=d=>['me','gu'].includes(d);
 function getUrl(x){return x.doc?citeTarget(x):x.url}
 const ref=id=>D[R[id].doc].name+' · '+R[id].no;
 const pairs=[
+['Definicja AI','Co właściwie definiuje prawodawca?','Art. 3 pkt 1 AI Act określa cechy systemu maszynowego. Liczą się m.in. autonomia, cele, wnioskowanie oraz możliwy wpływ wyników na otoczenie.','t0 a3','Art. 2 ustawy nr 53 z 2025 r. opisuje technologie służące zastępowaniu ludzkich zdolności intelektualnych oraz technologie systemów wykorzystujących je do przetwarzania informacji.','jp-tech j2','Zespół badawczy tworzy metodę wnioskowania. Czy przedmiot oceny jest w obu porządkach taki sam?','Najpierw ustal, czy chodzi o samą technologię, o model, czy o działający system. Następnie osobno sprawdź zakres regulacji, w tym reguły dotyczące badań.'],
+['Role w AI','Kogo obejmują przepisy o działalności gospodarczej?','Unijne pojęcia dostawcy i podmiotu stosującego zależą od czynności wykonywanych wobec konkretnego systemu. Jedna organizacja może wystąpić w obu rolach.','t7 t6','Art. 7 ujmuje w jednej kategorii zarówno podmioty planujące rozwój lub oferowanie produktów z AI, jak i inne podmioty zamierzające używać technologii AI w działalności.','jp-business j7','Firma tworzy narzędzie i używa go we własnym dziale kadr. Jak przyporządkować jej role?','W UE zbadaj, pod czyją nazwą oddano system do użytku i kto go kontroluje. W Japonii zacznij od zakresu działalności objętej art. 7. Nie ma tu odpowiedniości jeden do jednego.'],
+['Dane osobowe','Jak odróżnić informacje o osobie od danych w bazie?','Art. 4 pkt 1 RODO wiąże pojęcie danych osobowych z możliwością identyfikacji osoby fizycznej. Kwestia, czy rozporządzenie stosuje się do danego przetwarzania, wymaga odrębnej analizy.','eu-person t9','APPI odróżnia informacje o osobie, dane będące częścią bazy i dane, którymi podmiot może dysponować w zakresie określonym ustawą. Każda kategoria ma inne znaczenie przy ustalaniu obowiązków.','t16 jp-data jp-held','Pracownik zapisuje dane klienta na kartce, a później przenosi je do przeszukiwalnej bazy. Co się zmienia?','W Japonii włączenie do bazy może oznaczać przejście od samej kategorii 個人情報 do 個人データ. Dla żądania ujawnienia z art. 33 bada się ponadto przesłanki 保有個人データ.'],
 ['Ludzki osąd','Kiedy ostatnie słowo należy do człowieka?','Przy ograniczeniu konta osoby pracującej przez platformę dyrektywa wymaga decyzji człowieka. Odrębnie AI Act przewiduje nadzór nad systemami wysokiego ryzyka, a RODO reguluje pewne decyzje wyłącznie automatyczne.','p10 a14 g22','METI rozróżnia wsparcie osądu i powierzenie AI określonej czynności. Bada się, czy poleganie na AI jest dopuszczalne i rozsądne. Wytyczne biznesowe zalecają interwencję w odpowiednim czasie.','m22 gu3','Platforma automatycznie blokuje konto kuriera. Pracownik ma 48 godzin na ewentualne cofnięcie blokady. Czy zapewniono decyzję człowieka?','Według art. 10 ust. 5 dyrektywy decyzję o blokadzie musi podjąć człowiek. Późniejsza kontrola to inny etap. W Japonii z samej typologii METI nie wynika odpowiedź o legalności blokady. Sprawdź przepisy sektorowe, umowę i staranność organizacji procesu.'],
 ['Agent AI','Kto kontroluje działania agenta?','Najpierw ustal zadanie i role. Samodzielne korzystanie z narzędzi nie przesądza o wysokim ryzyku. Dla interakcji z klientem istotne może być ujawnienie użycia AI.','a3 a6 a50','METI na przykładzie agenta obsługi klienta wskazuje na projekt procesu, dobór narzędzi, przekazanie sprawy człowiekowi oraz reagowanie na błędne wyniki. Odpowiedzialność ocenia się według właściwej podstawy prawnej.','m43 cc415 cc709','Agent sam potwierdza zwrot 20 000 zł, choć pracownik mógł zatwierdzić tylko 2000 zł. Co ustalisz najpierw?','Oddziel skuteczność oświadczenia od odpowiedzialności za szkodę. Zbadaj zakres uprawnień, limity narzędzia i możliwość zatrzymania czynności. Samo oznaczenie chatbota jako AI nie rozstrzyga skuteczności zwrotu.'],
 ['Scoring','Czy punktacja kredytowa jest decyzją?','W sprawie SCHUFA TSUE podkreślił, jak wiele zależy od faktycznej roli punktacji. AI Act osobno wymienia ocenę zdolności kredytowej osób fizycznych w załączniku III pkt 5 lit. b, z wyjątkiem wykrywania oszustw finansowych.','g22 sch a6','APPI reguluje m.in. cel użycia informacji, sposoby niedopuszczalnego wykorzystania oraz dostęp i korektę. Te przepisy nie odtwarzają wprost testu wyłącznie automatycznej decyzji z art. 22 RODO.','ap17 ap19 ap33','Bank odmawia kredytu każdemu poniżej progu. Doradca zatwierdza wynik jednym kliknięciem. Co jest istotne?','Ustal, czy doradca znał okoliczności i mógł faktycznie zmienić wynik. Osobno zbadaj, czy dane były poprawne. Każde z tych pytań może prowadzić do innego środka ochrony.'],
@@ -763,6 +863,7 @@ shuffle:'M3 6h2q3 0 6 6t6 6h4M3 18h2q2 0 4-3M13 8q2-2 4-2h4M18 3l3 3-3 3M18 15l3
 function ic(k,n=20){return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
 const logo='<svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><path fill="#12396f" d="M1 8Q12 6 19 14V37Q11 31 1 32Z"/><path fill="#2360d0" d="M39 8Q29 7 21 14V37Q29 31 39 32Z"/><path d="M6 3Q13 4 18 9" fill="none" stroke="#2863c0" stroke-width="2.6"/><circle cx="26" cy="5.6" r="4.8" fill="#e45454"/></svg>';
 const $=s=>document.querySelector(s),root=$('#main'),dlg=$('#detail'),navs=[['lib','book','Biblioteka'],['compare','scale','Porównania'],['flash','cards','Fiszki'],['quiz','quiz','Quiz']],zone={eu:'Unia Europejska',jp:'Japonia'},tabnames={doc:'Akty i wytyczne',rule:'Przepisy',term:'Pojęcia',case:'Orzeczenia'},tabico={doc:'book',rule:'doc',term:'term',case:'gavel'};
+let scope='law';
 let storageOK=true;const get=(k,def)=>{try{return JSON.parse(localStorage.getItem('lex-jp-v1-'+k))??def}catch{storageOK=false;return def}},set=(k,v)=>{try{localStorage.setItem('lex-jp-v1-'+k,JSON.stringify(v))}catch{storageOK=false}};
 const saved=new Set(get('saved',[]).filter(k=>all[k])),known=new Set(get('known',[]).filter(k=>R[k]));
 let best=get('best',0),attempts=get('tries',0),page='lib',cat='doc',country='',topi='',query='',pair=0,detail=[],timer,focusOrigin;
@@ -772,7 +873,7 @@ const btn=(a,t,id='',cls='btn')=>'<button class="'+cls+'" '+act(a,id)+'>'+t+'</b
 const primary=(a,t,id='')=>btn(a,t,id,'btn primary');
 const link=(a,t,id='')=>btn(a,t,id,'link');
 const region=z=>'<span class="region '+z+'">'+flag(z)+zone[z]+'</span>';
-const regions=x=>'<div class="tags">'+(x.zones||[x.z]).map(region).join('')+'</div>';
+const regions=x=>'<div class="tags">'+region(x.z)+'</div>';
 function mark(id){let y=saved.has(id),label=y?'Usuń z zapisanych':'Zapisz';return '<button class="mark '+(y?'on':'')+'" '+act('save',id)+' aria-pressed="'+y+'" title="'+label+'" aria-label="'+label+' – '+all[id].name+'">'+ic('save',21)+'</button>'}
 const shuffle=ls=>{let a=[...ls];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const normalize=s=>String(s).toLowerCase().replaceAll('ł','l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u3000-\u9fff]+/g,' ').trim();
@@ -791,18 +892,70 @@ root.innerHTML=(saveView?pageh('Zapisane','Twoje zakładki w tej przeglądarce.'
 '<div class="subhead"><h2>'+(saveView?'Materiały':'Biblioteka')+'</h2><label class="search">'+ic('search',21)+'<input type="search" autocomplete="off" id="search" aria-label="Szukaj w bibliotece" placeholder="Szukaj w bibliotece…" value="'+safe(query)+'"><span id="sx"></span></label></div><div class="tabs" id="tabs"></div><div class="top" id="filters"></div><div id="result" aria-live="polite"></div>';
 results();
 }
-const flds=x=>[x.name,quotations[x.id]?.map(([unit,anchor,q,tr])=>[unit,q,tr].join(' ')).join(' '),x.no,x.full,x.type,x.desc,x.q,x.ex,x.info,x.z&&zone[x.z],x.doc&&D[x.doc].name,x.doc&&D[x.doc].no,x.doc&&D[x.doc].full,x.kind==='case'&&'TSUE Trybunał Sprawiedliwości',x.z==='eu'&&'UE',x.z==='jp'&&'JP',x.t!==undefined&&topics[x.t],x.refs?.map(ref).join(' '),x.kind==='doc'&&related(x.id).map(a=>a.name).join(' '),x.kind==='rule'&&x.no.includes('Art.')?'artykuł':''].filter(Boolean).join(' ');
+// Links follow each law's own structure. Other topic cards are not the authority for a definition.
+function termUrl(t) {
+ if(t.mode==='guide')return citeTarget(R[t.refs[0]]);
+ if(t.mode==='judgment')return all.sch.url;
+ if(t.law==='ch')return D.ch.url;
+ if(t.z==='eu'){
+   let url=euHtml+celexPL[t.law]+'#art_'+t.article;
+   const quote=termExcerpt(t);
+   if(quote) url+=':~:text='+encodeURIComponent(quote.split(' ').slice(0,9).join(' ').replace(/[.,:;]+$/,'')).replaceAll('-','%2D');
+   return url;
+ }
+ const a=t.article,par=t.basis.match(/ust\. (\d+)/)?.[1];
+ const chapter=t.law==='ja'?(a<11?'Ch_1':a<18?'Ch_2':a===18?'Ch_3':'Ch_4'):
+    t.law==='ap'?(a===16?'Ch_4-Se_1':'Ch_1'):
+    t.law==='ad'?'Ch_1':null;
+ if(!chapter)return citeTarget(R[t.refs[0]]);
+ return D[t.law].url+'#Mp-'+chapter+'-At_'+a+(par?'-Pr_'+par:'');
+}
+function termExcerpt(t) {
+ if(t.mode!=='def')return '';
+ if(t.z==='eu')return euDefinitions[t.law+t.basis.split(' ').at(-1)];
+ if(t.id==='jp-tech'||t.id==='jp-business')return quotations[t.refs[0]][0][2];
+ return jpExcerpts[t.id];
+}
+function termLabel(t) {
+ const label=t.sourceName+' · '+t.basis;
+ return '<a class="source-short" href="'+safe(termUrl(t))+'" target="_blank" rel="noopener noreferrer" aria-label="Otwórz źródło · '+safe(label)+'">'+safe(label)+' <span aria-hidden="true">↗</span></a>';
+}
+function termInfo(t){
+ const auxiliary=t.mode==='judgment'||t.mode==='guide', japanese=t.z==='jp',quote=termExcerpt(t);
+ let lead=auxiliary?(t.mode==='guide'?'Niewiążący materiał interpretacyjny':'Pojęcie z orzecznictwa'):(t.mode==='def'?'Definicja legalna':'Pojęcie użyte w przepisie');
+ const origin=t.mode==='judgment'?'Wyrok w EUR-Lex':t.mode==='guide'?'Dokument METI':japanese?'Przepis w e-Gov':'Przepis w EUR-Lex';
+ let s='<div class="term-base"><b>'+lead+'</b>'+termLabel(t)+'</div><h3>'+(japanese?'Objaśnienie po polsku':'Znaczenie')+'</h3><p>'+t.desc+'</p>';
+ if(quote)s+='<figure class="citation"><figcaption><strong>'+safe(t.basis)+' · fragment</strong><span>'+(japanese?'JA':'PL')+'</span></figcaption><blockquote lang="'+(japanese?'ja':'pl')+'" cite="'+safe(termUrl(t))+'">'+safe(quote)+'</blockquote></figure>';
+ if(japanese)s+='<p class="quote-note">Polska nazwa i objaśnienie mają charakter roboczy. O zakresie pojęcia rozstrzyga oryginał.</p>';
+ if(t.law==='ap')s+='<p class="quote-note">Zobacz też '+link('open','informacje o nowelizacji APPI','ap')+'.</p>';
+ if(t.law==='ai'&&[6,13,14].includes(t.article))s+='<div class="notice">Stosowanie zależy od kategorii systemu. Sprawdź '+link('open','terminy z art. 113','a113')+'.</div>';
+ return s+'<div class="source">'+outbound(termUrl(t),origin)+(t.mode==='judgment'?link('open','Omówienie wyroku','sch'):link('open','O dokumencie',t.law))+'</div>';
+}
+const primaryTerm=t=>t.mode==='def'||t.mode==='law';
+function inGlossary(t){
+ if(t.kind!=='term'||page==='saved'&&scope==='all')return true;
+ if(scope==='all')return true;
+ if(scope==='def')return t.mode==='def';
+ if(scope==='extra')return !primaryTerm(t);
+ return primaryTerm(t);
+}
+function glossaryBar(){
+ const desc=scope==='extra'?'Osobno zebrane omówienia wytycznych i orzeczeń.':scope==='def'?'Hasła, których znaczenie określa sam prawodawca.':'Oznaczenie na karcie wskazuje, czy przepis definiuje pojęcie, czy reguluje daną kwestię.';
+ return '<div class="glossaryBar">'+select('scope','Prawo i materiały',[['law','Pojęcia z przepisów'],['def','Tylko definicje legalne'],['extra','Wytyczne i orzeczenia']],scope==='all'?'':scope,'book')+'<span>'+desc+'</span></div>';
+}
+
+const flds=x=>[x.name,x.basis,x.sourceName,x.law&&D[x.law].full,x.mode&&termKinds[x.mode],x.kind==='term'&&termExcerpt(x),quotations[x.id]?.map(([unit,anchor,q,tr])=>[unit,q,tr].join(' ')).join(' '),x.no,x.full,x.type,x.desc,x.q,x.ex,x.info,x.z&&zone[x.z],x.doc&&D[x.doc].name,x.doc&&D[x.doc].no,x.doc&&D[x.doc].full,x.kind==='case'&&'TSUE Trybunał Sprawiedliwości',x.z==='eu'&&'UE',x.z==='jp'&&'JP',x.t!==undefined&&topics[x.t],x.refs?.map(ref).join(' '),x.kind==='doc'&&related(x.id).map(a=>a.name).join(' '),x.kind==='rule'&&x.no.includes('Art.')?'artykuł':''].filter(Boolean).join(' ');
 const indexes=Object.fromEntries(data.map(x=>[x.id,normalize(flds(x))]));
 function tile(x){
 let n=related(x.id).length,isDoc=x.kind==='doc',isRule=x.kind==='rule';
-let meta=isRule?citeLibraryLink(x):x.no;
-let left=isDoc?ic('doc',17)+n+(soft(x.id)?' omówienia':n===1?' przepis':n<5?' przepisy':' przepisów'):isRule?ic('book',17)+'Opis i cytat':x.kind==='case'?ic('gavel',17)+'Wyrok TSUE':ic('stack',17)+'Powiązania · '+x.refs.length;
-let right=isDoc?x.type:isRule?(soft(x.doc)?'Materiał niewiążący':delay.includes(x.id)?'Odroczone stosowanie':topics[x.t]):x.kind==='case'?topics[x.t]:'Pojęcie';
+let meta=isRule?citeLibraryLink(x):x.kind==='term'?'<span class="term-lang">'+safe(x.no)+'</span>'+termLabel(x):x.no;
+let left=isDoc?ic('doc',17)+n+(soft(x.id)?' omówienia':n===1?' przepis':n<5?' przepisy':' przepisów'):isRule?ic('book',17)+'Opis i cytat':x.kind==='case'?ic('gavel',17)+'Wyrok TSUE':ic('book',17)+'Objaśnienie';
+let right=isDoc?x.type:isRule?(soft(x.doc)?'Materiał niewiążący':delay.includes(x.id)?'Odroczone stosowanie':topics[x.t]):x.kind==='case'?topics[x.t]:termKinds[x.mode];
 return '<article class="tile"><div class="row space">'+regions(x)+mark(x.id)+'</div><h3>'+btn('open',x.name,x.id,'open')+'</h3><div class="meta">'+meta+'</div><p>'+(isRule?x.q:x.desc)+'</p><div class="tilefoot"><span class="row">'+left+'</span><span>'+right+'</span></div></article>'
 }
 function results(){
 let isSaved=page==='saved',words=normalize(query).split(' ').filter(Boolean);
-let items=data.filter(x=>(!isSaved||saved.has(x.id))&&(!country||(x.zones||[x.z]).includes(country))&&(topi===''||(x.kind==='doc'?related(x.id).some(r=>r.t==topi):x.t==topi))&&words.every(w=>indexes[x.id].includes(w)));
+let items=data.filter(x=>(!isSaved||saved.has(x.id))&&(!country||x.z===country)&&inGlossary(x)&&(topi===''||(x.kind==='doc'?related(x.id).some(r=>r.t==topi):x.t==topi))&&words.every(w=>indexes[x.id].includes(w)));
 let tabs=words.length||isSaved?{any:'Wszystkie',...tabnames}:tabnames;
 if(!tabs[cat])cat='doc';
 const match=k=>items.filter(x=>k==='any'||x.kind===k);
@@ -810,14 +963,14 @@ let shown=match(cat);
 $('#sx').innerHTML=query?'<button aria-label="Wyczyść wyszukiwanie" class="icon" data-a="clear">'+ic('close',17)+'</button>':'<span class="kbd">/</span>';
 $('#tabs').innerHTML=Object.entries(tabs).map(([k,v])=>'<button aria-pressed="'+(k===cat)+'" class="tab '+(cat===k?'on':'')+'" '+act('tab',k)+'>'+ic(tabico[k]||'grid',18)+v+'<span class="qty">'+match(k).length+'</span></button>').join('');
 $('#filters').innerHTML='<div class="tags">'+[['','Wszystkie'],...Object.entries(zone)].map(([k,v])=>'<button aria-pressed="'+(country===k)+'" class="chip '+(country===k?'on':'')+'" '+act('country',k)+'>'+(k?flag(k):'')+v+'</button>').join('')+'</div>'+select('topic','Wszystkie tematy',topicList,topi);
-$('#result').innerHTML=(cat==='rule'?'<p class="hint">Otwórz kartę, aby przeczytać objaśnienie i cytat. Podkreślony odnośnik ↗ prowadzi do tekstu źródłowego.</p>':'')+'<div class="grid">'+(shown.map(tile).join('')||(isSaved&&!saved.size?empty('Brak zakładek','Zaznacz ikonę zakładki na karcie w bibliotece.',primary('home','Przejdź do biblioteki')):empty('Brak wyników','Zmień temat, wpisz krótszą frazę lub sprawdź pozostałe kategorie.',primary('reset','Wyczyść filtry'))))+'</div>';
+$('#result').innerHTML=(cat==='term'?glossaryBar():'')+(cat==='rule'?'<p class="hint">Otwórz kartę, aby przeczytać objaśnienie i cytat. Podkreślony odnośnik ↗ prowadzi do tekstu źródłowego.</p>':'')+'<div class="grid">'+(shown.map(tile).join('')||(isSaved&&!saved.size?empty('Brak zakładek','Zaznacz ikonę zakładki na karcie w bibliotece.',primary('home','Przejdź do biblioteki')):empty('Brak wyników','Zmień temat, wpisz krótszą frazę lub sprawdź pozostałe kategorie.',primary('reset','Wyczyść filtry'))))+'</div>';
 }
 const empty=(h,p,b)=>'<div class="empty"><h2>'+h+'</h2><p>'+p+'</p>'+b+'</div>';
-const infoLinks=(ids,short=false)=>'<div class="slinks">'+ids.map(id=>{let x=all[id];return btn('open','<span>'+(x.doc?(short?D[x.doc].name+' · ':'')+x.no:x.no)+'</span>'+x.name,id,'slink')}).join('')+'</div>';
-function go(k){if(k==='lib'||k==='saved'){cat=k==='lib'?'doc':'any';topi=query=country=''}page=k;draw();window.scrollTo(0,0)}
+const infoLinks=(ids,short=false)=>'<div class="slinks">'+ids.map(id=>{let x=all[id];return btn('open','<span>'+(x.kind==='term'?x.sourceName+' · '+x.basis:x.doc?(short?D[x.doc].name+' · ':'')+x.no:x.no)+'</span>'+x.name,id,'slink')}).join('')+'</div>';
+function go(k){if(k==='lib'||k==='saved'){cat=k==='lib'?'doc':'any';scope=k==='lib'?'law':'all';topi=query=country=''}page=k;draw();window.scrollTo(0,0)}
 function draw(){head();if(page==='lib'||page==='saved')library();else if(page==='compare')compare();else if(page==='flash')flash();else quiz()}
 function outbound(url,label){return '<a target="_blank" rel="noopener noreferrer" class="btn" href="'+url+'">'+ic('globe',17)+label+'</a>'}
-const about='<h2 id="dtitle">O źródłach i postępach</h2><h3>Zakres</h3><p>Wybrane regulacje Unii Europejskiej i Japonii, orzeczenia TSUE oraz wytyczne. Materiał do samodzielnej nauki, sprawdzony 16 grudnia 2026 r. Bez automatycznych aktualizacji.</p><h3>Jak czytać karty</h3><p>Cytaty obejmują wybrane przepisy lub ich fragmenty. Teksty unijne pochodzą z polskiej wersji EUR-Lex, a japońskie ustawy z e-Gov. Wyróżniono niewiążące wytyczne METI i MIC. Numery stron drukowanych mogą różnić się od numerów stron pliku PDF. Przekłady na polski z japońskiego i angielskiego są robocze. Przycisk „Kopiuj cytat” kopiuje oryginał, oznaczenie i link. Dla pełnego kontekstu sprawdź także wyjątki i terminy stosowania w podlinkowanym akcie. Przykłady służą nauce i nie stanowią porady prawnej.</p><h3>Twoje dane</h3><p>Zakładki, opanowane fiszki i wyniki quizów są przechowywane lokalnie w tej przeglądarce. Inne urządzenie lub kopia offline mają osobny postęp.</p>';
+const about='<h2 id="dtitle">O źródłach i postępach</h2><h3>Zakres</h3><p>Wybrane regulacje Unii Europejskiej i Japonii, orzeczenia TSUE oraz wytyczne. Materiał do samodzielnej nauki, sprawdzony 16 grudnia 2026 r. Słownik zaktualizowano 17 grudnia 2026 r. Bez automatycznych aktualizacji.</p><h3>Słownik</h3><p>Każde pojęcie przypisano do jednego porządku prawnego według źródła, z którego pochodzi. Definicje legalne wyodrębniono spośród pojęć użytych w przepisach. Wytyczne i orzeczenia można włączyć osobno. Japońskie nazwy zapisano również alfabetem łacińskim.</p><h3>Jak czytać karty</h3><p>Cytaty obejmują wybrane przepisy lub ich fragmenty. Teksty unijne pochodzą z polskiej wersji EUR-Lex, a japońskie ustawy z e-Gov. Wyróżniono niewiążące wytyczne METI i MIC. Numery stron drukowanych mogą różnić się od numerów stron pliku PDF. Przekłady na polski z japońskiego i angielskiego są robocze. Przycisk „Kopiuj cytat” kopiuje oryginał, oznaczenie i link. Dla pełnego kontekstu sprawdź także wyjątki i terminy stosowania w podlinkowanym akcie. Przykłady służą nauce i nie stanowią porady prawnej.</p><h3>Twoje dane</h3><p>Zakładki, opanowane fiszki i wyniki quizów są przechowywane lokalnie w tej przeglądarce. Inne urządzenie lub kopia offline mają osobny postęp.</p>';
 function showDetail(id,back=false){
  if(!dlg.open){detail=[];focusOrigin=document.activeElement}
  if(!back)detail.push({id,y:0});
@@ -826,7 +979,8 @@ function showDetail(id,back=false){
  else{
  let d=D[x.doc]||x,rs=x.kind==='doc'?related(x.id).map(a=>a.id):x.refs;
  s=regions(x)+'<h2 id="dtitle">'+x.name+'</h2><div class="meta">'+(x.doc?d.name+' · ':'')+x.no+'</div>';
- if(x.kind==='doc')s+='<p>'+x.full+'</p><p>'+x.info+'</p>';
+ if(x.kind==='term')s+=termInfo(x);
+ else if(x.kind==='doc')s+='<p>'+x.full+'</p><p>'+x.info+'</p>';
  else {
  if(x.doc)s+='<div class="quiet">'+(soft(x.doc)?'Materiał niewiążący · ':d.type+' · ')+link('open',d.name,d.id)+'</div>';
  if(delay.includes(x.id))s+='<div class="notice"><b>Odroczone stosowanie</b><br>Co do zasady od 2 grudnia 2027 r. dla załącznika III i od 2 sierpnia 2028 r. dla załącznika I. Sprawdź art. 111 oraz '+link('open','art. 113 AI Act','a113')+'.</div>';
@@ -840,7 +994,7 @@ function showDetail(id,back=false){
  }
  if(!x.doc&&getUrl(x))s+='<div class="source">'+outbound(getUrl(x),x.kind==='case'?'Wyrok w EUR-Lex':x.z==='eu'?'Tekst w EUR-Lex':soft(d.id)?'Otwórz dokument PDF':'Tekst w e-Gov')+(d.more?outbound(...d.more):'')+'</div>';
  if(x.doc&&d.more)s+='<div class="source">'+outbound(...d.more)+'</div>';
- if(rs)s+='<h3>'+(x.kind==='doc'?(soft(x.id)?'Omówione fragmenty':'Wybrane przepisy'):'Powiązane przepisy i źródła')+'</h3>'+infoLinks(rs,x.kind!=='doc');
+ if(rs?.length)s+='<h3>'+(x.kind==='doc'?(soft(x.id)?'Omówione fragmenty':'Wybrane przepisy'):x.kind==='term'?'Powiązane omówienia':'Powiązane przepisy i źródła')+'</h3>'+infoLinks(rs,x.kind!=='doc');
  }
  dlg.innerHTML='<div class="bar">'+(detail.length>1?btn('back','Wróć','','back'):'<strong>'+(x?({doc:'Dokument',rule:soft(x.doc)?'Wytyczne':'Przepis',case:'Orzeczenie',term:'Pojęcie'}[x.kind]):'Prawo AI')+'</strong>')+'<div class="row">'+(x?mark(id):'')+'<button aria-label="Zamknij" class="icon" data-a="close">'+ic('close',23)+'</button></div></div><div class="panel">'+s+'</div>';
  if(!dlg.open)dlg.showModal();dlg.scrollTop=detail.at(-1).y;
@@ -910,10 +1064,10 @@ document.addEventListener('click',ev=>{
  if(page==='saved')results();
  if(!dlg.open)toast(!storageOK?'Zapis tylko do końca sesji':adding?'Dodano do zapisanych':'Usunięto z zapisanych');
  else dlg.querySelector('.mark')?.focus({preventScroll:true});break}
- case 'tab':cat=id;results();$('#tabs .on').scrollIntoView({block:'nearest',inline:'nearest'});break;
+ case 'tab':if(cat==='term'&&id!=='term')scope=page==='saved'?'all':'law';cat=id;results();$('#tabs .on').scrollIntoView({block:'nearest',inline:'nearest'});break;
  case 'country':country=id;results();break;
- case 'clear':query='';cat=page==='lib'?'doc':'any';$('#search').value='';results();$('#search').focus();break;
- case 'reset':country=query=topi='';cat=page==='lib'?'doc':'any';library();break;
+ case 'clear':query='';if(cat!=='term')cat=page==='lib'?'doc':'any';$('#search').value='';results();$('#search').focus();break;
+ case 'reset':country=query=topi='';scope=page==='saved'?'all':'law';if(cat!=='term')cat=page==='lib'?'doc':'any';library();break;
  case 'pair':pair=Number(id);compare();break;
  case 'reveal':$('#reveal').hidden=!$('#reveal').hidden;b.textContent=$('#reveal').hidden?'Pokaż omówienie':'Ukryj omówienie';b.setAttribute('aria-expanded',!$('#reveal').hidden);break;
  case 'allcards':fz=ft=mode='';fresh();flash();break;
@@ -930,8 +1084,9 @@ document.addEventListener('click',ev=>{
  case 'retry':start(missed);toStudy();break;
  }
 });
-document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;cat=query||page==='saved'?'any':'doc';results()}});
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;if(cat!=='term')cat=query||page==='saved'?'any':'doc';results()}});
 document.addEventListener('change',e=>{let v=e.target.value;switch(e.target.dataset.filter){
+case 'scope':scope=v||'all';results();return;
 case 'topic':topi=v;results();return;
 case 'fz':fz=v;break;case 'ft':ft=v;break;case 'mode':mode=v;break;
 case 'qt':qt=v;quiz();return;case 'qz':qz=v;quiz();return;default:return}fresh();flash()});
@@ -942,9 +1097,17 @@ document.addEventListener('keydown',e=>{if(dlg.open||e.altKey||e.ctrlKey||e.meta
 });
 function openRoute(){
  const key=window.location?.hash?.slice(1)||'';
+ const gloss={'pojecia':'','pojecia-ue':'eu','pojecia-jp':'jp'};
+ const term=all[key]?.kind==='term'?all[key]:null;
+ if(Object.hasOwn(gloss,key)||term){
+  if(dlg.open)dlg.close();
+  page='lib';cat='term';topi=query='';country=term?term.z:gloss[key];scope=term&&!primaryTerm(term)?'extra':'law';
+  draw();$('#tabs')?.scrollIntoView?.({block:'start'});if(term)showDetail(key);
+  return;
+ }
  if(key!=='przepisy'&&!Object.hasOwn(R,key))return;
  if(dlg.open)dlg.close();
- page='lib';cat='rule';topi=query=country='';
+ page='lib';cat='rule';scope='law';topi=query=country='';
  draw();
  $('#tabs')?.scrollIntoView?.({block:'start'});
  if(key!=='przepisy')showDetail(key);
