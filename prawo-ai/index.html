@@ -98,6 +98,14 @@ dialog::backdrop{background:#0b1c3e66;backdrop-filter:blur(2px)}body:has(dialog[
 .act-paper{background:#fff;border:1px solid var(--line);border-radius:14px;min-width:0;padding:clamp(18px,3vw,34px);scroll-margin-top:12px;overflow-wrap:anywhere}.act-topline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.77rem;letter-spacing:.025em;color:var(--muted);margin-bottom:12px}.act-key{color:#77501a;background:#fff4d6;border:1px solid #eee0b7;border-radius:6px;padding:2px 6px;font-weight:600}.act-paper h2{font:500 clamp(1.7rem,3vw,2.4rem)/1.14 var(--serif);margin-bottom:14px;letter-spacing:-.025em}.act-section{font-size:.92rem;font-weight:600;color:var(--blue)}.act-note{font-size:.82rem;color:var(--muted);line-height:1.5;margin:10px 0}.act-navigation{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:17px}.act-navigation a,.act-navigation .btn{font-size:.83rem;border:1px solid var(--line);border-radius:7px;padding:7px 10px;text-decoration:none;min-height:34px}.act-navigation a:hover{background:var(--pale)}
 .legal-body{font:1.04rem/1.76 Georgia,'Times New Roman',serif;color:#17283e;overflow-wrap:anywhere}.legal-body p,.legal-body div.norm,.legal-body .oj-normal{margin:0 0 .85em}.legal-body p:empty{display:none}.legal-body .title-article-norm,.legal-body .eli-title{display:none}.legal-body .title-annex-1,.legal-body .title-annex-2{font-weight:bold;font-size:1.18em;text-align:center}.legal-body .title-gr-seq-level-1{font-weight:bold}.legal-body .grid-list{display:grid;grid-template-columns:minmax(1.8rem,max-content) minmax(0,1fr);gap:10px;margin-bottom:.65em}.legal-body .no-parag{font-weight:700;float:left;margin-right:8px}.legal-body .inline-element{display:block;min-width:0}.legal-body a{font-size:inherit}.legal-body table{width:100%;border-collapse:collapse;display:table;table-layout:auto;font-size:.97em}.legal-body td,.legal-body th{padding:4px 7px;vertical-align:top;overflow-wrap:anywhere}.legal-body table[border="1"] td,.legal-body table[border="1"] th{border:1px solid #cdd9e7}.legal-body .boldface,.legal-body .oj-bold{font-weight:700}.legal-body .italic,.legal-body .oj-italic{font-style:italic}.legal-body .modref,.legal-body .arrow{font:normal .76rem/1.3 Arial,sans-serif;color:var(--muted);margin:7px 0}.legal-body .modref a,.legal-body .arrow a{font-size:.76rem}.legal-body .oj-super,.legal-body .super{font-size:.76em;vertical-align:super}.legal-body .footnote{font-size:.9em}.legal-body .separator-annex{border:0;border-bottom:1px solid var(--line)}.legal-highlight{color:inherit;background:#fff3bf;text-decoration:underline;text-decoration-color:#c78d21;text-decoration-thickness:1.5px;text-underline-offset:.18em;border-radius:2px}.no-legal-mark .legal-highlight{background:transparent;text-decoration:none}
 @media(max-width:780px){.act-layout{grid-template-columns:1fr}.act-toc{position:static;max-height:38vh}.act-controls{gap:10px}.act-search{min-width:100%;width:100%}.act-toolbar{padding:14px}.act-paper{padding:16px}.act-paper .legal-body{font-size:1rem}.act-toc a{font-size:.88rem}.act-source{font-size:.82rem}.act-navigation{gap:6px}}
+.legal-body .personal-red{background:#ffccd1;color:inherit;text-decoration:underline;text-decoration-color:#c62738;text-decoration-thickness:2px;text-underline-offset:.18em;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.legal-body .personal-red::selection{background:#e94758;color:white}
+.red-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.red-apply,.red-remove{border:1px solid #e7b5ba;border-radius:8px;padding:9px 13px;font-size:.86rem;font-weight:650;line-height:1.3;min-height:40px}
+.red-apply{background:#b91c32;color:#fff;border-color:#b91c32}.red-apply:hover{background:#99152a}.red-remove{background:#fff7f7;color:#9e1d32}.red-remove:hover{background:#ffe5e8}
+.red-info{font-size:.77rem;color:var(--muted);flex-basis:100%}.red-floating{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:90;display:flex;gap:8px;padding:9px;border-radius:12px;box-shadow:0 5px 25px #102a513d;background:#fff;border:1px solid #e7b5ba;white-space:nowrap;max-width:calc(100vw - 20px)}
+.red-floating[hidden]{display:none}
+@media(max-width:480px){.red-floating{bottom:max(12px,env(safe-area-inset-bottom));gap:5px;padding:7px}.red-apply,.red-remove{padding:9px 10px;font-size:.8rem;min-height:44px}}
 </style>
 </head>
 <body><a class="skip" href="#main">Przejdź do treści</a>
@@ -1366,8 +1374,9 @@ function legalContent(scroll){
   const source=original?'https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32024R1689':'https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:02024R1689-20260727';
   const el=document.getElementById('act-content');
   el.classList.toggle('no-legal-mark',!legalMark);
-  el.innerHTML='<div class="act-topline"><span>'+safe(cur.group)+'</span>'+(cur.hot?'<span class="act-key">Kluczowy przepis</span>':'')+'</div><h2>'+safe(cur.title)+'</h2>'+(cur.section?'<p class="act-section">'+safe(cur.section)+'</p>':'')+'<p class="act-note">'+(original?'Tekst pierwotny z 12.07.2024 r.':'Tekst skonsolidowany z 27.07.2026 r.')+' · Podkreślenia są redakcyjne, nie stanowią części aktu.</p><div class="act-navigation">'+(seq[idx-1]?'<a href="'+legalHref(seq[idx-1].id)+'" data-legal-id="'+seq[idx-1].id+'">Poprzedni</a>':'')+(seq[idx+1]?'<a href="'+legalHref(seq[idx+1].id)+'" data-legal-id="'+seq[idx+1].id+'">Następny</a>':'')+'<a href="'+source+'" target="_blank" rel="noopener">Źródło</a><button type="button" class="btn" id="act-copy">Kopiuj tekst</button></div><div class="legal-body">'+cur.body+'</div><div class="act-navigation">'+(seq[idx-1]?'<a href="'+legalHref(seq[idx-1].id)+'" data-legal-id="'+seq[idx-1].id+'">Poprzedni</a>':'')+(seq[idx+1]?'<a href="'+legalHref(seq[idx+1].id)+'" data-legal-id="'+seq[idx+1].id+'">Następny</a>':'')+'</div>';
+  el.innerHTML='<div class="act-topline"><span>'+safe(cur.group)+'</span>'+(cur.hot?'<span class="act-key">Kluczowy przepis</span>':'')+'</div><h2>'+safe(cur.title)+'</h2>'+(cur.section?'<p class="act-section">'+safe(cur.section)+'</p>':'')+'<p class="act-note">'+(original?'Tekst pierwotny z 12.07.2024 r.':'Tekst skonsolidowany z 27.07.2026 r.')+' · Podkreślenia są redakcyjne, nie stanowią części aktu.</p><div class="act-navigation">'+(seq[idx-1]?'<a href="'+legalHref(seq[idx-1].id)+'" data-legal-id="'+seq[idx-1].id+'">Poprzedni</a>':'')+(seq[idx+1]?'<a href="'+legalHref(seq[idx+1].id)+'" data-legal-id="'+seq[idx+1].id+'">Następny</a>':'')+'<a href="'+source+'" target="_blank" rel="noopener">Źródło</a><button type="button" class="btn" id="act-copy">Kopiuj tekst</button></div><div class="red-actions"><button type="button" class="red-apply" data-red-action="add">Zaznacz na czerwono</button><button type="button" class="red-remove" data-red-action="remove">Usuń czerwone</button><span class="red-info">Zaznacz tekst palcem lub myszą. <span id="act-red-count"></span></span></div><div class="legal-body">'+cur.body+'</div><div class="act-navigation">'+(seq[idx-1]?'<a href="'+legalHref(seq[idx-1].id)+'" data-legal-id="'+seq[idx-1].id+'">Poprzedni</a>':'')+(seq[idx+1]?'<a href="'+legalHref(seq[idx+1].id)+'" data-legal-id="'+seq[idx+1].id+'">Następny</a>':'')+'</div>';
   el.querySelector('#act-copy').onclick=async()=>{try{await navigator.clipboard.writeText(cur.text);toast('Skopiowano tekst')}catch{const t=document.createElement('textarea');t.value=cur.text;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('Skopiowano tekst')}catch{toast('Nie można skopiować automatycznie')}finally{t.remove()}}};
+  redInitArticle();
   if(scroll){el.scrollIntoView({block:'start'});el.focus({preventScroll:true})}
 }
 function selectLegal(id,scroll=true){
@@ -1397,6 +1406,101 @@ async function loadLegalData(){
  }catch(e){legalLoadError='Nie udało się odczytać danych. Użyj aktualnej przeglądarki Chrome, Safari lub Firefox.';console.error(e)}
  if(page==='act')legalReader();
 }
+
+// Osobiste zaznaczenia tekstu aktu (pozycje znaków względem niezmiennego tekstu źródłowego).
+const redStorageKey='prawo-ai-personal-red-v1';
+let redNotes={},redStorageOK=true,redPending=null,redHold=false;
+try{const v=JSON.parse(localStorage.getItem(redStorageKey)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))redNotes=v}catch(e){redStorageOK=false}
+function redRanges(id=legalCurrent){
+ const a=redNotes[id];
+ return Array.isArray(a)?a.filter(r=>Array.isArray(r)&&r.length===2&&Number.isInteger(r[0])&&Number.isInteger(r[1])&&r[0]>=0&&r[1]>r[0]):[];
+}
+function redMerge(ranges){
+ const ordered=ranges.map(r=>[...r]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),out=[];
+ for(const r of ordered){const last=out.at(-1);if(last&&r[0]<=last[1])last[1]=Math.max(last[1],r[1]);else out.push(r)}
+ return out;
+}
+function redSubtract(ranges,cut){
+ const [a,b]=cut,out=[];
+ for(const [x,y] of ranges){if(y<=a||x>=b)out.push([x,y]);else{if(x<a)out.push([x,a]);if(y>b)out.push([b,y])}}
+ return out;
+}
+function redSave(ranges){
+ if(ranges.length)redNotes[legalCurrent]=ranges;else delete redNotes[legalCurrent];
+ try{localStorage.setItem(redStorageKey,JSON.stringify(redNotes))}catch(e){redStorageOK=false}
+}
+function redBody(){return document.querySelector('#act-content .legal-body')}
+function redReadSelection(){
+ const body=redBody(),sel=window.getSelection();
+ if(!body||!sel||sel.isCollapsed||!sel.rangeCount)return null;
+ const range=sel.getRangeAt(0);
+ if(!body.contains(range.startContainer)||!body.contains(range.endContainer)||!range.toString().trim())return null;
+ const before=document.createRange();before.selectNodeContents(body);before.setEnd(range.startContainer,range.startOffset);
+ const start=before.toString().length,end=start+range.toString().length;
+ if(start>=end)return null;
+ return {id:legalCurrent,start,end};
+}
+function redTools(){
+ const old=document.getElementById('act-red-floating');
+ if(old)old.remove();
+ const toolbar=document.createElement('div');toolbar.id='act-red-floating';toolbar.className='red-floating';toolbar.hidden=true;
+ toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Zaznaczony tekst');
+ toolbar.innerHTML='<button type="button" class="red-apply" data-red-action="add">Zaznacz na czerwono</button><button type="button" class="red-remove" data-red-action="remove">Usuń czerwone</button>';
+ document.body.appendChild(toolbar);
+}
+function redUpdateTools(){
+ const float=document.getElementById('act-red-floating');
+ if(!float)return;
+ if(page!=='act'||!redBody()){redPending=null;float.hidden=true;return}
+ if(!redHold)redPending=redReadSelection();
+ float.hidden=!redPending||redPending.id!==legalCurrent;
+}
+function redRender(){
+ const body=redBody();if(!body)return;
+ // Odtwarzaj znaczniki z oryginalnych węzłów tekstowych, bez modyfikowania brzmienia aktu.
+ const marks=Array.from(body.querySelectorAll('.personal-red'));
+ for(const mark of marks)mark.replaceWith(document.createTextNode(mark.textContent));
+ body.normalize();
+ const ranges=redMerge(redRanges());const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
+ const nodes=[];let n,offset=0;
+ while(n=walker.nextNode()){const start=offset;offset+=n.length;if(n.length)nodes.push({n,start,end:offset})}
+ for(const {n,start,end} of nodes){
+  const local=ranges.filter(([a,b])=>a<end&&b>start).map(([a,b])=>[Math.max(a,start)-start,Math.min(b,end)-start]);
+  if(!local.length)continue;
+  const value=n.nodeValue,frag=document.createDocumentFragment();let pos=0;
+  for(const [a,b] of local){if(a>pos)frag.append(document.createTextNode(value.slice(pos,a)));
+   const span=document.createElement('span');span.className='personal-red';span.textContent=value.slice(a,b);frag.append(span);pos=b;}
+  if(pos<value.length)frag.append(document.createTextNode(value.slice(pos)));n.replaceWith(frag);
+ }
+ const count=document.getElementById('act-red-count');if(count)count.textContent=ranges.length?'Czerwone zaznaczenia: '+ranges.length:'Brak własnych zaznaczeń';
+}
+function redInitArticle(){
+ redPending=null;redHold=false;
+ const float=document.getElementById('act-red-floating');if(float)float.hidden=true;
+ redRender();
+}
+function redAction(action){
+ const selection=redReadSelection()||redPending;
+ if(!selection||selection.id!==legalCurrent){toast('Najpierw zaznacz fragment tekstu przepisu.');return}
+ const old=redRanges(),cut=[selection.start,selection.end];
+ redSave(action==='add'?redMerge([...old,cut]):redSubtract(old,cut));
+ window.getSelection()?.removeAllRanges();redPending=null;redHold=false;
+ redRender();redUpdateTools();
+ toast(redStorageOK?(action==='add'?'Zapisano czerwone zaznaczenie':'Usunięto czerwone zaznaczenie'):'Zaznaczenie działa w tej sesji; zapis w przeglądarce jest niedostępny.');
+}
+document.addEventListener('selectionchange',redUpdateTools);
+document.addEventListener('pointerdown',e=>{
+ if(e.target.closest('[data-red-action]')){redPending=redReadSelection()||redPending;redHold=true}
+ else{redHold=false}
+},true);
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-red-action]'))e.preventDefault()},true);
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-red-action]');
+ if(button){e.preventDefault();redAction(button.dataset.redAction);redHold=false;return}
+ if(e.target.closest('[data-a="go"],[data-a="home"]')){redPending=null;redHold=false;setTimeout(redUpdateTools,0)}
+},true);
+document.addEventListener('pointercancel',()=>{redHold=false;redUpdateTools()});
+redTools();
 
 draw();
 openRoute();
