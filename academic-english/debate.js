@@ -26,6 +26,11 @@ const style=document.createElement('style');style.textContent=`
 #debate label{display:block;margin:10px 0}
 #debate blockquote{margin:16px 0;border-left:3px solid var(--accent);padding:0 12px;font:21px/1.45 Georgia,serif}
 #debate [hidden]{display:none!important}
+#debate #dLive,#debate #dCheck{width:100%;margin:8px 0;font-size:16px;font-weight:650}
+#debate #dCloud{margin-top:12px;padding:14px}
+#debate #dRemember{width:18px;height:18px;min-height:0;vertical-align:middle;accent-color:var(--accent)}
+#debate #dReady{color:var(--good);font-size:14px}
+#debate #dStatus{padding:10px;font-size:15px;background:var(--card2);border-radius:10px}
 #debate .tag{color:var(--accent)}
 #debate pre{white-space:pre-wrap;font:15px/1.6 system-ui;max-height:300px;overflow:auto}
 #debate button:disabled{opacity:.52}
@@ -35,19 +40,27 @@ const style=document.createElement('style');style.textContent=`
 panel.innerHTML=`<p role="status" id="dStatus"></p><div id="dSettings"><div class="tag">Academic Debate · EN</div><h2>Trening konferencyjny</h2>
 <select id="dMode" aria-label="Scenariusz"></select>
 <div id="dMaterial" hidden><label>Tekst z czytnika<select id="dBook"></select></label><label>Fragment<select id="dRow"></select></label><div id="dExcerpt" lang="en" class="item"></div></div>
-<label>Zwroty do użycia<textarea id="dWords" rows="2"></textarea></label>
-<div class="row"><button id="dOwn">Ze słownika</button><button id="dSample">Inne zwroty</button></div>
-<div class="small" id="dHelp"></div>
-<details class="item" id="dCloud" open><summary>GPT-Live-1.2 · <span id="dWhich"></span></summary>
+<div class="card" id="dCloud"><div class="tag">GPT-Live-1.2 · <span id="dWhich"></span></div>
+<label><span id="dAccess"></span><input type="password" id="dCode" autocomplete="current-password" placeholder="Hasło ustawione w Azure"></label>
+
+<div id="dLogin"><label><input id="dRemember" type="checkbox" checked> Zapamiętaj na tym urządzeniu</label>
+<p class="small">Tylko na prywatnym urządzeniu. Każdy z dostępem do tego profilu przeglądarki będzie mógł rozpocząć płatną rozmowę.</p>
+<button id="dCheck" class="primary" disabled>Odblokuj rozmowy</button><div class="small">Samo odblokowanie jest bezpłatne.</div></div>
+<div id="dReady" hidden></div>
+<div id="dCall" hidden><label>Limit rozmowy<select id="dLimit"><option value="1">1 minuta · test</option><option value="5">5 minut</option><option value="15">15 minut</option><option value="30">30 minut</option><option value="45">45 minut</option></select></label>
+<div class="small" id="dPrice"></div>
+<button id="dLive" class="primary"></button></div>
+<details id="dOptions"><summary>Ustawienia rozmowy</summary>
+<button id="dForget" hidden>Wyloguj i usuń zapisany dostęp</button>
 <label>Dostawca rozmowy<select id="dProvider"><option value="bridge">OpenAI API przez Azure Functions</option><option value="openai">OpenAI API · Codespaces</option><option value="local">OpenAI API · na tym komputerze</option><option value="azure">Azure OpenAI · własne wdrożenie</option></select></label>
 <p id="dInfo" class="small"></p>
-<label>Limit rozmowy<select id="dLimit"><option value="1">1 minuta · test</option><option value="5">5 minut</option><option value="15">15 minut</option><option value="30">30 minut</option><option value="45">45 minut</option></select></label>
-<div class="small" id="dPrice"></div>
 <label><span id="dAddress"></span><input id="dURL" type="url" autocomplete="off"></label>
-<label><span id="dAccess"></span><input type="password" id="dCode" autocomplete="off" placeholder="Nie wpisuj klucza API"></label>
-<p class="small">Po połączeniu wyślesz wybrane zwroty, fragment z trybu dyskusji i głos do wskazanej usługi. Zmiana dostawcy jest ręczna.</p>
-<button id="dCheck">Sprawdź hasło bez opłat</button> <button id="dLive" class="primary"></button></details>
-<div class="card"><div class="tag">ChatGPT · bez opłaty API</div>
+<p class="small">Podczas rozmowy głos, zwroty i wybrany fragment trafiają do wybranej usługi.</p></details></div>
+<details class="item"><summary>Zwroty do ćwiczenia</summary><label>Zwroty do użycia<textarea id="dWords" rows="2"></textarea></label>
+<div class="row"><button id="dOwn">Ze słownika</button><button id="dSample">Inne zwroty</button></div>
+<div class="small" id="dHelp"></div>
+</details>
+<details class="item"><summary>Inne sposoby nauki bez API</summary><div class="card"><div class="tag">ChatGPT · bez opłaty API</div>
 <p class="small">Skopiuj scenariusz ze zwrotami i wybranym fragmentem. Wklej go w nowym czacie, wyślij i włącz tryb głosowy. Obowiązują limity Twojego planu ChatGPT.</p>
 <div class="row"><button id="dCopy" class="primary">1. Kopiuj instrukcję</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">2. Otwórz ChatGPT ↗</a></div>
 <textarea id="dPrompt" hidden readonly rows="6"></textarea></div>
@@ -55,6 +68,7 @@ panel.innerHTML=`<p role="status" id="dStatus"></p><div id="dSettings"><div clas
 <div class="card"><div class="tag">Trzy pytania · bez API</div><blockquote id="dPreview" lang="en"></blockquote>
 <button id="dStart" class="primary">Rozpocznij próbę</button>
 <p class="small">Odpowiedz na głos. Możesz nagrać się do odsłuchu w tej karcie lub wpisać odpowiedź. Pytania są przygotowane wcześniej.</p></div>
+</details>
 <div class="small" id="dHistory"></div></div>
 <div class="card" hidden id="dRun"><div class="tag" id="dStage"></div><div class="small" id="dTargets"></div><blockquote id="dQuestion" lang="en"></blockquote>
 <div id="dPractice"><div class="row"><button id="dSpeak">Odsłuchaj pytanie</button><button id="dRecord">Nagraj odpowiedź</button></div>
@@ -66,7 +80,7 @@ panel.innerHTML=`<p role="status" id="dStatus"></p><div id="dSettings"><div clas
 <div id="dReport" hidden class="item"><div class="tag">Podsumowanie</div><pre id="dSummary"></pre><details><summary>Przebieg sesji</summary><pre id="dTranscript"></pre></details><button id="dReview">Kopiuj do analizy w ChatGPT</button><textarea id="dBackup" hidden readonly rows="4"></textarea></div>`;
 const el=n=>find('d'+n), click=(n,f)=>el(n).onclick=f, say=t=>{
  const status=el('Status');
- if(!el('Settings').hidden&&el('Cloud').open)el('Cloud').append(status);
+ if(!el('Settings').hidden)el('Cloud').insertBefore(status,el('Options'));
  else panel.prepend(status);
  status.textContent=t;status.hidden=!t;
  if(t&&status.parentNode===el('Cloud'))status.scrollIntoView({block:'nearest'})
@@ -196,8 +210,55 @@ function githubOffer(r,url,sdp){
  })
 }
 function price(){
- el('Price').textContent=isAzure()?'Rozliczenie według cennika Azure.':'Szacunkowo '+(0.05*Number(el('Limit').value)).toFixed(2).replace('.',',')+' USD za aktywne audio przez cały wybrany czas. Bez podatków i usług dodatkowych.'
+ el('Price').textContent=isAzure()?'Rozliczenie według cennika Azure.':'Płatna rozmowa · ok. '+(0.05*Number(el('Limit').value)).toFixed(2).replace('.',',')+' USD za wybrany czas aktywnego audio, bez podatków i dodatków.'
 }
+// Only the Azure gateway passphrase may be remembered, never an API key.
+let access='',permanent=false;
+function vault(action,value){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('academicEnglish.debate.v1',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('login');
+  request.onerror=request.onblocked=()=>reject(Error('storage'));
+  request.onsuccess=()=>{
+   const db=request.result;
+   try{
+    const tx=db.transaction('login',action==='get'?'readonly':'readwrite'),store=tx.objectStore('login');
+    const req=action==='put'?store.put(value,debateURL):store[action](debateURL);
+    tx.oncomplete=()=>resolve(req.result);
+    tx.onabort=()=>reject(Error('storage'))
+   }catch(e){reject(e)}finally{db.close()}
+  }
+ })
+}
+async function remember(code){
+ const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(code));
+ await vault('put',{key,iv,data})
+}
+function loginUI(){
+ const login=bridge()&&!access;
+ el('Login').hidden=!login;el('Call').hidden=login;
+ el('Ready').hidden=el('Forget').hidden=!bridge()||!access;
+ el('Ready').textContent=permanent?'Dostęp zapamiętany':'Dostęp w tej karcie';
+ el('Code').closest('label').hidden=!(isAzure()||login);
+ el('Info').hidden=bridge();
+ el('Live').textContent=bridge()?'Rozpocznij rozmowę':'Połącz z '+providerName()
+}
+async function restore(){
+ try{
+  const rec=await vault('get');
+  if(rec){
+   const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:rec.iv},rec.key,rec.data);
+   access=new TextDecoder().decode(data);permanent=true
+  }
+ }catch{}finally{loginUI();el('Check').disabled=false}
+}
+async function forget(){
+ access='';permanent=false;el('Code').value='';el('Options').open=false;loginUI();
+ try{await vault('delete');say('Usunięto dostęp z tej przeglądarki.')}catch{say('Wyczyszczono kartę. Aby usunąć zapis, wyczyść dane witryny.')}
+}
+click('Forget',forget);
 function selectService(){
  const name=providerName(),az=isAzure()||bridge();
  el('Check').hidden=!bridge();el('Access').textContent=bridge()?'Hasło do debaty (Debate Access)':'Kod dostępu do funkcji';
@@ -207,30 +268,37 @@ function selectService(){
  el('Code').closest('label').hidden=!az;el('Address').textContent=az?'Adres funkcji Azure':'Adres prywatnego portu GitHub Codespaces';
  el('URL').placeholder=az?'https://…azurewebsites.net/api/debate':'https://…-8787.app.github.dev';
  el('URL').value=addresses[el('Provider').value];el('Code').value='';
- el('Live').textContent='Połącz z '+name;
+ loginUI();
  price();say('')
 }
 try{const pref=localStorage.getItem(providerKey);if(['bridge','azure','local','openai'].includes(pref))el('Provider').value=pref}catch{}
 el('URL').oninput=()=>{addresses[el('Provider').value]=el('URL').value};
 el('Provider').onchange=()=>{selectService();try{localStorage.setItem(providerKey,el('Provider').value)}catch{}};
-el('Limit').onchange=price;selectService();
+el('Limit').onchange=price;selectService();restore();
 function accessMessage(s){
  return ({403:'Azure odrzucił hasło Debate Access.',429:'Odczekaj chwilę przed kolejną próbą.',503:'Sprawdź konfigurację klucza OpenAI i hasła Debate Access w Azure.',502:'Serwer nie uzyskał odpowiedzi głosowej z OpenAI. Sprawdź dostęp do modelu, saldo i klucz.'}[s]||'Nie udało się połączyć z serwerem.')+' (HTTP '+s+')'
 }
 el('Code').oninput=()=>say('');
+el('Code').onkeydown=e=>{if(bridge()&&e.key==='Enter'){e.preventDefault();el('Check').click()}};
 click('Check',async()=>{
  if(!bridge()||run)return;
  const code=el('Code').value.trim();
  if(/^sk-/i.test(code))el('Code').value='';
  if(/^sk-/i.test(code)||!/^[!-~]{20,}$/.test(code))return say('Wpisz hasło Debate Access, minimum 20 znaków ASCII bez spacji. Nie wpisuj klucza API.');
- el('Check').disabled=el('Live').disabled=true;
+ el('Remember').disabled=el('Provider').disabled=el('Code').disabled=el('Check').disabled=el('Live').disabled=true;
  say('Sprawdzam dostęp do Azure…');
  try{
   // With valid access the gateway rejects missing SDP before contacting OpenAI.
   const res=await fetch(debateURL,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','x-academic-access':code},body:'{}',signal:AbortSignal.timeout(25000)});
-  if(bridge()&&!run&&code===el('Code').value.trim())say(res.status===400&&res.headers.get('content-type')?.startsWith('application/sdp')?'Azure przyjął hasło. Teraz kliknij Połącz z OpenAI API.':accessMessage(res.status))
+  if(res.status!==400||!res.headers.get('content-type')?.startsWith('application/sdp'))return say(accessMessage(res.status));
+  access=code;permanent=false;el('Code').value='';
+  if(el('Remember').checked){
+   try{await remember(code);permanent=true}catch{say('Przeglądarka zablokowała zapis. Dostęp działa w tej karcie.')}
+  }
+  loginUI();el('Options').open=false;
+  if(permanent||!el('Remember').checked)say('')
  }catch{if(bridge()&&!run)say('Nie udało się uzyskać odpowiedzi Azure. Sprawdź połączenie z internetem.')}
- finally{el('Check').disabled=el('Live').disabled=false}
+ finally{el('Remember').disabled=el('Provider').disabled=el('Code').disabled=el('Check').disabled=el('Live').disabled=false}
 });
 function gather(pc){
  if(pc.iceGatheringState==='complete')return;
@@ -244,8 +312,8 @@ function gather(pc){
 click('Live',async()=>{
  const azure=isAzure()||bridge(),service=providerName();
  let url;if(bridge())url=new URL(debateURL);else if(isLocal())url=new URL('http://127.0.0.1:8787/');else try{url=new URL(el('URL').value);if(url.protocol!=='https:'||!(azure?url.hostname.endsWith('.azurewebsites.net'):/^[a-z0-9-]+-8787\.app\.github\.dev$/.test(url.hostname))||url.username||url.password||url.search||url.hash||url.port||url.pathname!==(azure?'/api/debate':'/'))throw Error()}catch{return say(azure?'Podaj adres funkcji Azure zakończony na /api/debate.':'Podaj adres prywatnego portu 8787 w GitHub Codespaces.')}
- const code=el('Code').value.trim();if(azure&&(!code||/^sk-/i.test(code)||(bridge()&&!/^[!-~]{20,}$/.test(code)))){el('Code').value='';return say(bridge()?'Podaj osobne hasło do debaty (minimum 20 znaków ASCII bez spacji). Nie podawaj klucza API.':'Wymagany jest kod dostępu do funkcji. Nie podawaj klucza API.')}
- if(azure&&!window.confirm('Rozpocząć płatną rozmowę? '+el('Price').textContent))return;
+ const code=bridge()?access:el('Code').value.trim();if(azure&&(!code||/^sk-/i.test(code)||(bridge()&&!/^[!-~]{20,}$/.test(code)))){el('Code').value='';return say(bridge()?'Podaj osobne hasło do debaty (minimum 20 znaków ASCII bez spacji). Nie podawaj klucza API.':'Wymagany jest kod dostępu do funkcji. Nie podawaj klucza API.')}
+ if(isAzure()&&!window.confirm('Rozpocząć płatną rozmowę? '+el('Price').textContent))return;
  el('Code').value='';const r=begin(true);r.request=0;
  if(!azure){
   r.popup=window.open('about:blank','_blank','popup,width=470,height=510');
@@ -283,7 +351,10 @@ click('Live',async()=>{
   }
   r.abort=new AbortController();
   const res=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',[bridge()?'x-academic-access':'x-functions-key']:code},body:JSON.stringify({sdp:pc.localDescription.sdp,instructions:prompt()}),signal:r.abort.signal});
-  if(!res.ok&&bridge()&&run===r)return end(accessMessage(res.status));
+  if(!res.ok&&bridge()&&run===r){
+   if(res.status===403)await forget();
+   if(run===r)end(accessMessage(res.status));return
+  }
   if(!res.ok)throw Error('HTTP '+res.status);
   const sdp=await res.text();if(run===r)await pc.setRemoteDescription({type:'answer',sdp})
  }catch(e){if(run===r)end(({NotAllowedError:'Zezwól tej stronie na dostęp do mikrofonu.',NotFoundError:'Brak dostępnego mikrofonu.',NotReadableError:'Mikrofon jest zajęty lub niedostępny.'})[e.name]||({ICE:'Nie udało się przygotować połączenia WebRTC. Spróbuj w innej sieci.',browser:'Otwórz aplikację bezpośrednio w Chrome lub Safari.'})[e.message]||'Nie udało się połączyć z '+service+'. '+(e.message.startsWith('HTTP ')?e.message:e.name))}
