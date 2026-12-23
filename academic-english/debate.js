@@ -105,7 +105,7 @@ function begin(live){
  const r=run={live,start:Date.now(),i:0,log:[],recorded:0,terms:el('Words').value.split(',').map(s=>s.trim()).filter(Boolean),limit:60*Number(el('Limit').value)};
  say('');el('Settings').hidden=el('Report').hidden=true;el('Run').hidden=false;el('Practice').hidden=live;el('Conversation').hidden=!live;el('Log').textContent='';el('Clock').textContent='0:00';
  el('Targets').textContent=r.terms.join(' · ')+(el('Mode').value==='3'?'\n'+el('Excerpt').textContent:'');
- r.timer=setInterval(()=>{let s=Math.floor((Date.now()-r.start)/1000);el('Clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(live&&s>=r.limit)end('Osiągnięto limit czasu.')},500);
+ r.timer=setInterval(()=>{let s=Math.floor((Date.now()-r.start)/1000);el('Clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(live&&r.connected&&s>=r.limit)end('Osiągnięto limit czasu.')},500);
  if(!live)question();else{el('Stage').textContent=providerName()+' · łączenie';el('Question').textContent=mode()[2];el('Feedback').disabled=true}
  panel.scrollIntoView({block:'start'});return r
 }
@@ -143,9 +143,12 @@ function keep(r){
 }
 click('Next',()=>{if(!el('Answer').value.trim()&&!run.rec)return say('Wpisz albo nagraj odpowiedź.');if(run.i===2)return end();keep(run);run.i++;question()});
 function end(msg=''){
- const r=run;if(!r)return;run=null;clearInterval(r.timer);clearTimeout(r.timeout);r.abort?.abort();
+ const r=run;if(!r)return;run=null;clearInterval(r.timer);clearTimeout(r.timeout);r.abort?.abort();r.disconnect?.();r.popup?.close();
  if(!r.live)keep(r);else{
-  stopMic(r);if(r.dc?.readyState==='open')r.dc.send(JSON.stringify({type:'session.close'}));r.pc?.close();el('Remote').srcObject=null
+  stopMic(r);if(r.dc?.readyState==='open'){
+   r.dc.onmessage=e=>{try{if(JSON.parse(e.data).type==='session.closed')r.pc.close()}catch{}};
+   r.dc.send(JSON.stringify({type:'session.close',event_id:crypto.randomUUID()}));setTimeout(()=>r.pc.close(),2500)
+  }else r.pc?.close();el('Remote').srcObject=null
  }
  el('Run').hidden=true;el('Settings').hidden=false;say(msg);
  const answers=r.log.filter(x=>x[0]==='Ty'),str=answers.map(x=>x[1]).join(' '),norm=t=>t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -156,20 +159,38 @@ function end(msg=''){
  el('Review').hidden=!str.trim();el('Backup').hidden=true;el('Transcript').textContent=r.log.map(([k,t])=>k+' — '+(t||'[tylko nagranie]')).join('\n');el('Report').scrollIntoView()
 }
 click('End',()=>end());
-click('Feedback',()=>{if(run?.dc?.readyState==='open')run.dc.send(JSON.stringify({type:'session.instructions.append',content:'The learner requests feedback now. Give concise feedback in Polish on their actual English answers, with two improved English expressions. Do not invent mistakes.',delegation_id:null}))});
+click('Feedback',()=>{if(run?.dc?.readyState==='open')run.dc.send(JSON.stringify({type:'session.instructions.append',event_id:crypto.randomUUID(),content:'The learner requests feedback now. Give concise feedback in Polish on their actual English answers, with two improved English expressions. Do not invent mistakes.',delegation_id:null}))});
 const providerKey='academicEnglish.voice.provider';
 const isAzure=()=>el('Provider').value==='azure';
 const providerName=()=>isAzure()?'Azure':'OpenAI API';
 const addresses={azure:'',openai:''};
+try{addresses.openai=localStorage.getItem('academicEnglish.codespace')||''}catch{}
+function githubOffer(r,url,sdp){
+ return new Promise((resolve,reject)=>{
+  const finish=(error,answer)=>{r.disconnect?.();error?reject(error):resolve(answer)};
+  const listen=e=>{
+   if(e.origin!==url.origin||!r.popup||e.source!==r.popup||run!==r)return;
+   const msg=e.data;
+   if(msg?.type==='ready')r.popup.postMessage({type:'offer',minutes:r.limit/60,sdp,instructions:prompt()},url.origin);
+   if(msg?.type==='answer'&&typeof msg.sdp==='string')finish(null,msg.sdp);
+   if(msg?.type==='failed')finish(Error('HTTP '+(Number(msg.status)||502)));
+   if(msg?.type==='cancel')finish(Error('cancel'))
+  };
+  window.addEventListener('message',listen);
+  r.disconnect=()=>{window.removeEventListener('message',listen);r.popup?.close();r.disconnect=null};
+  if(!r.popup||r.popup.closed)return finish(Error('popup'));
+  r.popup.location.replace(url.href)
+ })
+}
 function price(){
  el('Price').textContent=isAzure()?'Rozliczenie według cennika Azure.':'Szacunkowo '+(0.05*Number(el('Limit').value)).toFixed(2).replace('.',',')+' USD za aktywne audio przez cały wybrany czas. Bez podatków i usług dodatkowych.'
 }
 function selectService(){
  const name=providerName(),az=isAzure();
  el('Which').textContent=name;
- el('Info').textContent=az?'Wymaga wdrożenia w Azure oraz przydziału dla GPT-Live-1.2.':'Wymaga serwera z kluczem OpenAI. API jest rozliczane poza abonamentem ChatGPT.';
- el('Address').textContent=az?'Adres funkcji Azure':'Adres serwera rozmów OpenAI';
- el('URL').placeholder=az?'https://…azurewebsites.net/api/debate':'https://…vercel.app/api/debate';
+ el('Info').textContent=az?'Wymaga wdrożenia w Azure oraz przydziału dla GPT-Live-1.2.':'W prywatnym GitHub Codespaces uruchom node academic-english/live-server.mjs i wpisz poniżej wyświetlony adres portu 8787. Rozmowa wymaga potwierdzenia w osobnym oknie.';
+ el('Code').closest('label').hidden=!az;el('Address').textContent=az?'Adres funkcji Azure':'Adres prywatnego portu GitHub Codespaces';
+ el('URL').placeholder=az?'https://…azurewebsites.net/api/debate':'https://…-8787.app.github.dev';
  el('URL').value=addresses[el('Provider').value];el('Code').value='';
  el('Live').textContent='Połącz z '+name;
  price();say('')
@@ -180,19 +201,26 @@ el('Provider').onchange=()=>{selectService();try{localStorage.setItem(providerKe
 el('Limit').onchange=price;selectService();
 click('Live',async()=>{
  const azure=isAzure(),service=providerName();
- let url;try{url=new URL(el('URL').value);if(url.protocol!=='https:'||!url.hostname.endsWith(azure?'.azurewebsites.net':'.vercel.app')||url.username||url.password||url.search||url.hash||url.port||url.pathname!=='/api/debate')throw Error()}catch{return say('Podaj adres własnej funkcji '+service+' zakończony na /api/debate bez parametrów.')}
- const code=el('Code').value.trim();if(!code||/^sk-/i.test(code)){el('Code').value='';return say('Wymagany jest kod dostępu do funkcji. Nie podawaj klucza API.')}
+ let url;try{url=new URL(el('URL').value);if(url.protocol!=='https:'||!(azure?url.hostname.endsWith('.azurewebsites.net'):/^[a-z0-9-]+-8787\.app\.github\.dev$/.test(url.hostname))||url.username||url.password||url.search||url.hash||url.port||url.pathname!==(azure?'/api/debate':'/'))throw Error()}catch{return say(azure?'Podaj adres funkcji Azure zakończony na /api/debate.':'Podaj adres prywatnego portu 8787 w GitHub Codespaces.')}
+ const code=el('Code').value.trim();if(azure&&(!code||/^sk-/i.test(code))){el('Code').value='';return say('Wymagany jest kod dostępu do funkcji. Nie podawaj klucza API.')}
  el('Code').value='';const r=begin(true);r.request=0;
- r.timeout=setTimeout(()=>{if(run===r)end('Przekroczono czas łączenia.')},30000);
+ if(!azure){
+  r.popup=window.open('about:blank','_blank','popup,width=470,height=510');
+  if(!r.popup)return end('Zezwól na wyskakujące okno GitHub Codespaces.');
+  try{localStorage.setItem('academicEnglish.codespace',url.origin)}catch{}
+  say('Potwierdź sesję w otwartym oknie GitHub. Jeśli wymagane jest logowanie, zaloguj się i spróbuj ponownie.')
+ }
+ r.timeout=setTimeout(()=>{if(run===r)end('Przekroczono czas łączenia.')},azure?30000:90000);
  try{
   if(!await mic(r))return;
   const pc=r.pc=new RTCPeerConnection(),dc=r.dc=pc.createDataChannel('oai-events');
   pc.ontrack=e=>{if(run===r){el('Remote').srcObject=e.streams[0]||new MediaStream([e.track]);el('Remote').play().catch(()=>{el('Remote').controls=true})}};
   pc.onconnectionstatechange=()=>{if(run===r&&['failed','disconnected','closed'].includes(pc.connectionState))end('Połączenie zakończone.')};
-  dc.onopen=()=>{if(run!==r)return;clearTimeout(r.timeout);el('Stage').textContent=service+' · w rozmowie';el('Feedback').disabled=false;say('Mikrofon aktywny. Powiedz „Hello” i rozpocznij rozmowę.')};
+  dc.onopen=()=>{if(run!==r)return;clearTimeout(r.timeout);el('Stage').textContent=service+' · w rozmowie';r.connected=true;r.start=Date.now();say('Mikrofon aktywny. Powiedz „Hello” i rozpocznij rozmowę.')};
   dc.onclose=()=>{if(run===r)end('Sesja zamknięta.')};
   dc.onmessage=e=>{
    if(run!==r)return;let m;try{m=JSON.parse(e.data)}catch{return}
+   if(m.type==='session.started')el('Feedback').disabled=false;
    if(['error','session.error','session.closed'].includes(m.type))return end('Sesja zakończona przez '+service+'.');
    if(!/^session\.(input|output)_transcript\.delta$/.test(m.type)||typeof m.delta!=='string')return;
    const who=m.type.includes('input')?'Ty':'AI';
@@ -200,8 +228,13 @@ click('Live',async()=>{
    el('Log').textContent=r.log.slice(-6).map(x=>x.join(' — ')).join('\n');el('Log').scrollTop=el('Log').scrollHeight
   };
   pc.addTrack(r.stream.getAudioTracks()[0],r.stream);await pc.setLocalDescription(await pc.createOffer());if(run!==r)return;
+  if(!azure){
+   const answer=await githubOffer(r,url,pc.localDescription.sdp);
+   if(run===r)await pc.setRemoteDescription({type:'answer',sdp:answer});
+   return
+  }
   r.abort=new AbortController();
-  const res=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',...(azure?{'x-functions-key':code}:{Authorization:'Bearer '+code})},body:JSON.stringify({sdp:pc.localDescription.sdp,instructions:prompt()}),signal:r.abort.signal});
+  const res=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','x-functions-key':code},body:JSON.stringify({sdp:pc.localDescription.sdp,instructions:prompt()}),signal:r.abort.signal});
   if(!res.ok)throw Error('HTTP '+res.status);
   const sdp=await res.text();if(run===r)await pc.setRemoteDescription({type:'answer',sdp})
  }catch(e){if(run===r)end('Nie udało się połączyć. Sprawdź mikrofon, adres, dostęp i wdrożenie '+service+'. '+(e.message.startsWith('HTTP ')?e.message:''))}
