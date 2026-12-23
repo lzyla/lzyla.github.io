@@ -32,7 +32,7 @@ const style=document.createElement('style');style.textContent=`
 #debate button:focus-visible{outline:2px solid var(--accent)}
 #debate .end{border-color:#f09294;color:#ffb5b5}
 `;document.head.append(style);
-panel.innerHTML=`<div id="dSettings"><div class="tag">Academic Debate · EN</div><h2>Trening konferencyjny</h2>
+panel.innerHTML=`<p role="status" id="dStatus"></p><div id="dSettings"><div class="tag">Academic Debate · EN</div><h2>Trening konferencyjny</h2>
 <select id="dMode" aria-label="Scenariusz"></select>
 <div id="dMaterial" hidden><label>Tekst z czytnika<select id="dBook"></select></label><label>Fragment<select id="dRow"></select></label><div id="dExcerpt" lang="en" class="item"></div></div>
 <label>Zwroty do użycia<textarea id="dWords" rows="2"></textarea></label>
@@ -45,8 +45,8 @@ panel.innerHTML=`<div id="dSettings"><div class="tag">Academic Debate · EN</div
 <div class="small" id="dPrice"></div>
 <label><span id="dAddress"></span><input id="dURL" type="url" autocomplete="off"></label>
 <label><span id="dAccess"></span><input type="password" id="dCode" autocomplete="off" placeholder="Nie wpisuj klucza API"></label>
-<p class="small">Podaj wyłącznie adres własnego serwera. Po połączeniu wyślesz wybrane zwroty, fragment z trybu dyskusji i głos do wskazanej usługi. Zmiana dostawcy jest ręczna.</p>
-<button id="dLive" class="primary"></button></details>
+<p class="small">Po połączeniu wyślesz wybrane zwroty, fragment z trybu dyskusji i głos do wskazanej usługi. Zmiana dostawcy jest ręczna.</p>
+<button id="dCheck">Sprawdź hasło bez opłat</button> <button id="dLive" class="primary"></button></details>
 <div class="card"><div class="tag">ChatGPT · bez opłaty API</div>
 <p class="small">Skopiuj scenariusz ze zwrotami i wybranym fragmentem. Wklej go w nowym czacie, wyślij i włącz tryb głosowy. Obowiązują limity Twojego planu ChatGPT.</p>
 <div class="row"><button id="dCopy" class="primary">1. Kopiuj instrukcję</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">2. Otwórz ChatGPT ↗</a></div>
@@ -63,8 +63,14 @@ panel.innerHTML=`<div id="dSettings"><div class="tag">Academic Debate · EN</div
 <button class="primary" id="dNext">Następne pytanie</button></div>
 <div id="dConversation" hidden><audio id="dRemote" autoplay playsinline></audio><pre id="dLog"></pre><button id="dFeedback">Korekta przy kolejnej odpowiedzi</button></div>
 <div class="row"><button class="end" id="dEnd">Zakończ</button><span id="dClock"></span></div></div>
-<p role="status" id="dStatus"></p><div id="dReport" hidden class="item"><div class="tag">Podsumowanie</div><pre id="dSummary"></pre><details><summary>Przebieg sesji</summary><pre id="dTranscript"></pre></details><button id="dReview">Kopiuj do analizy w ChatGPT</button><textarea id="dBackup" hidden readonly rows="4"></textarea></div>`;
-const el=n=>find('d'+n), click=(n,f)=>el(n).onclick=f, say=t=>el('Status').textContent=t;
+<div id="dReport" hidden class="item"><div class="tag">Podsumowanie</div><pre id="dSummary"></pre><details><summary>Przebieg sesji</summary><pre id="dTranscript"></pre></details><button id="dReview">Kopiuj do analizy w ChatGPT</button><textarea id="dBackup" hidden readonly rows="4"></textarea></div>`;
+const el=n=>find('d'+n), click=(n,f)=>el(n).onclick=f, say=t=>{
+ const status=el('Status');
+ if(!el('Settings').hidden&&el('Cloud').open)el('Cloud').append(status);
+ else panel.prepend(status);
+ status.textContent=t;status.hidden=!t;
+ if(t&&status.parentNode===el('Cloud'))status.scrollIntoView({block:'nearest'})
+};
 modes.forEach(([en,pl],i)=>el('Mode').add(new Option(en+' · '+pl,i)));
 const saved=()=>DATA.filter(x=>x.uid);
 let run=null, offset=0;
@@ -194,7 +200,7 @@ function price(){
 }
 function selectService(){
  const name=providerName(),az=isAzure()||bridge();
- el('Access').textContent=bridge()?'Hasło do debaty (Debate Access)':'Kod dostępu do funkcji';
+ el('Check').hidden=!bridge();el('Access').textContent=bridge()?'Hasło do debaty (Debate Access)':'Kod dostępu do funkcji';
  el('Which').textContent=name;
  el('URL').closest('label').hidden=isLocal()||bridge();
  el('Info').textContent=bridge()?'Rozmowa na żywo z OpenAI. Wpisz hasło Debate Access ustawione w Azure. Na pierwszą próbę wybierz 1 minutę.':isLocal()?'Uruchom Start.command na Macu i zostaw Terminal otwarty. Korzystaj z tej samej maszyny. Płacisz za API, bez kosztu hostingu.':az?'Wymaga wdrożenia w Azure oraz przydziału dla GPT-Live-1.2.':'W prywatnym GitHub Codespaces uruchom node academic-english/live-server.mjs i wpisz poniżej wyświetlony adres portu 8787. Rozmowa wymaga potwierdzenia w osobnym oknie.';
@@ -208,6 +214,33 @@ try{const pref=localStorage.getItem(providerKey);if(['bridge','azure','local','o
 el('URL').oninput=()=>{addresses[el('Provider').value]=el('URL').value};
 el('Provider').onchange=()=>{selectService();try{localStorage.setItem(providerKey,el('Provider').value)}catch{}};
 el('Limit').onchange=price;selectService();
+function accessMessage(s){
+ return ({403:'Azure odrzucił hasło Debate Access.',429:'Odczekaj chwilę przed kolejną próbą.',503:'Sprawdź konfigurację klucza OpenAI i hasła Debate Access w Azure.',502:'Serwer nie uzyskał odpowiedzi głosowej z OpenAI. Sprawdź dostęp do modelu, saldo i klucz.'}[s]||'Nie udało się połączyć z serwerem.')+' (HTTP '+s+')'
+}
+el('Code').oninput=()=>say('');
+click('Check',async()=>{
+ if(!bridge()||run)return;
+ const code=el('Code').value.trim();
+ if(/^sk-/i.test(code))el('Code').value='';
+ if(/^sk-/i.test(code)||!/^[!-~]{20,}$/.test(code))return say('Wpisz hasło Debate Access, minimum 20 znaków ASCII bez spacji. Nie wpisuj klucza API.');
+ el('Check').disabled=el('Live').disabled=true;
+ say('Sprawdzam dostęp do Azure…');
+ try{
+  // With valid access the gateway rejects missing SDP before contacting OpenAI.
+  const res=await fetch(debateURL,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','x-academic-access':code},body:'{}',signal:AbortSignal.timeout(25000)});
+  if(bridge()&&!run&&code===el('Code').value.trim())say(res.status===400&&res.headers.get('content-type')?.startsWith('application/sdp')?'Azure przyjął hasło. Teraz kliknij Połącz z OpenAI API.':accessMessage(res.status))
+ }catch{if(bridge()&&!run)say('Nie udało się uzyskać odpowiedzi Azure. Sprawdź połączenie z internetem.')}
+ finally{el('Check').disabled=el('Live').disabled=false}
+});
+function gather(pc){
+ if(pc.iceGatheringState==='complete')return;
+ return new Promise((resolve,reject)=>{
+  const finish=()=>{clearTimeout(timer);pc.removeEventListener('icegatheringstatechange',changed)};
+  const changed=()=>{if(pc.iceGatheringState==='complete'){finish();resolve()}};
+  const timer=setTimeout(()=>{finish();if(pc.localDescription?.sdp)resolve();else reject(Error('ICE'))},3500);
+  pc.addEventListener('icegatheringstatechange',changed);changed()
+ })
+}
 click('Live',async()=>{
  const azure=isAzure()||bridge(),service=providerName();
  let url;if(bridge())url=new URL(debateURL);else if(isLocal())url=new URL('http://127.0.0.1:8787/');else try{url=new URL(el('URL').value);if(url.protocol!=='https:'||!(azure?url.hostname.endsWith('.azurewebsites.net'):/^[a-z0-9-]+-8787\.app\.github\.dev$/.test(url.hostname))||url.username||url.password||url.search||url.hash||url.port||url.pathname!==(azure?'/api/debate':'/'))throw Error()}catch{return say(azure?'Podaj adres funkcji Azure zakończony na /api/debate.':'Podaj adres prywatnego portu 8787 w GitHub Codespaces.')}
@@ -220,17 +253,20 @@ click('Live',async()=>{
   if(!isLocal())try{localStorage.setItem('academicEnglish.codespace',url.origin)}catch{}
   say(isLocal()?'Potwierdź płatną sesję w oknie lokalnym. Jeśli okno jest puste, sprawdź Start.command.':'Potwierdź sesję w otwartym oknie GitHub. Jeśli wymagane jest logowanie, zaloguj się i spróbuj ponownie.')
  }
- r.timeout=setTimeout(()=>{if(run===r)end('Przekroczono czas łączenia.')},azure?30000:90000);
+ r.timeout=setTimeout(()=>{if(run===r)end('Przekroczono czas łączenia.')},azure?55000:90000);
  try{
+  if(azure)say('Czekam na dostęp do mikrofonu…');
+  if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)throw Error('browser');
   if(!await mic(r))return;
   const pc=r.pc=new RTCPeerConnection(),dc=r.dc=pc.createDataChannel('oai-events');
   pc.ontrack=e=>{if(run===r){el('Remote').srcObject=e.streams[0]||new MediaStream([e.track]);el('Remote').play().catch(()=>{el('Remote').controls=true})}};
   pc.onconnectionstatechange=()=>{if(run===r&&['failed','disconnected','closed'].includes(pc.connectionState))end('Połączenie zakończone.')};
-  dc.onopen=()=>{if(run!==r)return;clearTimeout(r.timeout);el('Stage').textContent=service+' · w rozmowie';r.connected=true;r.start=Date.now();say('Mikrofon aktywny. Powiedz „Hello” i rozpocznij rozmowę.')};
+  dc.onopen=()=>{if(run===r)say('Czekam na rozpoczęcie sesji OpenAI…')};
+  const started=()=>{if(run!==r||r.connected)return;clearTimeout(r.timeout);el('Stage').textContent=service+' · w rozmowie';r.connected=true;r.start=Date.now();say('Mikrofon aktywny. Powiedz „Hello” i rozpocznij rozmowę.')};
   dc.onclose=()=>{if(run===r)end('Sesja zamknięta.')};
   dc.onmessage=e=>{
    if(run!==r)return;let m;try{m=JSON.parse(e.data)}catch{return}
-   if(m.type==='session.started')el('Feedback').disabled=false;
+   if(m.type==='session.started'){started();el('Feedback').disabled=false}
    if(['error','session.error','session.closed'].includes(m.type))return end('Sesja zakończona przez '+service+'.');
    if(!/^session\.(input|output)_transcript\.delta$/.test(m.type)||typeof m.delta!=='string')return;
    const who=m.type.includes('input')?'Ty':'AI';
@@ -238,6 +274,8 @@ click('Live',async()=>{
    el('Log').textContent=r.log.slice(-6).map(x=>x.join(' — ')).join('\n');el('Log').scrollTop=el('Log').scrollHeight
   };
   pc.addTrack(r.stream.getAudioTracks()[0],r.stream);await pc.setLocalDescription(await pc.createOffer());if(run!==r)return;
+  say('Przygotowuję połączenie głosowe…');await gather(pc);if(run!==r)return;
+  say(azure?'Łączę z serwerem głosowym…':'Potwierdź połączenie w osobnym oknie.');
   if(!azure){
    const answer=await githubOffer(r,url,pc.localDescription.sdp);
    if(run===r)await pc.setRemoteDescription({type:'answer',sdp:answer});
@@ -245,13 +283,10 @@ click('Live',async()=>{
   }
   r.abort=new AbortController();
   const res=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',[bridge()?'x-academic-access':'x-functions-key']:code},body:JSON.stringify({sdp:pc.localDescription.sdp,instructions:prompt()}),signal:r.abort.signal});
-  if(!res.ok&&bridge()&&run===r){
-   const errors={403:'Sprawdź hasło Debate Access.',429:'Odczekaj chwilę przed kolejną próbą.',503:'Sprawdź konfigurację klucza OpenAI i hasła Debate Access w Azure.',502:'Sprawdź klucz OpenAI, saldo i dostęp do modelu GPT-Live-1.2.'};
-   if(errors[res.status])return end(errors[res.status]+' (HTTP '+res.status+')')
-  }
+  if(!res.ok&&bridge()&&run===r)return end(accessMessage(res.status));
   if(!res.ok)throw Error('HTTP '+res.status);
   const sdp=await res.text();if(run===r)await pc.setRemoteDescription({type:'answer',sdp})
- }catch(e){if(run===r)end('Nie udało się połączyć. Sprawdź mikrofon, adres, dostęp i wdrożenie '+service+'. '+(e.message.startsWith('HTTP ')?e.message:''))}
+ }catch(e){if(run===r)end(({NotAllowedError:'Zezwól tej stronie na dostęp do mikrofonu.',NotFoundError:'Brak dostępnego mikrofonu.',NotReadableError:'Mikrofon jest zajęty lub niedostępny.'})[e.name]||({ICE:'Nie udało się przygotować połączenia WebRTC. Spróbuj w innej sieci.',browser:'Otwórz aplikację bezpośrednio w Chrome lub Safari.'})[e.message]||'Nie udało się połączyć z '+service+'. '+(e.message.startsWith('HTTP ')?e.message:e.name))}
 });
 window.addEventListener('pagehide',()=>end());
 const original=setView;
