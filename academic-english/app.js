@@ -792,7 +792,7 @@ function setupReader(){
  $('.tabs').insertAdjacentHTML('beforeend','<button class="tab" data-view="reader">Teksty</button>');
  $('.tabs').insertAdjacentHTML('afterend',`<section id="reader" class="hidden">
  <select id="book" aria-label="Wybierz tekst"></select>
- <div class="row"><button id="parallel"></button><button id="addText">+ Własny tekst</button><button id="study"></button></div>
+ <div class="row"><button id="parallel"></button><button id="addText">+ Własny tekst</button><button id="loadLesson">Importuj lekcję</button><input id="lessonFile" type="file" hidden style="display:none" accept=".json,application/json"><button id="study"></button></div>
  <div class="small" id="origin"></div>
  <div class="small">Dotknij słowa lub zaznacz frazę w jednym fragmencie. Czerwone hasło możesz edytować po dotknięciu.</div>
  <article id="passages"></article><button hidden id="capture">Zapisz zaznaczenie</button>
@@ -806,11 +806,12 @@ function setupReader(){
   $('#origin').textContent=doc.q?'Tekst ćwiczeniowy • '+doc.rows.length+' zdań':'Twój tekst • '+doc.rows.length+' fragm.';
   $('#parallel').textContent=db.both?'Ukryj polski':'Pokaż cały PL';
   $('#study').textContent='Fiszki ('+db.marks.length+')';$('#study').disabled=!db.marks.length;
+  if(doc.source)$('#origin').textContent=doc.source;
   if(doc.ref){
    const url=lang=>'https://eur-lex.europa.eu/legal-content/'+lang+'/TXT/?uri=CELEX:'+doc.code;
    $('#origin').innerHTML=`<b>${esc(doc.pl)}</b><br>Autorski tekst ćwiczeniowy · ${doc.rows.length} akapitów<br>Terminologia · ${esc(doc.ref)} <a target="_blank" rel="noopener" href="${url('EN')}">EN</a> / <a target="_blank" rel="noopener" href="${url('PL')}">PL</a>`;
   }
-  article.innerHTML=doc.rows.map(([e,p,notes],i)=>`<div class="line"><div><div class="english" lang="en" data-index="${i}"></div><button class="translation" aria-expanded="${db.both}">${i+1} · ${db.both?'Ukryj PL':'Pokaż PL'}</button></div><div class="polish" ${db.both?'':'hidden'}>${esc(p)}</div>${notes?`<details class="notes"><summary>Pojęcia i konstrukcje (${notes.length})</summary>${notes.map(([term,meaning,why],n)=>`<div class="note"><b lang="en">${esc(term)}</b> → ${esc(meaning)}<p>${esc(why)}</p><button data-row="${i}" data-note="${n}">+ Do słownika</button></div>`).join('')}</details>`:''}</div>`).join('')+(doc.q?`<details class="item"><summary>${doc.q}</summary>${doc.a}</details>`:'');
+  article.innerHTML=doc.rows.map(([e,p,notes],i)=>`<div class="line"><div>${doc.labels?'<div class="small" style="color:var(--accent);margin-bottom:8px">'+esc(doc.labels[i])+'</div>':''}<div class="english" lang="en" data-index="${i}"></div><button class="translation" aria-expanded="${db.both}">${i+1} · ${db.both?'Ukryj PL':'Pokaż PL'}</button></div><div class="polish" ${db.both?'':'hidden'}>${esc(p)}</div>${notes?`<details class="notes"><summary>Pojęcia i konstrukcje (${notes.length})</summary>${notes.map(([term,meaning,why],n)=>`<div class="note"><b lang="en">${esc(term)}</b> → ${esc(meaning)}<p>${esc(why)}</p><button data-row="${i}" data-note="${n}">+ Do słownika</button></div>`).join('')}</details>`:''}</div>`).join('')+(doc.q?`<details class="item"><summary>${esc(doc.q)}</summary>${esc(doc.a)}</details>`:'');
   $$('.english').forEach(paint)
  }
  function paint(el){
@@ -867,6 +868,25 @@ function setupReader(){
   }
   if(!t.matches('.english span,.english mark')||!getSelection().isCollapsed)return;
   const el=t.parentElement,start=offset(el,t,0);openMark(el,start,start+t.textContent.length)
+ };
+ $('#loadLesson').onclick=()=>$('#lessonFile').click();
+ $('#lessonFile').onchange=async ev=>{
+  const file=ev.target.files[0];ev.target.value='';
+  if(!file)return;
+  try{
+   if(file.size>3000000)throw Error();
+   const {title,source,rows,labels,q,a}=JSON.parse(await file.text());
+   const str=x=>typeof x==='string'&&x.trim().length>0;
+   if(!str(title)||!str(source)||!str(q)||!str(a)||!Array.isArray(rows)||!rows.length||
+      !Array.isArray(labels)||labels.length!==rows.length||!labels.every(str)||
+      !rows.every(r=>Array.isArray(r)&&r.length===3&&str(r[0])&&str(r[1])&&Array.isArray(r[2])&&
+       r[2].every(n=>Array.isArray(n)&&n.length===3&&n.every(str)&&r[0].includes(n[0]))))throw Error();
+   const prev=db.current,existing=db.texts.find(x=>x.title===title&&x.source===source&&JSON.stringify(x.rows)===JSON.stringify(rows));
+   db.current=existing?.id||id();
+   if(!existing)db.texts.push({id:db.current,title,source,rows,labels,q,a});
+   if(!persist()){if(!existing)db.texts.pop();db.current=prev;return}
+   render()
+  }catch{alert('Wybierz plik lekcji EN–PL w formacie JSON z przekładem i objaśnieniami (do 3 MB).')}
  };
  book.onchange=()=>{db.current=book.value;persist();render()};
  $('#parallel').onclick=()=>{db.both=!db.both;persist();render()};
