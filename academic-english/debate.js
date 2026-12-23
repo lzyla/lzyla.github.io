@@ -169,8 +169,9 @@ const bridge=()=>el('Provider').value==='bridge';
 const isAzure=()=>el('Provider').value==='azure';
 const isLocal=()=>el('Provider').value==='local';
 const providerName=()=>bridge()?'OpenAI API':isAzure()?'Azure':isLocal()?'OpenAI API · lokalnie':'OpenAI API';
-const addresses={bridge:'',local:'',azure:'',openai:''};
-try{addresses.bridge=localStorage.getItem('academicEnglish.bridge')||'';addresses.openai=localStorage.getItem('academicEnglish.codespace')||''}catch{}
+const debateURL='https://ae-voice-nf2c6uccectve.azurewebsites.net/api/debate';
+const addresses={bridge:debateURL,local:'',azure:'',openai:''};
+try{addresses.openai=localStorage.getItem('academicEnglish.codespace')||''}catch{}
 function githubOffer(r,url,sdp){
  return new Promise((resolve,reject)=>{
   const finish=(error,answer)=>{r.disconnect?.();error?reject(error):resolve(answer)};
@@ -195,8 +196,8 @@ function selectService(){
  const name=providerName(),az=isAzure()||bridge();
  el('Access').textContent=bridge()?'Hasło do debaty (Debate Access)':'Kod dostępu do funkcji';
  el('Which').textContent=name;
- el('URL').closest('label').hidden=isLocal();
- el('Info').textContent=bridge()?'Rozmowa na żywo z OpenAI. Wpisz adres z pola debateURL we wdrożeniu Azure i osobne hasło do debaty. Przeglądarka zapamięta tylko adres.':isLocal()?'Uruchom Start.command na Macu i zostaw Terminal otwarty. Korzystaj z tej samej maszyny. Płacisz za API, bez kosztu hostingu.':az?'Wymaga wdrożenia w Azure oraz przydziału dla GPT-Live-1.2.':'W prywatnym GitHub Codespaces uruchom node academic-english/live-server.mjs i wpisz poniżej wyświetlony adres portu 8787. Rozmowa wymaga potwierdzenia w osobnym oknie.';
+ el('URL').closest('label').hidden=isLocal()||bridge();
+ el('Info').textContent=bridge()?'Rozmowa na żywo z OpenAI. Wpisz hasło Debate Access ustawione w Azure. Na pierwszą próbę wybierz 1 minutę.':isLocal()?'Uruchom Start.command na Macu i zostaw Terminal otwarty. Korzystaj z tej samej maszyny. Płacisz za API, bez kosztu hostingu.':az?'Wymaga wdrożenia w Azure oraz przydziału dla GPT-Live-1.2.':'W prywatnym GitHub Codespaces uruchom node academic-english/live-server.mjs i wpisz poniżej wyświetlony adres portu 8787. Rozmowa wymaga potwierdzenia w osobnym oknie.';
  el('Code').closest('label').hidden=!az;el('Address').textContent=az?'Adres funkcji Azure':'Adres prywatnego portu GitHub Codespaces';
  el('URL').placeholder=az?'https://…azurewebsites.net/api/debate':'https://…-8787.app.github.dev';
  el('URL').value=addresses[el('Provider').value];el('Code').value='';
@@ -209,7 +210,7 @@ el('Provider').onchange=()=>{selectService();try{localStorage.setItem(providerKe
 el('Limit').onchange=price;selectService();
 click('Live',async()=>{
  const azure=isAzure()||bridge(),service=providerName();
- let url;if(isLocal())url=new URL('http://127.0.0.1:8787/');else try{url=new URL(el('URL').value);if(url.protocol!=='https:'||!(azure?url.hostname.endsWith('.azurewebsites.net'):/^[a-z0-9-]+-8787\.app\.github\.dev$/.test(url.hostname))||url.username||url.password||url.search||url.hash||url.port||url.pathname!==(azure?'/api/debate':'/'))throw Error()}catch{return say(azure?'Podaj adres funkcji Azure zakończony na /api/debate.':'Podaj adres prywatnego portu 8787 w GitHub Codespaces.')}
+ let url;if(bridge())url=new URL(debateURL);else if(isLocal())url=new URL('http://127.0.0.1:8787/');else try{url=new URL(el('URL').value);if(url.protocol!=='https:'||!(azure?url.hostname.endsWith('.azurewebsites.net'):/^[a-z0-9-]+-8787\.app\.github\.dev$/.test(url.hostname))||url.username||url.password||url.search||url.hash||url.port||url.pathname!==(azure?'/api/debate':'/'))throw Error()}catch{return say(azure?'Podaj adres funkcji Azure zakończony na /api/debate.':'Podaj adres prywatnego portu 8787 w GitHub Codespaces.')}
  const code=el('Code').value.trim();if(azure&&(!code||/^sk-/i.test(code)||(bridge()&&!/^[!-~]{20,}$/.test(code)))){el('Code').value='';return say(bridge()?'Podaj osobne hasło do debaty (minimum 20 znaków ASCII bez spacji). Nie podawaj klucza API.':'Wymagany jest kod dostępu do funkcji. Nie podawaj klucza API.')}
  if(azure&&!window.confirm('Rozpocząć płatną rozmowę? '+el('Price').textContent))return;
  el('Code').value='';const r=begin(true);r.request=0;
@@ -244,8 +245,12 @@ click('Live',async()=>{
   }
   r.abort=new AbortController();
   const res=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',[bridge()?'x-academic-access':'x-functions-key']:code},body:JSON.stringify({sdp:pc.localDescription.sdp,instructions:prompt()}),signal:r.abort.signal});
+  if(!res.ok&&bridge()&&run===r){
+   const errors={403:'Sprawdź hasło Debate Access.',429:'Odczekaj chwilę przed kolejną próbą.',503:'Sprawdź konfigurację klucza OpenAI i hasła Debate Access w Azure.',502:'Sprawdź klucz OpenAI, saldo i dostęp do modelu GPT-Live-1.2.'};
+   if(errors[res.status])return end(errors[res.status]+' (HTTP '+res.status+')')
+  }
   if(!res.ok)throw Error('HTTP '+res.status);
-  const sdp=await res.text();if(bridge())try{localStorage.setItem('academicEnglish.bridge',url.href)}catch{}if(run===r)await pc.setRemoteDescription({type:'answer',sdp})
+  const sdp=await res.text();if(run===r)await pc.setRemoteDescription({type:'answer',sdp})
  }catch(e){if(run===r)end('Nie udało się połączyć. Sprawdź mikrofon, adres, dostęp i wdrożenie '+service+'. '+(e.message.startsWith('HTTP ')?e.message:''))}
 });
 window.addEventListener('pagehide',()=>end());
