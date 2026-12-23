@@ -801,7 +801,7 @@ function setupReader(){
  let doc,selection;
  function render(){
   const all=[...extended,...lessons,...db.texts];
-  doc=all.find(x=>x.id===db.current)||all[0];
+  window.academicBooks=all;doc=all.find(x=>x.id===db.current)||all[0];
   book.replaceChildren(...all.map(x=>new Option(x.title+(x.ref?' · '+x.rows.reduce((n,r)=>n+r[0].split(' ').length,0)+' słów':''),x.id)));book.value=doc.id;
   $('#origin').textContent=doc.q?'Tekst ćwiczeniowy • '+doc.rows.length+' zdań':'Twój tekst • '+doc.rows.length+' fragm.';
   $('#parallel').textContent=db.both?'Ukryj polski':'Pokaż cały PL';
