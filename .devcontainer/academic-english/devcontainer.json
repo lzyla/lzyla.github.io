@@ -1,0 +1,7 @@
+{
+  "name": "Academic English",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [8787],
+  "portsAttributes": {"8787":{"label":"Academic English Live","onAutoForward":"silent"}},
+  "postStartCommand": "node academic-english/live-server.mjs >/tmp/academic-live.log 2>&1 &"
+}
