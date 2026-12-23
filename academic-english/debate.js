@@ -38,19 +38,20 @@ panel.innerHTML=`<div id="dSettings"><div class="tag">Academic Debate · EN</div
 <label>Zwroty do użycia<textarea id="dWords" rows="2"></textarea></label>
 <div class="row"><button id="dOwn">Ze słownika</button><button id="dSample">Inne zwroty</button></div>
 <div class="small" id="dHelp"></div>
-<div class="card"><div class="tag">ChatGPT · bez opłaty API</div>
-<p class="small">Skopiuj scenariusz ze zwrotami i wybranym fragmentem. Wklej go w nowym czacie, wyślij i włącz tryb głosowy. Obowiązują limity Twojego planu ChatGPT.</p>
-<div class="row"><button id="dCopy" class="primary">1. Kopiuj instrukcję</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">2. Otwórz ChatGPT ↗</a></div>
-<textarea id="dPrompt" hidden readonly rows="6"></textarea></div>
-<details class="item" id="dCloud"><summary>Płatne API · GPT-Live-1.2 · <span id="dWhich"></span></summary>
-<label>Dostawca rozmowy<select id="dProvider"><option value="openai">OpenAI API · Codespaces</option><option value="local">OpenAI API · na tym komputerze</option><option value="azure">Microsoft Azure</option></select></label>
+<details class="item" id="dCloud" open><summary>GPT-Live-1.2 · <span id="dWhich"></span></summary>
+<label>Dostawca rozmowy<select id="dProvider"><option value="bridge">OpenAI API przez Azure Functions</option><option value="openai">OpenAI API · Codespaces</option><option value="local">OpenAI API · na tym komputerze</option><option value="azure">Azure OpenAI · własne wdrożenie</option></select></label>
 <p id="dInfo" class="small"></p>
 <label>Limit rozmowy<select id="dLimit"><option value="1">1 minuta · test</option><option value="5">5 minut</option><option value="15">15 minut</option><option value="30">30 minut</option><option value="45">45 minut</option></select></label>
 <div class="small" id="dPrice"></div>
 <label><span id="dAddress"></span><input id="dURL" type="url" autocomplete="off"></label>
-<label>Kod dostępu do funkcji<input type="password" id="dCode" autocomplete="off" placeholder="Nie wpisuj klucza API"></label>
+<label><span id="dAccess"></span><input type="password" id="dCode" autocomplete="off" placeholder="Nie wpisuj klucza API"></label>
 <p class="small">Podaj wyłącznie adres własnego serwera. Po połączeniu wyślesz wybrane zwroty, fragment z trybu dyskusji i głos do wskazanej usługi. Zmiana dostawcy jest ręczna.</p>
 <button id="dLive" class="primary"></button></details>
+<div class="card"><div class="tag">ChatGPT · bez opłaty API</div>
+<p class="small">Skopiuj scenariusz ze zwrotami i wybranym fragmentem. Wklej go w nowym czacie, wyślij i włącz tryb głosowy. Obowiązują limity Twojego planu ChatGPT.</p>
+<div class="row"><button id="dCopy" class="primary">1. Kopiuj instrukcję</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">2. Otwórz ChatGPT ↗</a></div>
+<textarea id="dPrompt" hidden readonly rows="6"></textarea></div>
+
 <div class="card"><div class="tag">Trzy pytania · bez API</div><blockquote id="dPreview" lang="en"></blockquote>
 <button id="dStart" class="primary">Rozpocznij próbę</button>
 <p class="small">Odpowiedz na głos. Możesz nagrać się do odsłuchu w tej karcie lub wpisać odpowiedź. Pytania są przygotowane wcześniej.</p></div>
@@ -164,11 +165,12 @@ function end(msg=''){
 click('End',()=>end());
 click('Feedback',()=>{if(run?.dc?.readyState==='open')run.dc.send(JSON.stringify({type:'session.instructions.append',event_id:crypto.randomUUID(),content:'The learner requests feedback now. Give concise feedback in Polish on their actual English answers, with two improved English expressions. Do not invent mistakes.',delegation_id:null}))});
 const providerKey='academicEnglish.voice.provider';
+const bridge=()=>el('Provider').value==='bridge';
 const isAzure=()=>el('Provider').value==='azure';
 const isLocal=()=>el('Provider').value==='local';
-const providerName=()=>isAzure()?'Azure':isLocal()?'OpenAI API · lokalnie':'OpenAI API';
-const addresses={local:'',azure:'',openai:''};
-try{addresses.openai=localStorage.getItem('academicEnglish.codespace')||''}catch{}
+const providerName=()=>bridge()?'OpenAI API':isAzure()?'Azure':isLocal()?'OpenAI API · lokalnie':'OpenAI API';
+const addresses={bridge:'',local:'',azure:'',openai:''};
+try{addresses.bridge=localStorage.getItem('academicEnglish.bridge')||'';addresses.openai=localStorage.getItem('academicEnglish.codespace')||''}catch{}
 function githubOffer(r,url,sdp){
  return new Promise((resolve,reject)=>{
   const finish=(error,answer)=>{r.disconnect?.();error?reject(error):resolve(answer)};
@@ -190,24 +192,26 @@ function price(){
  el('Price').textContent=isAzure()?'Rozliczenie według cennika Azure.':'Szacunkowo '+(0.05*Number(el('Limit').value)).toFixed(2).replace('.',',')+' USD za aktywne audio przez cały wybrany czas. Bez podatków i usług dodatkowych.'
 }
 function selectService(){
- const name=providerName(),az=isAzure();
+ const name=providerName(),az=isAzure()||bridge();
+ el('Access').textContent=bridge()?'Hasło do debaty (Debate Access)':'Kod dostępu do funkcji';
  el('Which').textContent=name;
  el('URL').closest('label').hidden=isLocal();
- el('Info').textContent=isLocal()?'Uruchom Start.command na Macu i zostaw Terminal otwarty. Korzystaj z tej samej maszyny. Płacisz za API, bez kosztu hostingu.':az?'Wymaga wdrożenia w Azure oraz przydziału dla GPT-Live-1.2.':'W prywatnym GitHub Codespaces uruchom node academic-english/live-server.mjs i wpisz poniżej wyświetlony adres portu 8787. Rozmowa wymaga potwierdzenia w osobnym oknie.';
+ el('Info').textContent=bridge()?'Rozmowa na żywo z OpenAI. Wpisz adres z pola debateURL we wdrożeniu Azure i osobne hasło do debaty. Przeglądarka zapamięta tylko adres.':isLocal()?'Uruchom Start.command na Macu i zostaw Terminal otwarty. Korzystaj z tej samej maszyny. Płacisz za API, bez kosztu hostingu.':az?'Wymaga wdrożenia w Azure oraz przydziału dla GPT-Live-1.2.':'W prywatnym GitHub Codespaces uruchom node academic-english/live-server.mjs i wpisz poniżej wyświetlony adres portu 8787. Rozmowa wymaga potwierdzenia w osobnym oknie.';
  el('Code').closest('label').hidden=!az;el('Address').textContent=az?'Adres funkcji Azure':'Adres prywatnego portu GitHub Codespaces';
  el('URL').placeholder=az?'https://…azurewebsites.net/api/debate':'https://…-8787.app.github.dev';
  el('URL').value=addresses[el('Provider').value];el('Code').value='';
  el('Live').textContent='Połącz z '+name;
  price();say('')
 }
-try{const pref=localStorage.getItem(providerKey);if(['azure','local','openai'].includes(pref))el('Provider').value=pref}catch{}
+try{const pref=localStorage.getItem(providerKey);if(['bridge','azure','local','openai'].includes(pref))el('Provider').value=pref}catch{}
 el('URL').oninput=()=>{addresses[el('Provider').value]=el('URL').value};
 el('Provider').onchange=()=>{selectService();try{localStorage.setItem(providerKey,el('Provider').value)}catch{}};
 el('Limit').onchange=price;selectService();
 click('Live',async()=>{
- const azure=isAzure(),service=providerName();
+ const azure=isAzure()||bridge(),service=providerName();
  let url;if(isLocal())url=new URL('http://127.0.0.1:8787/');else try{url=new URL(el('URL').value);if(url.protocol!=='https:'||!(azure?url.hostname.endsWith('.azurewebsites.net'):/^[a-z0-9-]+-8787\.app\.github\.dev$/.test(url.hostname))||url.username||url.password||url.search||url.hash||url.port||url.pathname!==(azure?'/api/debate':'/'))throw Error()}catch{return say(azure?'Podaj adres funkcji Azure zakończony na /api/debate.':'Podaj adres prywatnego portu 8787 w GitHub Codespaces.')}
- const code=el('Code').value.trim();if(azure&&(!code||/^sk-/i.test(code))){el('Code').value='';return say('Wymagany jest kod dostępu do funkcji. Nie podawaj klucza API.')}
+ const code=el('Code').value.trim();if(azure&&(!code||/^sk-/i.test(code)||(bridge()&&!/^[!-~]{20,}$/.test(code)))){el('Code').value='';return say(bridge()?'Podaj osobne hasło do debaty (minimum 20 znaków ASCII bez spacji). Nie podawaj klucza API.':'Wymagany jest kod dostępu do funkcji. Nie podawaj klucza API.')}
+ if(azure&&!window.confirm('Rozpocząć płatną rozmowę? '+el('Price').textContent))return;
  el('Code').value='';const r=begin(true);r.request=0;
  if(!azure){
   r.popup=window.open('about:blank','_blank','popup,width=470,height=510');
@@ -239,9 +243,9 @@ click('Live',async()=>{
    return
   }
   r.abort=new AbortController();
-  const res=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','x-functions-key':code},body:JSON.stringify({sdp:pc.localDescription.sdp,instructions:prompt()}),signal:r.abort.signal});
+  const res=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',[bridge()?'x-academic-access':'x-functions-key']:code},body:JSON.stringify({sdp:pc.localDescription.sdp,instructions:prompt()}),signal:r.abort.signal});
   if(!res.ok)throw Error('HTTP '+res.status);
-  const sdp=await res.text();if(run===r)await pc.setRemoteDescription({type:'answer',sdp})
+  const sdp=await res.text();if(bridge())try{localStorage.setItem('academicEnglish.bridge',url.href)}catch{}if(run===r)await pc.setRemoteDescription({type:'answer',sdp})
  }catch(e){if(run===r)end('Nie udało się połączyć. Sprawdź mikrofon, adres, dostęp i wdrożenie '+service+'. '+(e.message.startsWith('HTTP ')?e.message:''))}
 });
 window.addEventListener('pagehide',()=>end());
