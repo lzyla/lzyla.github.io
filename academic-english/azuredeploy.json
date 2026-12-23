@@ -1,0 +1,154 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string",
+      "defaultValue": "westeurope"
+    },
+    "openAIKey": {
+      "type": "secureString",
+      "minLength": 20,
+      "metadata": {
+        "description": "Nowy klucz OpenAI API. Tylko dla serwera."
+      }
+    },
+    "debateAccess": {
+      "type": "secureString",
+      "minLength": 20,
+      "metadata": {
+        "description": "Wymyśl osobne losowe hasło do aplikacji. Minimum 20 znaków ASCII bez spacji. Zapisz je w menedżerze haseł."
+      }
+    }
+  },
+  "variables": {
+    "app": "[concat('ae-voice-',uniqueString(resourceGroup().id,'debate13'))]",
+    "store": "[concat('aevoice',uniqueString(resourceGroup().id,'debate13'))]",
+    "plan": "[concat('ae-plan-',uniqueString(resourceGroup().id,'debate13'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "name": "[variables('store')]",
+      "apiVersion": "2023-05-01",
+      "properties": {
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true,
+        "allowBlobPublicAccess": false
+      },
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "kind": "StorageV2"
+    },
+    {
+      "type": "Microsoft.Web/serverfarms",
+      "name": "[variables('plan')]",
+      "apiVersion": "2024-04-01",
+      "properties": {},
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Y1",
+        "tier": "Dynamic"
+      },
+      "kind": "functionapp"
+    },
+    {
+      "type": "Microsoft.Web/sites",
+      "name": "[variables('app')]",
+      "apiVersion": "2024-04-01",
+      "properties": {
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms',variables('plan'))]",
+        "httpsOnly": true,
+        "siteConfig": {
+          "ftpsState": "Disabled",
+          "minTlsVersion": "1.2",
+          "cors": {
+            "allowedOrigins": [
+              "https://lzyla.github.io"
+            ]
+          },
+          "appSettings": [
+            {
+              "name": "FUNCTIONS_EXTENSION_VERSION",
+              "value": "~4"
+            },
+            {
+              "name": "FUNCTIONS_WORKER_RUNTIME",
+              "value": "node"
+            },
+            {
+              "name": "WEBSITE_NODE_DEFAULT_VERSION",
+              "value": "~22"
+            },
+            {
+              "name": "AzureWebJobsStorage",
+              "value": "[concat('DefaultEndpointsProtocol=https;AccountName=',variables('store'),';AccountKey=',listKeys(resourceId('Microsoft.Storage/storageAccounts',variables('store')),'2023-05-01').keys[0].value,';EndpointSuffix=',environment().suffixes.storage)]"
+            },
+            {
+              "name": "WEBSITE_CONTENTAZUREFILECONNECTIONSTRING",
+              "value": "[concat('DefaultEndpointsProtocol=https;AccountName=',variables('store'),';AccountKey=',listKeys(resourceId('Microsoft.Storage/storageAccounts',variables('store')),'2023-05-01').keys[0].value,';EndpointSuffix=',environment().suffixes.storage)]"
+            },
+            {
+              "name": "WEBSITE_CONTENTSHARE",
+              "value": "[variables('app')]"
+            },
+            {
+              "name": "OPENAI_API_KEY",
+              "value": "[parameters('openAIKey')]"
+            },
+            {
+              "name": "DEBATE_ACCESS",
+              "value": "[parameters('debateAccess')]"
+            }
+          ]
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/serverfarms',variables('plan'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts',variables('store'))]"
+      ],
+      "location": "[parameters('location')]",
+      "kind": "functionapp"
+    },
+    {
+      "type": "Microsoft.Web/sites/functions",
+      "name": "[concat(variables('app'),'/debate')]",
+      "apiVersion": "2024-04-01",
+      "properties": {
+        "config": {
+          "scriptFile": "index.js",
+          "bindings": [
+            {
+              "type": "httpTrigger",
+              "direction": "in",
+              "name": "req",
+              "authLevel": "anonymous",
+              "methods": [
+                "post"
+              ]
+            },
+            {
+              "type": "http",
+              "direction": "out",
+              "name": "res"
+            }
+          ]
+        },
+        "files": {
+          "index.js": "'use strict';\nconst {timingSafeEqual,createHash}=require('node:crypto');\nconst hash=x=>createHash('sha256').update(x).digest();\nlet busy=false,last=0;\nmodule.exports=async function(context,req){\n const finish=(status,body='')=>{context.res={status,body,headers:{'Content-Type':'application/sdp','Cache-Control':'no-store'}}};\n const key=process.env.OPENAI_API_KEY,pass=process.env.DEBATE_ACCESS;\n if(req.headers.origin!=='https://lzyla.github.io')return finish(403);\n if(!key||!key.startsWith('sk-')||!pass||pass.length<20||pass.startsWith('sk-'))return finish(503);\n if(!timingSafeEqual(hash(pass),hash(req.headers['x-academic-access']||'')))return finish(403);\n const {sdp,instructions}=req.body||{};\n if(typeof sdp!=='string'||sdp.length>50000||!sdp.startsWith('v=0')||!/^m=audio /m.test(sdp)||/^m=video /m.test(sdp)||typeof instructions!=='string'||instructions.length>8000)return finish(400);\n if(busy||Date.now()-last<5000)return finish(429);\n busy=true;last=Date.now();\n try{\n  const result=await fetch('https://api.openai.com/v1/live/sessions',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({session:{model:'gpt-live-1.2',instructions,delegation:{type:'client'}},transport:{type:'webrtc',sdp}}),signal:AbortSignal.timeout(20000)});\n  if(!result.ok)return finish(result.status===429?429:502);\n  const answer=(await result.json()).transport?.sdp;\n  if(typeof answer!=='string'||!answer.startsWith('v=0'))return finish(502);\n  finish(200,answer)\n }catch{return finish(502)}finally{busy=false}\n};\n"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites',variables('app'))]"
+      ]
+    }
+  ],
+  "outputs": {
+    "debateURL": {
+      "type": "string",
+      "value": "[concat('https://',reference(resourceId('Microsoft.Web/sites',variables('app')),'2024-04-01').defaultHostName,'/api/debate')]"
+    }
+  }
+}
