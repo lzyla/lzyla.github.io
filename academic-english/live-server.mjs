@@ -2,8 +2,10 @@
 import http from 'node:http';
 import {randomBytes} from 'node:crypto';
 const {CODESPACE_NAME:name,GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:domain='app.github.dev',OPENAI_API_KEY:key}=process.env;
-if(!name||!key)throw Error('Ustaw OPENAI_API_KEY w sekretach Codespaces, następnie uruchom ponownie Codespace.');
-const origin='https://'+name+'-8787.'+domain;
+const local=process.argv.includes('--local');
+if(local&&!key)throw Error('Brak klucza OpenAI. Uruchom Start.command.');
+if(!local&&(!name||!key))throw Error('Ustaw OPENAI_API_KEY w sekretach Codespaces, następnie uruchom ponownie Codespace.');
+const origin=local?'http://127.0.0.1:8787':'https://'+name+'-8787.'+domain;
 const site='https://lzyla.github.io';
 let health='Sprawdzam dostęp do modelu…';
 async function check(){
@@ -44,6 +46,7 @@ send('ready');
 http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Content-Type-Options','nosniff');
  const finish=(status,body='',type='text/plain')=>{res.writeHead(status,{'Content-Type':type+'; charset=utf-8'});res.end(body)};
+ if(local&&req.headers.host!=='127.0.0.1:8787')return finish(403);
  if(req.method==='GET'&&req.url==='/'){
   const nonce=randomBytes(24).toString('hex');
   for(const [t,exp] of tokens)if(exp<Date.now()||tokens.size>=50)tokens.delete(t);
@@ -68,4 +71,4 @@ http.createServer(async(req,res)=>{
   if(typeof answer!=='string')return finish(502);
   finish(200,answer,'application/sdp')
  }catch{finish(502)}finally{busy=false}
-}).listen(8787,'127.0.0.1',()=>console.log('Prywatny port 8787. Adres do pola GitHub Codespaces w zakładce Debata: '+origin));
+}).listen(8787,'127.0.0.1',()=>console.log(local?'Gotowe. W Debacie wybierz OpenAI API na tym komputerze. Zakończ przez Ctrl+C.':'Prywatny port 8787. Adres do pola GitHub Codespaces w zakładce Debata: '+origin));
