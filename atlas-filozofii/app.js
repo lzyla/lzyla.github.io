@@ -53,16 +53,21 @@ function matching(){
  .filter(e=>e.type!=='concept'||(!domain||e.domain_id===domain)&&(!full||e.article_id))
  .filter(e=>!q||norm([e.id,e.label,preview(e),e.gloss,e.explanation,e.author_credit,e.period,e.group,e.context,e.article_id?records.get(e.article_id).markdown:'',e.type==='philosopher'?window.AtlasAcademy?.biographySearch(e.id)||'':''].join(' ')).includes(q));
 }
+function explanationHTML(e){
+ if(!e.explanation)return '';
+ const parts=e.explanation.split('\n\n'), c=e.comparison;
+ return prose(parts[0])+(c?'<section class="contrast"><h3>Dla porównania · '+entityButton(c.id,records.get(c.id).label)+'</h3>'+prose(c.text)+'</section>':'')+prose(parts.slice(1).join('\n\n'));
+}
 function renderList(){
  if(!data)return;
  const list=matching();$('#resultsInfo').textContent=`${list.length} ${state.favoritesOnly?'w Twoim wyborze':'wyników'} · ${labels[state.type].toLowerCase()}`;
- $('#results').innerHTML=list.slice(0,state.limit).map(e=>`<div class="result-card ${e.id===state.selected?'active':''}"><button class="result-main" data-entity="${e.id}" ${e.id===state.selected?'aria-current="true"':''}><span class="result-id">${e.id}${e.article_id?'<span class="tag">ARTYKUŁ</span>':''}</span><span class="result-name">${esc(e.label)}</span><span class="result-preview">${esc(preview(e))}</span></button><button class="result-star" data-favorite="${e.id}" aria-label="${saved.favorites.includes(e.id)?'Usuń z':'Dodaj do'} wyboru: ${esc(e.label)}" aria-pressed="${saved.favorites.includes(e.id)}">${star(e.id)}</button></div>`).join('')||'<p class="empty">Brak wyników. Zmień zapytanie lub filtry.</p>';
+ $('#results').innerHTML=list.slice(0,state.limit).map(e=>`<div class="result-card ${e.id===state.selected?'active':''}"><button class="result-main" data-entity="${e.id}" ${e.id===state.selected?'aria-current="true"':''}><span class="result-id">${e.id}${e.article_id?'<span class="tag">ARTYKUŁ</span>':''}</span><span class="result-name">${esc(e.label)}</span><span class="result-preview">${esc(e.gloss||preview(e))}</span></button>${e.explanation?'<details class="quick-example"><summary>Czytaj wyjaśnienie i przykład</summary><div class="explanation">'+explanationHTML(e)+'</div></details>':''}<button class="result-star" data-favorite="${e.id}" aria-label="${saved.favorites.includes(e.id)?'Usuń z':'Dodaj do'} wyboru: ${esc(e.label)}" aria-pressed="${saved.favorites.includes(e.id)}">${star(e.id)}</button></div>`).join('')||'<p class="empty">Brak wyników. Zmień zapytanie lub filtry.</p>';
  const visible=Math.min(state.limit,list.length);
  $('#more').hidden=list.length<=state.limit;
  $('#showAllResults').hidden=list.length<=state.limit;$('#showAllResults').textContent='Pokaż wszystkie '+list.length;
  $('#displayedCount').textContent='Wyświetlono '+visible+' z '+list.length;
  const concepts=data.entities.filter(e=>e.type==='concept'),articles=concepts.filter(e=>e.article_id).length;
- $('#conceptCoverage').hidden=state.type!=='concept';$('#conceptCoverage').textContent=concepts.length+' pojęć w bazie: '+articles+' rozwinięte artykuły i '+(concepts.length-articles)+' krótkich objaśnień.';
+ $('#conceptCoverage').hidden=state.type!=='concept';$('#conceptCoverage').textContent=concepts.length+' pojęć z przykładami · '+articles+' dodatkowe artykuły. Rozwiń opis pod nazwą lub otwórz kartę.';
 }
 function nodeRelations(id){
  const rows=[...(outgoing.get(id)||[]),...(incoming.get(id)||[]),...(window.AtlasAcademy?.profileRelations(id)||[])];
@@ -90,12 +95,7 @@ function renderDetail(e){
  if(e.type==='concept'){
   if(e.article_id){const a=records.get(e.article_id);badge='ARTYKUŁ · ADVANCED';draft=false;status='Rozwinięte opracowanie z kontrolą wybranych źródeł. Pełny audyt edycji i niezależna recenzja pozostają otwarte.';content=Object.entries(a.sections).map(([h,t])=>`<section><h3>${esc(h)}</h3>${prose(t)}</section>`).join('');}
   else{badge='POJĘCIE · Z PRZYKŁADEM';status='Opracowanie redakcyjne. Bez indywidualnej recenzji naukowej.';}
-  if(e.explanation){
-    const comparison=e.comparison;
-    const other=comparison?'<section class="contrast"><h3>Dla porównania · '+entityButton(comparison.id,records.get(comparison.id).label)+'</h3>'+prose(comparison.text)+'</section>':'';
-    const parts=e.explanation.split('\n\n');
-    explanation='<div class="body-copy explanation">'+prose(parts[0])+other+prose(parts.slice(1).join('\n\n'))+'</div>';
-  }
+  if(e.explanation)explanation='<div class="body-copy explanation">'+explanationHTML(e)+'</div>';
  }
  if(e.type==='philosopher'){badge='BIOGRAFIA I MYŚL';status='Krótki życiorys ze wskazaniem źródeł. Synteza filozofii pozostaje opracowaniem redakcyjnym.';content=`${e.id==='P055'?Nietzsche.card:''}<div data-biography-host="${e.id}">${window.AtlasAcademy?.biographyCard(e.id)||''}</div><h3>Miejsce w kanonie</h3>${prose(e.summary)}<p><a class="text-link" href="#systems/${e.id}">Otwórz pełną kartę: biografia, lektury i system →</a></p>`;}
  if(e.type==='work')content=`<h3>Autor i datowanie</h3>${prose(e.author_credit+' · '+e.date)}<h3>Fragmenty do lektury</h3>${prose(e.reading_selection)}<div data-reading-audit-host="${e.id}">${window.AtlasAudit?.card(e.id)||''}</div><h3>Źródła wskazane w kanonie</h3>${prose(e.source_ids.length?'Materiały wskazane w rejestrze kanonu; szczegółowy zakres nowej kontroli opisano w audycie.':'Korzystaj z informacji o wydaniu, zakresie kontroli i źródłach audytu.')}<div>${e.source_ids.map(s=>`<button class="source-chip" data-source="${s}">${s}</button>`).join('')}</div>`;
@@ -117,7 +117,7 @@ function openEntity(id,{scroll=true,history=true}={}){
  if(['concept','philosopher','work','argument','tradition'].includes(e.type)&&state.type!==e.type){activeType(e.type);$('#search').value='';$('#domain').value='';$('#articlesOnly').checked=false;}
  view('atlas');renderList();renderDetail(e);
  if(history)window.history.pushState(null,'','#'+e.id);
- if(scroll){if(matchMedia('(max-width:650px)').matches)$('#detail').scrollIntoView({behavior:'instant',block:'start'});else window.scrollTo({top:0,behavior:'instant'});}
+ if(scroll)$('#detail').scrollIntoView({behavior:'instant',block:'start'});
 }
 function showSource(id){
  const s=sources.get(id);if(!s)return;
