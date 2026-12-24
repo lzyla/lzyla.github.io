@@ -12,7 +12,7 @@ function persist(){try{localStorage.setItem('philosophy-atlas-0.1',JSON.stringif
 let toastTimer;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3200);}
 function entityButton(id,label,cls='inline-link'){return `<button class="${cls}" data-entity="${esc(id)}">${esc(label??records.get(id)?.label??id)}</button>`;}
-function sourceButton(id){return `<button class="inline-link" data-source="${esc(id)}">${esc(id)}</button>`;}
+function sourceButton(id){if(id.startsWith('NOW-'))return `<button class="inline-link" data-source="${esc(id)}">Źródło i wydanie ↗</button>`;return `<button class="inline-link" data-source="${esc(id)}">${esc(id)}</button>`;}
 function prose(text){
  let t=esc(text).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
  t=t.replace(/\[(SRC-[A-Z0-9-]+)\]/g,(_,id)=>sourceButton(id));
@@ -167,7 +167,7 @@ $('#importProgress').addEventListener('change',async ev=>{
 });
 window.addEventListener('popstate',()=>{const id=location.hash.slice(1);if(records?.has(id))openEntity(id,{scroll:false,history:false});});
 async function init(){
- try{const response=await fetch('atlas.json?v=800');if(!response.ok)throw Error('Nie można wczytać bazy.');data=await response.json();records=new Map(data.entities.map(e=>[e.id,e]));sources=new Map(data.sources.map(s=>[s.id,s]));outgoing=new Map();incoming=new Map();
+ try{const response=await fetch('atlas.json?v=821');if(!response.ok)throw Error('Nie można wczytać bazy.');data=await response.json();records=new Map(data.entities.map(e=>[e.id,e]));sources=new Map(data.sources.map(s=>[s.id,s]));outgoing=new Map();incoming=new Map();
  for(const r of data.relations){if(!outgoing.has(r.source))outgoing.set(r.source,[]);outgoing.get(r.source).push(r);if(!incoming.has(r.target))incoming.set(r.target,[]);incoming.get(r.target).push(r);}
  $('#domain').insertAdjacentHTML('beforeend',data.entities.filter(e=>e.type==='domain').map(d=>`<option value="${d.id}">${esc(d.label)}</option>`).join(''));
  document.querySelectorAll('.tabs button, #search, #domain, #articlesOnly, #favoritesOnly, #resetCatalog').forEach(e=>e.disabled=false);
