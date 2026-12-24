@@ -117,11 +117,11 @@ podmiot:'Wola obejmuje rozkazywanie i posłuszeństwo. Pod gramatyczną jednośc
 etyka:'Ocena wartości wymaga badania form życia, którym służą. Napięcie między samoprzezwyciężeniem a elitaryzmem widać w Poza dobrem i złem, §§ 257–260.',
 metoda:'Filologia, genealogia, psychologia motywów i próby myślowe. Zmiana funkcji praktyki utrudnia odtworzenie jej genezy z obecnych zastosowań (Genealogia II, § 12).',
 problem:'Co skłania nas do bezwarunkowej wierności prawdzie i co staje się z tą wiernością, gdy zwracamy ją przeciw jej własnym podstawom?'}};
-const card='<a class="nzcard" href="#nietzsche"><span>Friedrich Nietzsche<small>18 rozdziałów z tekstami źródłowymi</small></span><b>Otwórz →</b></a>';
+const card='<a class="nzcard" href="nietzsche-studium.html"><span>Filozofia Friedricha Nietzschego<small>Studium naukowe · pełny tekst, przypisy i bibliografia</small></span><b>Czytaj →</b></a><a class="nzcard" href="#nietzsche"><span>Nietzsche · fragmenty dzieł<small>18 rozdziałów z tekstami źródłowymi</small></span><b>Otwórz →</b></a>';
 function draw(id,progress,save){
 let i=Math.min(17,Math.max(0,(parseInt(id)||1)-1)),c=chapters[i],root=document.querySelector('#academyContent');
 const done=progress.sections.nietzsche||[],link=j=>'#nietzsche/'+(j+1);
-root.innerHTML=`<div class="nz"><aside><a href="#systems/P055">← Biografia i bibliografia</a><label for="nzpick">Wybierz rozdział</label><select id="nzpick">${chapters.map((x,j)=>`<option value="${j}" ${j===i?'selected':''}>${j+1}. ${x.tag}</option>`).join('')}</select>
+root.innerHTML=`<a class="nzcard" href="nietzsche-studium.html"><span>Filozofia Friedricha Nietzschego<small>Studium naukowe · od tragedii do afirmacji życia</small></span><b>Czytaj →</b></a><div class="nz"><aside><a href="#systems/P055">← Biografia i bibliografia</a><label for="nzpick">Wybierz rozdział</label><select id="nzpick">${chapters.map((x,j)=>`<option value="${j}" ${j===i?'selected':''}>${j+1}. ${x.tag}</option>`).join('')}</select>
 <div id="nzcount"></div><progress max="18" value="${done.length}"></progress><nav aria-label="Rozdziały o Nietzschem">${chapters.map((x,j)=>`<a href="${link(j)}" ${i===j?'aria-current="page"':''}><small>${String(j+1).padStart(2,'0')}</small>${x.tag}<span>${done.includes(j)?'✓':''}</span></a>`).join('')}</nav></aside>
 <article><div class="eyebrow">${i+1} / 18　·　${c.tag}</div><h3>${c.title}</h3>
 <figure><blockquote>„${c.pl}”</blockquote><div lang="de">${c.de}</div><figcaption><a target="_blank" rel="noopener" href="https://www.nietzschesource.org/#eKGWB/${c.ref}">${c.book} ↗</a><br>Fragment · przekład własny z niemieckiego</figcaption></figure>
