@@ -46,12 +46,12 @@ function refreshCatalog(){
  else $('#detail').innerHTML='<div class="empty-results"><h2>Brak wyników dla tych filtrów</h2><p>Zmień zapytanie lub wyczyść filtry, aby wrócić do pełnego katalogu.</p><button class="outline" data-reset-catalog>Wyczyść filtry</button></div>';
  renderList();
 }
-function preview(e){return e.gloss||e.summary||e.reading_selection||e.reconstruction||'';}
+function preview(e){return e.short_gloss||e.gloss||e.summary||e.reading_selection||e.reconstruction||'';}
 function matching(){
  const q=norm($('#search').value.trim()),domain=$('#domain').value,full=$('#articlesOnly').checked;
  return data.entities.filter(e=>e.type===state.type).filter(e=>!state.favoritesOnly||saved.favorites.includes(e.id))
  .filter(e=>e.type!=='concept'||(!domain||e.domain_id===domain)&&(!full||e.article_id))
- .filter(e=>!q||norm([e.id,e.label,preview(e),e.author_credit,e.period,e.group,e.context,e.article_id?records.get(e.article_id).markdown:'',e.type==='philosopher'?window.AtlasAcademy?.biographySearch(e.id)||'':''].join(' ')).includes(q));
+ .filter(e=>!q||norm([e.id,e.label,preview(e),e.gloss,e.explanation,e.author_credit,e.period,e.group,e.context,e.article_id?records.get(e.article_id).markdown:'',e.type==='philosopher'?window.AtlasAcademy?.biographySearch(e.id)||'':''].join(' ')).includes(q));
 }
 function renderList(){
  if(!data)return;
@@ -86,10 +86,16 @@ function renderRelations(id){
  return `<section class="relations"><h3>Powiązania <span class="small-note">${rels.length}</span></h3><p class="small-note">Relacje wskazują lektury i wspólne problemy. Powiązanie nie oznacza tożsamości pojęć ani wpływu historycznego.</p>${svg}${selected.length>2?`<p class="small-note">Na mapie ${selected.length} wybranych powiązań. Pełna lista poniżej.</p>`:''}<div class="relation-list">${links||'<p class="small-note">Szczegółowe relacje w opracowaniu.</p>'}</div></section>`;
 }
 function renderDetail(e){
- let content='',status='Nota redakcyjna. Pełna kontrola źródeł i edycji pozostaje otwarta.',badge='KARTA',draft=true;
+ let explanation='',content='',status='Nota redakcyjna. Pełna kontrola źródeł i edycji pozostaje otwarta.',badge='KARTA',draft=true;
  if(e.type==='concept'){
   if(e.article_id){const a=records.get(e.article_id);badge='ARTYKUŁ · ADVANCED';draft=false;status='Rozwinięte opracowanie z kontrolą wybranych źródeł. Pełny audyt edycji i niezależna recenzja pozostają otwarte.';content=Object.entries(a.sections).map(([h,t])=>`<section><h3>${esc(h)}</h3>${prose(t)}</section>`).join('');}
-  else{badge='GLOSA · FOUNDATION';status='Orientacyjne objaśnienie. Pełny artykuł, warianty historyczne i przypisy dla tej jednostki wymagają opracowania.';content='<h3>Kierunek lektury</h3><p>Rozpocznij od powiązanych dzieł, argumentów i myślicieli. Krótka glosa nie wyczerpuje znaczeń pojęcia w różnych systemach.</p>';}
+  else{badge='POJĘCIE · Z PRZYKŁADEM';status='Opracowanie redakcyjne. Bez indywidualnej recenzji naukowej.';}
+  if(e.explanation){
+    const comparison=e.comparison;
+    const other=comparison?'<section class="contrast"><h3>Dla porównania · '+entityButton(comparison.id,records.get(comparison.id).label)+'</h3>'+prose(comparison.text)+'</section>':'';
+    const parts=e.explanation.split('\n\n');
+    explanation='<div class="body-copy explanation">'+prose(parts[0])+other+prose(parts.slice(1).join('\n\n'))+'</div>';
+  }
  }
  if(e.type==='philosopher'){badge='BIOGRAFIA I MYŚL';status='Krótki życiorys ze wskazaniem źródeł. Synteza filozofii pozostaje opracowaniem redakcyjnym.';content=`${e.id==='P055'?Nietzsche.card:''}<div data-biography-host="${e.id}">${window.AtlasAcademy?.biographyCard(e.id)||''}</div><h3>Miejsce w kanonie</h3>${prose(e.summary)}<p><a class="text-link" href="#systems/${e.id}">Otwórz pełną kartę: biografia, lektury i system →</a></p>`;}
  if(e.type==='work')content=`<h3>Autor i datowanie</h3>${prose(e.author_credit+' · '+e.date)}<h3>Fragmenty do lektury</h3>${prose(e.reading_selection)}<div data-reading-audit-host="${e.id}">${window.AtlasAudit?.card(e.id)||''}</div><h3>Źródła wskazane w kanonie</h3>${prose(e.source_ids.length?'Materiały wskazane w rejestrze kanonu; szczegółowy zakres nowej kontroli opisano w audycie.':'Korzystaj z informacji o wydaniu, zakresie kontroli i źródłach audytu.')}<div>${e.source_ids.map(s=>`<button class="source-chip" data-source="${s}">${s}</button>`).join('')}</div>`;
@@ -99,7 +105,7 @@ function renderDetail(e){
  if(e.type==='competency'){badge='KOMPETENCJA';content=['Foundation','Advanced','Research'].map(l=>'<h3>'+l+'</h3>'+prose(e[l])).join('')+'<h3>Sprawdzenie</h3>'+prose(e.assessment);}
  const senses=data.senses.filter(s=>s.concept_id===e.id);
  const senseHTML=senses.length?`<section class="senses"><h3>Odrębne sensy historyczne</h3>${senses.map(s=>`<div class="sense"><strong>${esc(s.context)} · ${s.id}</strong><p>${esc(s.definition)} ${s.work_id?entityButton(s.work_id,s.work_id):''}</p></div>`).join('')}<p class="small-note">To rozróżnienia redakcyjne; nie są relacją tożsamości między systemami.</p></section>`:'';
- $('#detail').innerHTML=`<button class="back-to-results" id="backResults">↑ Wróć do wyników</button><div class="detail-top"><div class="detail-meta"><span>${e.id}</span><span> / </span><span>${esc(labels[e.type])}</span>${e.domain_id?'<span> / '+esc(records.get(e.domain_id).label)+'</span>':''}</div><span class="tag ${draft?'draft':''}">${badge}</span></div><h2 class="detail-title">${esc(e.label)}</h2>${e.gloss?'<p class="detail-gloss">'+esc(e.gloss)+'</p>':''}<div class="detail-status">${status}</div><div class="detail-actions"><button class="outline" data-favorite="${e.id}" aria-pressed="${saved.favorites.includes(e.id)}">${star(e.id)} ${saved.favorites.includes(e.id)?'W moim wyborze':'Dodaj do wyboru'}</button><button class="outline" id="markLearned">${saved.learned.includes(e.id)?'✓ Przepracowano':'Zaznacz jako przepracowane'}</button><button class="outline" id="copyLink">Kopiuj odnośnik ↗</button></div><div class="body-copy">${content}${senseHTML}<div data-course-host="${e.id}">${window.AtlasCourse?.relatedLessons(e.id)||''}</div></div>${renderRelations(e.id)}<div class="local-note"><label for="note">Własna notatka</label><textarea id="note" placeholder="Pytanie, brakująca przesłanka, pomysł na lekturę…">${esc(saved.notes[e.id]||'')}</textarea><p class="small-note">Zapis w tej przeglądarce. Eksport postępu znajdziesz w „O wydaniu”.</p></div>`;
+ $('#detail').innerHTML=`<button class="back-to-results" id="backResults">↑ Wróć do wyników</button><div class="detail-top"><div class="detail-meta"><span>${e.id}</span><span> / </span><span>${esc(labels[e.type])}</span>${e.domain_id?'<span> / '+esc(records.get(e.domain_id).label)+'</span>':''}</div><span class="tag ${draft?'draft':''}">${badge}</span></div><h2 class="detail-title">${esc(e.label)}</h2>${e.gloss?'<p class="detail-gloss">'+esc(e.gloss)+'</p>':''}${e.explanation?'':'<div class="detail-status">'+status+'</div>'}${explanation}<div class="detail-actions"><button class="outline" data-favorite="${e.id}" aria-pressed="${saved.favorites.includes(e.id)}">${star(e.id)} ${saved.favorites.includes(e.id)?'W moim wyborze':'Dodaj do wyboru'}</button><button class="outline" id="markLearned">${saved.learned.includes(e.id)?'✓ Przepracowano':'Zaznacz jako przepracowane'}</button><button class="outline" id="copyLink">Kopiuj odnośnik ↗</button></div><div class="body-copy">${content}${e.explanation?'<div class="detail-status">'+status+'</div>':''}${senseHTML}<div data-course-host="${e.id}">${window.AtlasCourse?.relatedLessons(e.id)||''}</div></div>${renderRelations(e.id)}<div class="local-note"><label for="note">Własna notatka</label><textarea id="note" placeholder="Pytanie, brakująca przesłanka, pomysł na lekturę…">${esc(saved.notes[e.id]||'')}</textarea><p class="small-note">Zapis w tej przeglądarce. Eksport postępu znajdziesz w „O wydaniu”.</p></div>`;
  $('#note').addEventListener('input',ev=>{saved.notes[e.id]=ev.target.value;persist();});
  $('#markLearned').addEventListener('click',()=>{saved.learned=saved.learned.includes(e.id)?saved.learned.filter(x=>x!==e.id):[...saved.learned,e.id];persist();$('#markLearned').textContent=saved.learned.includes(e.id)?'✓ Przepracowano':'Zaznacz jako przepracowane';});
  $('#copyLink').addEventListener('click',async()=>{const url=location.origin+location.pathname+'#'+e.id;try{await navigator.clipboard.writeText(url);toast('Skopiowano odnośnik.');}catch(err){toast(url);}});
@@ -161,7 +167,7 @@ $('#importProgress').addEventListener('change',async ev=>{
 });
 window.addEventListener('popstate',()=>{const id=location.hash.slice(1);if(records?.has(id))openEntity(id,{scroll:false,history:false});});
 async function init(){
- try{const response=await fetch('atlas.json');if(!response.ok)throw Error('Nie można wczytać bazy.');data=await response.json();records=new Map(data.entities.map(e=>[e.id,e]));sources=new Map(data.sources.map(s=>[s.id,s]));outgoing=new Map();incoming=new Map();
+ try{const response=await fetch('atlas.json?v=800');if(!response.ok)throw Error('Nie można wczytać bazy.');data=await response.json();records=new Map(data.entities.map(e=>[e.id,e]));sources=new Map(data.sources.map(s=>[s.id,s]));outgoing=new Map();incoming=new Map();
  for(const r of data.relations){if(!outgoing.has(r.source))outgoing.set(r.source,[]);outgoing.get(r.source).push(r);if(!incoming.has(r.target))incoming.set(r.target,[]);incoming.get(r.target).push(r);}
  $('#domain').insertAdjacentHTML('beforeend',data.entities.filter(e=>e.type==='domain').map(d=>`<option value="${d.id}">${esc(d.label)}</option>`).join(''));
  document.querySelectorAll('.tabs button, #search, #domain, #articlesOnly, #favoritesOnly, #resetCatalog').forEach(e=>e.disabled=false);
