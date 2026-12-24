@@ -1,0 +1,1144 @@
+{
+  "version": "0.2",
+  "profiles": {
+    "P009": {
+      "id": "P009",
+      "title": "Idee, dialektyka i sprawiedliwość",
+      "facets": {
+        "ontologia": "Inteligibilne idee mają wyjaśniać określoność i poznawalność rzeczy. Relacja idei do jednostek jest badana, a także problematyzowana, w odmiennych dialogach.",
+        "poznanie": "Rozróżnienie mniemania i wiedzy wiąże się z przedmiotem oraz sposobem uzasadnienia. Menon i Teajtet nie dają jednej bezspornej współczesnej definicji wiedzy.",
+        "podmiot": "Dusza i jej uporządkowanie są centralne w badaniu poznania i dobrego życia. Argumenty dialogów nie tworzą prostego odpowiednika Kartezjańskiego cogito.",
+        "etyka": "Sprawiedliwość, cnota i dobre życie wymagają rozpoznania ładu osoby i wspólnoty; nie chodzi wyłącznie o wynik pojedynczego działania.",
+        "metoda": "Dialog, elenchos, analogia i dialektyka. Głos bohatera trzeba odróżnić od bezpośredniej deklaracji autora.",
+        "problem": "Co sprawia, że jednostkowe rzeczy są poznawalne i że życie jest sprawiedliwe?"
+      },
+      "work_ids": [
+        "W003",
+        "W005",
+        "W006",
+        "W007"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P010": {
+      "id": "P010",
+      "title": "Substancja, wyjaśnienie i dobre działanie",
+      "facets": {
+        "ontologia": "W Kategoriach punktem wyjścia jest substancja jednostkowa. Metafizyka bada także istotę, formę i złożenie. Hylemorfizm opisuje współzależność materii i formy.",
+        "poznanie": "Poznanie naukowe zmierza do przyczyn i zasad. Metody oraz wymagany stopień ścisłości zależą od dziedziny.",
+        "podmiot": "Dusza jest ujmowana jako forma ciała żywego. Nie jest to prosty dualizm dwóch niezależnych rzeczy; status intelektu wymaga osobnej analizy.",
+        "etyka": "Eudajmonia wiąże się z aktywnością według cnoty. Roztropność rozpoznaje właściwe działanie w okolicznościach i nie jest samą techniczną skutecznością.",
+        "metoda": "Rozróżnienia, analiza sposobów orzekania, argumenty z zasad i badanie zastanych aporii.",
+        "problem": "Co jest pierwotne w bycie i jakiego rodzaju wyjaśnienia potrzebujemy?"
+      },
+      "work_ids": [
+        "W008",
+        "W009",
+        "W010",
+        "W011",
+        "W012"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P034": {
+      "id": "P034",
+      "title": "Pewność, cogito i realna odrębność",
+      "facets": {
+        "ontologia": "Absolutnie niezależną substancją jest Bóg. Stworzone substancje myślące i rozciągłe zależą od Boga, ale są odróżniane przez główne atrybuty.",
+        "poznanie": "Metodyczne wątpienie sprawdza podstawy pewności. Jasność i wyraźność mają szczególny status, którego uzasadnienie łączy się z argumentami o Bogu.",
+        "podmiot": "Cogito ujawnia istnienie w akcie myślenia. Realna odrębność umysłu i ciała wymaga dalszego argumentu, nie wynika z samego stwierdzenia, że myślę.",
+        "etyka": "Praktyczne działanie wymaga decyzji także podczas badania podstaw wiedzy. Nie wolno wyprowadzać pełnej etyki Kartezjusza z jego metody wątpienia.",
+        "metoda": "Analiza, metodyczne wątpienie i porządek racji; metafizyczna rekonstrukcja warunków wiarygodnego poznania.",
+        "problem": "Jak uzyskać pewność i jak połączyć odrębny umysł z ciałem?"
+      },
+      "work_ids": [
+        "W032",
+        "W033",
+        "W034"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P036": {
+      "id": "P036",
+      "title": "Jedna substancja i immanentny porządek",
+      "facets": {
+        "ontologia": "Substancja jest w sobie i pojmowana przez siebie. Jedna absolutnie nieskończona substancja ma atrybuty; skończone rzeczy są modi, nie dodatkowymi substancjami.",
+        "poznanie": "Rozumienie adekwatne ujmuje zależności, a nie jedynie przypadkowy porządek skojarzeń. Porządek idei i rzeczy wymaga kontroli teorii atrybutów.",
+        "podmiot": "Ludzki umysł i ciało nie są dwiema stworzonymi substancjami. Wyrażają tę samą rzeczywistość pod odpowiednimi atrybutami.",
+        "etyka": "Conatus i afekty wiążą etykę z ontologią. Wolność nie oznacza bezprzyczynowego wyboru, lecz aktywność wyjaśnianą przez własną naturę i adekwatne rozumienie.",
+        "metoda": "Definicje, aksjomaty, twierdzenia i dowody w porządku geometrycznym; ocena wymaga kontroli punktów wyjścia.",
+        "problem": "Jak jedna konieczna rzeczywistość wyjaśnia wielość i możliwość aktywnego życia?"
+      },
+      "work_ids": [
+        "W035"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P039": {
+      "id": "P039",
+      "title": "Proste jedności i racja dostateczna",
+      "facets": {
+        "ontologia": "Substancje proste, monady, nie mają części przestrzennych. Cielesność i agregaty wymagają wyjaśnienia w relacji do tych jedności; interpretacje statusu ciał są zróżnicowane.",
+        "poznanie": "Rozróżnienie prawd rozumu i prawd faktu wiąże poznanie z koniecznością, przygodnością oraz racją dostateczną.",
+        "podmiot": "Monada ma percepcję i dążność. Percepcja nie jest tym samym co refleksyjna świadomość: nie każda monada jest świadomym podmiotem w ludzkim sensie.",
+        "etyka": "Pojęcie jednostki i uporządkowanie świata rodzą pytania o przygodność, wybór i odpowiedzialność. Prawda o czynie nie jest automatycznie jego logiczną koniecznością.",
+        "metoda": "Analiza pojęć i racji, argumenty o jedności i możliwość opisu całych światów.",
+        "problem": "Jak wielość aktywnych jedności może tworzyć zgodny świat?"
+      },
+      "work_ids": [
+        "W039",
+        "W040"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P040": {
+      "id": "P040",
+      "title": "Postrzeganie i krytyka materii",
+      "facets": {
+        "ontologia": "Krytyka materialnego podłoża niezależnego od postrzegania nie jest negacją realności doświadczanego porządku. Idee i postrzegające duchy pełnią odmienne role.",
+        "poznanie": "Badanie idei i percepcji ma usuwać abstrakcyjne założenia, które nie otrzymują właściwej treści poznawczej.",
+        "podmiot": "Postrzegający podmiot nie jest jedną z biernie postrzeganych idei. Utożsamienie świata z prywatną fantazją pomija rolę regularności i Boga.",
+        "etyka": "Karta skupia się na teorii poznania. Nie należy przypisywać Berkeleyowi kompletnej teorii moralnej wyłącznie z jego krytyki materii.",
+        "metoda": "Analiza pojęć i krytyka abstrakcyjnych idei, odnoszona do tego, co rzeczywiście ujmujemy w doświadczeniu.",
+        "problem": "Co znaczy mówić o materialnym bycie, którego nie można postrzegać?"
+      },
+      "work_ids": [
+        "W038"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P041": {
+      "id": "P041",
+      "title": "Doświadczenie i granice uzasadnienia",
+      "facets": {
+        "ontologia": "Krytyka idei trwałej substancji oraz koniecznego związku wymaga odróżnienia ograniczeń poznania od prostego dogmatu ontologicznego.",
+        "poznanie": "Relacje idei i kwestie faktów mają odmienne podstawy. Uzasadnienie indukcji nie może bez koła zakładać, że przyszłość będzie zgodna z przeszłością.",
+        "podmiot": "Introspekcja odsłania zmienne percepcje, nie dodatkowe niezmienne ja. Zakres tej krytyki i sposób zachowania jedności osoby pozostają sporne.",
+        "etyka": "Moralny osąd i motywacja nie sprowadzają się do samej demonstracji rozumu. Przejście od opisu do powinności wymaga wyjaśnienia.",
+        "metoda": "Badanie źródeł idei, działania nawyku i granic argumentów rozumowych.",
+        "problem": "Co uprawnia nas do przekraczania aktualnego doświadczenia?"
+      },
+      "work_ids": [
+        "W041",
+        "W042"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P045": {
+      "id": "P045",
+      "title": "Krytyka poznania i autonomia",
+      "facets": {
+        "ontologia": "Przedmioty możliwego doświadczenia podlegają formom zmysłowości i kategoriom. Idealizm transcendentalny jest łączony z empirycznym realizmem; zjawisko nie znaczy złudzenie.",
+        "poznanie": "Pytanie dotyczy warunków możliwości obiektywnego poznania. Aprioryczność nie jest tożsama z transcendentalnością ani z wykraczaniem poza doświadczenie.",
+        "podmiot": "Jedność apercepcji umożliwia ujmowanie przedstawień jako moich. Podmiot transcendentalny nie jest po prostu opisaną psychologicznie osobą.",
+        "etyka": "Autonomia i imperatyw kategoryczny określają zobowiązanie rozumnej woli. Człowieczeństwo jako cel ogranicza dopuszczalne traktowanie innych.",
+        "metoda": "Krytyka roszczeń rozumu i argumenty transcendentalne, osobno dla różnych władz oraz sposobów ich użycia.",
+        "problem": "Jak możliwe są wiedza, obowiązek i sąd bez przekraczania uprawnionego zakresu rozumu?"
+      },
+      "work_ids": [
+        "W045",
+        "W046",
+        "W047",
+        "W048"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P048": {
+      "id": "P048",
+      "title": "Rozwój pojęć i uznanie",
+      "facets": {
+        "ontologia": "Byt i jego określenia badane są przez immanentny rozwój pojęć. Nie jest to prosty subiektywny pogląd, że świat jest prywatnym wyobrażeniem.",
+        "poznanie": "Poznanie podlega krytyce własnych jednostronnych form. Relacja pewności i prawdy rozwija się przez doświadczenie świadomości.",
+        "podmiot": "Samowiedza wymaga rozpoznania relacji do innej samowiedzy. Uznanie nie jest wyłącznie wewnętrznym aktem prywatnej introspekcji.",
+        "etyka": "Wolność urzeczywistnia się także w praktykach i instytucjach życia etycznego. Nie daje to bez dalszego argumentu moralnej aprobaty dowolnego istniejącego państwa.",
+        "metoda": "Dialektyka jako badanie immanentnych napięć określeń; slogan teza–antyteza–synteza nie zastępuje lektury.",
+        "problem": "Jak przezwyciężać jednostronne opozycje bez ich prostego usunięcia?"
+      },
+      "work_ids": [
+        "W049",
+        "W050",
+        "W051"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P076": {
+      "id": "P076",
+      "title": "Intencjonalność i sposoby dania",
+      "facets": {
+        "ontologia": "Fenomenologiczne badanie sensu przedmiotowego nie jest prostym twierdzeniem, że świadomość produkuje fizyczny świat.",
+        "poznanie": "Opis sposobów dania i analiza intencjonalności mają ujawniać struktury doświadczenia. Epoché zawiesza określone uznawanie, nie dowodzi nieistnienia świata.",
+        "podmiot": "Akt, noematyczny sens i przedmiot należy rozróżnić. W transcendentalnej fazie projektu centralna staje się konstytucja sensu.",
+        "etyka": "Kanon lektur tej karty dotyczy głównie poznania. Nie zawiera pełnego korpusu Husserlowskich wykładów etycznych.",
+        "metoda": "Redukcja fenomenologiczna, analiza ejdetyczna i badanie korelacji aktu z tym, co dane.",
+        "problem": "Jak przedmiot jest dany i jak możliwa jest jego jedność w doświadczeniu?"
+      },
+      "work_ids": [
+        "W076",
+        "W077"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P077": {
+      "id": "P077",
+      "title": "Pytanie o bycie i bycie-w-świecie",
+      "facets": {
+        "ontologia": "Różnica ontologiczna oddziela bycie od bytów. Analiza Dasein nie jest po prostu opisem dodatkowej substancji w świecie.",
+        "poznanie": "Rozumienie jest pierwotnie osadzone w praktycznym byciu-w-świecie. Teoretyczne oglądanie rzeczy nie jest jedynym sposobem ich ujawniania.",
+        "podmiot": "Dasein określa byt, któremu chodzi o jego własne bycie. Troska, rzucenie i projekt wskazują struktury egzystencji, a nie tylko stany emocjonalne.",
+        "etyka": "Bycie i czas nie daje po prostu podręcznika norm moralnych. Relacja egzystencjalnej autentyczności do etyki wymaga osobnej argumentacji i krytyki.",
+        "metoda": "Fenomenologia hermeneutyczna i analiza egzystencjalna, przekształcające Husserlowski projekt.",
+        "problem": "Co umożliwia rozumienie bycia i dlaczego przesłania je potoczny obraz rzeczy?"
+      },
+      "work_ids": [
+        "W078"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P063": {
+      "id": "P063",
+      "title": "Od obrazu logicznego do praktyk języka",
+      "facets": {
+        "ontologia": "Wczesny i późny projekt nie tworzą jednej łatwej doktryny ontologicznej. Analizując je, trzeba zachować różnice celów i pojęć.",
+        "poznanie": "Dociekania badają praktyczne warunki rozumienia i kierowania się regułą. Nie wynika z tego, że znaczenie jest samą częstością słów.",
+        "podmiot": "Problem języka prywatnego nie neguje prywatnych doznań. Bada możliwość kryterium poprawnego użycia znaku.",
+        "etyka": "Znaczenie etyki w Traktacie ma odmienny status od empirycznego opisu świata. Karta nie sprowadza jej do jednej współczesnej teorii normatywnej.",
+        "metoda": "Analiza logiczna we wczesnej fazie; porównywanie gier językowych i rozplątywanie problemów w późniejszej.",
+        "problem": "Jak obrazy języka wytwarzają pozorne konieczności filozoficzne?"
+      },
+      "work_ids": [
+        "W065",
+        "W066"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P091": {
+      "id": "P091",
+      "title": "Historyczne warunki wiedzy i podmiotu",
+      "facets": {
+        "ontologia": "Badanie historycznych praktyk nie jest prostym rozstrzygnięciem, co jest ostateczną substancją świata.",
+        "poznanie": "Archeologia bada reguły formowania wypowiedzi, a genealogia relacje praktyk, wiedzy i władzy. Nie każde takie uwarunkowanie czyni twierdzenie fałszywym.",
+        "podmiot": "Podmiot jest także kształtowany przez praktyki, normy i techniki odnoszenia się do siebie. Nie oznacza to, że konkretni ludzie nie istnieją.",
+        "etyka": "Krytyka normalizacji oraz praktyki wolności otwierają pytania normatywne; ich uzasadnienie nie sprowadza się do samego historycznego opisu.",
+        "metoda": "Archeologia i genealogia; szczegółowa analiza praktyk zamiast ponadczasowej definicji człowieka.",
+        "problem": "Jakie praktyki czynią określone sposoby wiedzenia i bycia podmiotem możliwymi?"
+      },
+      "work_ids": [
+        "W087"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P092": {
+      "id": "P092",
+      "title": "Różnica, ślad i tekst",
+      "facets": {
+        "ontologia": "Krytyka metafizyki obecności bada założenia uprzywilejowanych pojęć. Différance nie jest nową substancją ani ukrytą rzeczą.",
+        "poznanie": "Znaczenie wymaga różnic i powtarzalności. Nie wynika stąd, że każda interpretacja jest równie dobra.",
+        "podmiot": "Tożsamość i samoodniesienie wymagają relacji do tego, co inne; pełna samoprzejrzystość podmiotu staje się problemem.",
+        "etyka": "Zależność reguły od konkretnego rozstrzygnięcia rodzi pytania o odpowiedzialność. Nie należy zastępować normatywnej argumentacji samą etykietą dekonstrukcji.",
+        "metoda": "Dokładna lektura hierarchii pojęciowych, ich zależności oraz punktów napięcia.",
+        "problem": "Co uprzywilejowany człon opozycji zawdzięcza temu, co podporządkowuje?"
+      },
+      "work_ids": [
+        "W088",
+        "W089"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P106": {
+      "id": "P106",
+      "title": "Sprawiedliwość jako bezstronność",
+      "facets": {
+        "ontologia": "Teoria sprawiedliwości nie wymaga kompletnej metafizyki wszystkich bytów. Jej przedmiotem jest m.in. podstawowa struktura współpracy społecznej.",
+        "poznanie": "Uzasadnienie obejmuje sytuację pierwotną i równowagę refleksyjną, nie samo liczenie hipotetycznych preferencji.",
+        "podmiot": "Strony modelu reprezentują osoby wolne i równe. Ograniczenie informacji nie jest twierdzeniem, że realni ludzie nie mają relacji ani historii.",
+        "etyka": "Podstawowe wolności, uczciwa równość szans i zasada różnicy działają w określonym porządku pierwszeństwa.",
+        "metoda": "Konstrukcja warunków wyboru zasad i porównanie ich z przemyślanymi sądami.",
+        "problem": "Jak uzasadnić warunki współpracy między wolnymi i równymi obywatelami?"
+      },
+      "work_ids": [
+        "W091"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P129": {
+      "id": "P129",
+      "title": "Pustka i krytyka samoistności",
+      "facets": {
+        "ontologia": "Pustka oznacza brak svabhava w określonym sensie niezależnej natury. Nie stanowi nicości ani nowego ostatecznego podłoża.",
+        "poznanie": "Analiza dwóch prawd pozwala badać konwencjonalną praktykę i ostateczną krytykę samoistności bez przyjmowania dwóch oddzielnych światów.",
+        "podmiot": "Podmiot również wymaga analizy zależności. Krytyka trwałego ja nie usuwa automatycznie konwencjonalnych przypisań działania.",
+        "etyka": "Kontekst buddyjski wiąże rozumienie zależności z praktyką wyzwolenia. Nie redukuje się ona do jednego współczesnego europejskiego systemu etyki.",
+        "metoda": "Dialektyczna analiza założeń powstawania, relacji i samoistności.",
+        "problem": "Czy niezależna natura rzeczy daje się utrzymać przy analizie ich zależnego funkcjonowania?"
+      },
+      "work_ids": [
+        "W114"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P121": {
+      "id": "P121",
+      "title": "Humanitarność i rytuał",
+      "facets": {
+        "ontologia": "Tekst Dialogów nie jest odpowiednikiem systematycznego traktatu o substancji; pojęcia trzeba czytać w praktyce kształcenia osoby i relacji.",
+        "poznanie": "Uczenie się, ćwiczenie i refleksja współkształtują rozumienie. Nie należy oddzielać poznania moralnego od praktyki życia.",
+        "podmiot": "Osobę kształtują relacje i samodoskonalenie. Ten wymiar nie jest automatycznie zanegowaniem jednostkowej odpowiedzialności.",
+        "etyka": "Ren, li i yi opisują odmienne aspekty dobrego działania. Szczególne zobowiązania i szeroka troska wymagają porównania, nie prostego utożsamienia.",
+        "metoda": "Dialogiczne odpowiedzi i przykłady zachowania, dostosowane do rozmówcy oraz sytuacji.",
+        "problem": "Jak kształcić człowieczeństwo i właściwe relacje?"
+      },
+      "work_ids": [
+        "W106"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    },
+    "P148": {
+      "id": "P148",
+      "title": "Sprawiedliwość w praktykach wiedzy",
+      "facets": {
+        "ontologia": "Analiza nie wymaga jednej kompletnej ontologii świata; dotyczy społecznych warunków bycia uznanym za poznającego.",
+        "poznanie": "Wiarygodność świadectwa i wspólne zasoby interpretacyjne mogą być niesprawiedliwie kształtowane przez uprzedzenia oraz marginalizację.",
+        "podmiot": "Podmiot może doznać krzywdy właśnie jako uczestnik praktyk poznawczych, mimo posiadanych kompetencji i doświadczeń.",
+        "etyka": "Niesprawiedliwość świadectwa i hermeneutyczna są odrębnymi mechanizmami. Nie każdy błąd wiarygodności realizuje ich warunki.",
+        "metoda": "Analiza pojęciowa i normatywna dobrze opisanych przypadków społecznych.",
+        "problem": "Kiedy wada praktyki poznawczej jest zarazem niesprawiedliwością wobec osoby?"
+      },
+      "work_ids": [
+        "W097"
+      ],
+      "status": "Opracowanie redakcyjne; zakres i źródła należy kontrolować w podanych tekstach."
+    }
+  },
+  "journeys": [
+    {
+      "id": "substance",
+      "title": "Co istnieje w sposób podstawowy?",
+      "subtitle": "Historia pojęcia substancji",
+      "concept_ids": [
+        "C165",
+        "C166",
+        "C198"
+      ],
+      "steps": [
+        {
+          "author_id": "P010",
+          "change": "Pierwszeństwo jednostki, formy i istoty wobec przypadłości.",
+          "question": "Co jest podmiotem własności i co czyni rzecz tym, czym jest?",
+          "work_ids": [
+            "W008",
+            "W009"
+          ]
+        },
+        {
+          "author_id": "P034",
+          "change": "Nacisk na niezależność: absolutną i właściwą substancjom stworzonym.",
+          "question": "Od czego substancja potrzebuje zależeć, aby istnieć?",
+          "work_ids": [
+            "W033",
+            "W034"
+          ]
+        },
+        {
+          "author_id": "P036",
+          "change": "Niezależność ontologiczna i pojęciowa prowadzi do jednej substancji.",
+          "question": "Czy coś skończonego może być pojmowane przez siebie?",
+          "work_ids": [
+            "W035"
+          ]
+        },
+        {
+          "author_id": "P039",
+          "change": "Prostota, rzeczywista jedność i wewnętrzna aktywność.",
+          "question": "Jak złożone rzeczy wymagają niezłożonej podstawy?",
+          "work_ids": [
+            "W039",
+            "W040"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reality",
+      "title": "Czy rzeczywistość jest niezależna od poznania?",
+      "subtitle": "Zmiana konstrukcji problemu, nie jedna ponadczasowa alternatywa",
+      "concept_ids": [
+        "C221",
+        "C222",
+        "C719"
+      ],
+      "steps": [
+        {
+          "author_id": "P009",
+          "change": "Idea i poznawalność rzeczy.",
+          "question": "Co wyjaśnia wiedzę o zmiennych przedmiotach?",
+          "work_ids": [
+            "W005",
+            "W007"
+          ]
+        },
+        {
+          "author_id": "P010",
+          "change": "Forma, substancja i poznanie przyczyn.",
+          "question": "Czy wyjaśnienie rzeczy wymaga odrębnej idei?",
+          "work_ids": [
+            "W008",
+            "W009"
+          ]
+        },
+        {
+          "author_id": "P034",
+          "change": "Pewność przedstawień i istnienie świata cielesnego.",
+          "question": "Co uprawnia do uznania przedmiotu poza aktualną myślą?",
+          "work_ids": [
+            "W033"
+          ]
+        },
+        {
+          "author_id": "P040",
+          "change": "Krytyka materii niezależnej od postrzegania.",
+          "question": "Czy idea materialnego podłoża ma określoną treść?",
+          "work_ids": [
+            "W038"
+          ]
+        },
+        {
+          "author_id": "P045",
+          "change": "Idealizm transcendentalny i realizm empiryczny.",
+          "question": "Czy niezależność od konkretnego spostrzeżenia jest tym samym co niezależność od warunków poznania?",
+          "work_ids": [
+            "W045"
+          ]
+        },
+        {
+          "author_id": "P076",
+          "change": "Badanie sposobów dania i konstytucji sensu.",
+          "question": "Jak uzyskujemy sens jednego przedmiotu poprzez różne doświadczenia?",
+          "work_ids": [
+            "W076",
+            "W077"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subject",
+      "title": "Kim jest podmiot?",
+      "subtitle": "Od myślenia do historycznych praktyk podmiotowości",
+      "concept_ids": [
+        "C443",
+        "C442",
+        "C277"
+      ],
+      "steps": [
+        {
+          "author_id": "P034",
+          "change": "Istnienie uchwycone w akcie myślenia.",
+          "question": "Co z cogito wynika, a czego jeszcze nie dowodzi?",
+          "work_ids": [
+            "W033"
+          ]
+        },
+        {
+          "author_id": "P037",
+          "change": "Osoba i ciągłość świadomości.",
+          "question": "Czy tożsamość osoby pokrywa się z tożsamością ciała?",
+          "work_ids": [
+            "W036"
+          ]
+        },
+        {
+          "author_id": "P041",
+          "change": "Krytyka niezmiennego ja za percepcjami.",
+          "question": "Czy introspekcja odsłania dodatkowe podłoże przeżyć?",
+          "work_ids": [
+            "W041"
+          ]
+        },
+        {
+          "author_id": "P045",
+          "change": "Jedność apercepcji jako warunek poznania.",
+          "question": "Czy podmiot transcendentalny jest empiryczną substancją?",
+          "work_ids": [
+            "W045"
+          ]
+        },
+        {
+          "author_id": "P048",
+          "change": "Uznanie i relacja samowiedz.",
+          "question": "Czy samowiedza wyjaśnia się w izolacji od innych?",
+          "work_ids": [
+            "W049"
+          ]
+        },
+        {
+          "author_id": "P076",
+          "change": "Struktura intencjonalności i sensu.",
+          "question": "Jak oddzielić akt, treść i przedmiot?",
+          "work_ids": [
+            "W076",
+            "W077"
+          ]
+        },
+        {
+          "author_id": "P077",
+          "change": "Bycie-w-świecie i troska.",
+          "question": "Co gubimy, zaczynając od izolowanego wnętrza?",
+          "work_ids": [
+            "W078"
+          ]
+        },
+        {
+          "author_id": "P091",
+          "change": "Historyczne techniki i normy podmiotowości.",
+          "question": "Jakie praktyki kształtują podmiot, którego uznajemy za oczywisty?",
+          "work_ids": [
+            "W087"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knowledge",
+      "title": "Kiedy przekonanie staje się wiedzą?",
+      "subtitle": "Uzasadnienie, szczęście i społeczne warunki poznania",
+      "concept_ids": [
+        "C241",
+        "C243",
+        "C263"
+      ],
+      "steps": [
+        {
+          "author_id": "P009",
+          "change": "Różnica prawdziwego mniemania i wiedzy.",
+          "question": "Co musi dołączyć do trafnego przekonania?",
+          "work_ids": [
+            "W003",
+            "W006"
+          ]
+        },
+        {
+          "author_id": "P034",
+          "change": "Poszukiwanie niewątpliwego punktu wyjścia.",
+          "question": "Czy brak możliwości błędu jest konieczny?",
+          "work_ids": [
+            "W033"
+          ]
+        },
+        {
+          "author_id": "P041",
+          "change": "Problem racji dla indukcji.",
+          "question": "Jak uzasadnić przekroczenie dotychczasowych przypadków?",
+          "work_ids": [
+            "W042"
+          ]
+        },
+        {
+          "author_id": "P149",
+          "change": "Kontrprzykłady do wystarczalności JTB.",
+          "question": "Jak prawdziwość może pozostawać epistemicznie przypadkowa?",
+          "work_ids": [
+            "W098"
+          ]
+        },
+        {
+          "author_id": "P148",
+          "change": "Krzywda w przypisywaniu wiarygodności.",
+          "question": "Kto zostaje uznany za uczestnika praktyk wiedzy?",
+          "work_ids": [
+            "W097"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freedom",
+      "title": "Co znaczy działać z własnej woli?",
+      "subtitle": "Konieczność, kontrola i odpowiedzialność",
+      "concept_ids": [
+        "C450",
+        "C209",
+        "C457"
+      ],
+      "steps": [
+        {
+          "author_id": "P036",
+          "change": "Wolność jako aktywność i rozumienie konieczności.",
+          "question": "Czy niezdeterminowanie jest warunkiem wolności?",
+          "work_ids": [
+            "W035"
+          ]
+        },
+        {
+          "author_id": "P041",
+          "change": "Próba uzgodnienia konieczności i działania bez przymusu.",
+          "question": "Który rodzaj kontroli ma znaczenie dla odpowiedzialności?",
+          "work_ids": [
+            "W042"
+          ]
+        },
+        {
+          "author_id": "P045",
+          "change": "Rozróżnienie porządku zjawisk i praktycznego ujęcia wolności.",
+          "question": "Jak wolność wiąże się z autonomią?",
+          "work_ids": [
+            "W045",
+            "W046",
+            "W047"
+          ]
+        },
+        {
+          "author_id": "P081",
+          "change": "Sytuacja, wybór i zła wiara.",
+          "question": "Czy zależność od okoliczności usuwa odpowiedzialność?",
+          "work_ids": [
+            "W079"
+          ]
+        },
+        {
+          "author_id": "P113",
+          "change": "Opis działania przez intencję i rację.",
+          "question": "Pod jakim opisem czyn jest zamierzony?",
+          "work_ids": [
+            "W095"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "justice",
+      "title": "Co czyni porządek społeczny sprawiedliwym?",
+      "subtitle": "Ład, umowa, uprawnienie i relacyjność",
+      "concept_ids": [
+        "C561",
+        "C581",
+        "C463"
+      ],
+      "steps": [
+        {
+          "author_id": "P009",
+          "change": "Sprawiedliwość osoby i polis.",
+          "question": "Czy porządek wspólnoty jest analogiczny do porządku duszy?",
+          "work_ids": [
+            "W005"
+          ]
+        },
+        {
+          "author_id": "P033",
+          "change": "Bezpieczeństwo i uprawnienie suwerena.",
+          "question": "Co uzasadnia przekazanie władzy?",
+          "work_ids": [
+            "W031"
+          ]
+        },
+        {
+          "author_id": "P045",
+          "change": "Autonomia oraz człowieczeństwo jako cel.",
+          "question": "Jakie granice stawia godność użyteczności?",
+          "work_ids": [
+            "W046"
+          ]
+        },
+        {
+          "author_id": "P106",
+          "change": "Warunki bezstronnego wyboru zasad.",
+          "question": "Jak zablokować dobieranie zasad do własnych korzyści?",
+          "work_ids": [
+            "W091"
+          ]
+        },
+        {
+          "author_id": "P107",
+          "change": "Historyczne uprawnienia i dobrowolne transfery.",
+          "question": "Czy każda pożądana dystrybucja jest uprawniona?",
+          "work_ids": [
+            "W092"
+          ]
+        },
+        {
+          "author_id": "P142",
+          "change": "Relacyjna osoba i umiarkowany komunitaryzm.",
+          "question": "Jak wspólnota ma chronić jednostkę, która się nie zgadza?",
+          "work_ids": [
+            "W119"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "title": "Skąd znaki mają znaczenie?",
+      "subtitle": "Odniesienie, użycie, kontekst",
+      "concept_ids": [
+        "C321",
+        "C322",
+        "C323"
+      ],
+      "steps": [
+        {
+          "author_id": "P058",
+          "change": "Rozróżnienie sensu i odniesienia.",
+          "question": "Dlaczego identyczne odniesienie nie wyczerpuje wartości poznawczej?",
+          "work_ids": [
+            "W062"
+          ]
+        },
+        {
+          "author_id": "P061",
+          "change": "Analiza deskrypcji przez kwantyfikację.",
+          "question": "Czy każda nazwa gramatyczna wymaga obiektu?",
+          "work_ids": [
+            "W063"
+          ]
+        },
+        {
+          "author_id": "P063",
+          "change": "Gry językowe i reguły użycia.",
+          "question": "Co czyni zastosowanie poprawnym, a nie tylko częstym?",
+          "work_ids": [
+            "W066"
+          ]
+        },
+        {
+          "author_id": "P073",
+          "change": "Czynności wykonywane wypowiedzią.",
+          "question": "Jak zdanie ustanawia zobowiązanie?",
+          "work_ids": [
+            "W070"
+          ]
+        },
+        {
+          "author_id": "P108",
+          "change": "Środowiskowe warunki treści.",
+          "question": "Czy znaczenie jest wyznaczane wyłącznie przez wnętrze jednostki?",
+          "work_ids": [
+            "W073"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "law-ai",
+      "title": "Czy argumentowanie jest już reprezentowaniem?",
+      "subtitle": "Filozofia prawa, normatywność i AI",
+      "concept_ids": [
+        "C595",
+        "C457",
+        "C512"
+      ],
+      "steps": [
+        {
+          "author_id": "P010",
+          "change": "Roztropność i konkretne działanie.",
+          "question": "Czy znajomość ogólnej zasady wystarcza do rozstrzygnięcia przypadku?",
+          "work_ids": [
+            "W012"
+          ]
+        },
+        {
+          "author_id": "P045",
+          "change": "Autonomia i status osoby.",
+          "question": "Czy wykonanie reguły jest tym samym co zobowiązanie do jej przestrzegania?",
+          "work_ids": [
+            "W046"
+          ]
+        },
+        {
+          "author_id": "P113",
+          "change": "Intencjonalne działanie i racje.",
+          "question": "Kto działa, kiedy system wytwarza pismo?",
+          "work_ids": [
+            "W095"
+          ]
+        },
+        {
+          "author_id": "P118",
+          "change": "Składnia, znaczenie i instytucje.",
+          "question": "Czy produkcja poprawnego tekstu wystarcza do rozumienia jego zobowiązań?",
+          "work_ids": [
+            "W100"
+          ]
+        },
+        {
+          "author_id": "P148",
+          "change": "Wiarygodność i sprawiedliwość poznawcza.",
+          "question": "Jak automatyzacja wpływa na to, komu daje się głos?",
+          "work_ids": [
+            "W097"
+          ]
+        }
+      ]
+    }
+  ],
+  "semantic_relations": [
+    {
+      "source": "P010",
+      "target": "P034",
+      "kind": "redefinicja",
+      "note": "Od pierwszeństwa substancji wobec przypadłości ku pytaniu o niezależność istnienia.",
+      "work_ids": [
+        "W008",
+        "W009",
+        "W034"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P034",
+      "target": "P036",
+      "kind": "redefinicja",
+      "note": "Rozróżnienie stworzonych substancji zostaje zastąpione jedną substancją i jej modi.",
+      "work_ids": [
+        "W034",
+        "W035"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P034",
+      "target": "P039",
+      "kind": "krytyka",
+      "note": "Rozciągłość nie wystarcza do wyjaśnienia prawdziwej substancjalnej jedności.",
+      "work_ids": [
+        "W034",
+        "W040"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P036",
+      "target": "P039",
+      "kind": "przeciwieństwo",
+      "note": "Monizm substancjalny i wielość prostych substancji odpowiadają odmiennymi ontologiami.",
+      "work_ids": [
+        "W035",
+        "W040"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P010",
+      "target": "P039",
+      "kind": "podobieństwo problemowe",
+      "note": "W obu projektach jedność i podstawa rzeczy wymagają wyjaśnienia, ale kryteria są inne.",
+      "work_ids": [
+        "W009",
+        "W040"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P059",
+      "target": "P076",
+      "kind": "rozwinięcie",
+      "note": "Fenomenologia przekształca problem skierowania aktów psychicznych na przedmiot.",
+      "work_ids": [
+        "W076"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P076",
+      "target": "P077",
+      "kind": "przekształcenie",
+      "note": "Analiza sposobów dania przechodzi ku pytaniu o bycie i egzystencjalnym strukturom Dasein.",
+      "work_ids": [
+        "W077",
+        "W078"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P076",
+      "target": "P083",
+      "kind": "rozwinięcie",
+      "note": "Cielesna organizacja percepcji staje się centralnym wątkiem analizy doświadczenia.",
+      "work_ids": [
+        "W077",
+        "W081"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P045",
+      "target": "P076",
+      "kind": "redefinicja",
+      "note": "Transcendentalność ma odmienną funkcję w krytyce poznania i analizie konstytucji sensu.",
+      "work_ids": [
+        "W045",
+        "W077"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P041",
+      "target": "P045",
+      "kind": "przekształcenie",
+      "note": "Problem związku koniecznego zostaje ujęty przez warunki obiektywnego doświadczenia.",
+      "work_ids": [
+        "W042",
+        "W045"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P045",
+      "target": "P048",
+      "kind": "krytyka",
+      "note": "Rozdzielenia i granice krytyki zostają poddane immanentnemu badaniu rozwoju pojęć.",
+      "work_ids": [
+        "W045",
+        "W049",
+        "W050"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P058",
+      "target": "P061",
+      "kind": "odmienna strategia",
+      "note": "Sens i odniesienie oraz kwantyfikacyjna analiza deskrypcji dają różne narzędzia.",
+      "work_ids": [
+        "W062",
+        "W063"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P063",
+      "target": "P073",
+      "kind": "podobieństwo problemowe",
+      "note": "Praktyczne użycia języka oraz czynności mowy pozwalają przekroczyć sam model opisu.",
+      "work_ids": [
+        "W066",
+        "W070"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P106",
+      "target": "P107",
+      "kind": "krytyka",
+      "note": "Spór o zasady dystrybucji i historyczne uprawnienia do transferów.",
+      "work_ids": [
+        "W091",
+        "W092"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P076",
+      "target": "P092",
+      "kind": "krytyka",
+      "note": "Projekt lektury pyta o warunki obecności, sensu i powtarzalności, nie tylko o chwilową intuicję.",
+      "work_ids": [
+        "W077",
+        "W088",
+        "W089"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P129",
+      "target": "P092",
+      "kind": "podobieństwo problemowe",
+      "note": "Krytyki samoistności i samowystarczalnej obecności można porównywać bez utożsamiania ich celów.",
+      "work_ids": [
+        "W114",
+        "W088"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P121",
+      "target": "P124",
+      "kind": "przeciwieństwo",
+      "note": "Relacyjne kształcenie i szczególne zobowiązania spotykają wyzwanie troski inkluzywnej.",
+      "work_ids": [
+        "W106",
+        "W109"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    },
+    {
+      "source": "P121",
+      "target": "P010",
+      "kind": "podobieństwo problemowe",
+      "note": "Kształcenie charakteru i trafność praktyki nie ustanawiają wspólnej definicji cnoty.",
+      "work_ids": [
+        "W106",
+        "W012"
+      ],
+      "basis": "Porównanie redakcyjne na podstawie wskazanych tekstów; nie domniemanie tożsamości systemów."
+    }
+  ],
+  "featured_lesson": {
+    "id": "substance",
+    "title": "Pojęcie substancji od Arystotelesa do Leibniza",
+    "subtitle": "Historia metafizyki · Ontologia · Analiza porównawcza",
+    "level": "Advanced",
+    "minutes": 65,
+    "concept_id": "C165",
+    "author_ids": [
+      "P010",
+      "P034",
+      "P036",
+      "P039"
+    ],
+    "work_ids": [
+      "W008",
+      "W009",
+      "W033",
+      "W034",
+      "W035",
+      "W039",
+      "W040"
+    ],
+    "main_question": "Co istnieje w sposób podstawowy, a co istnieje jedynie dzięki czemuś innemu?",
+    "markdown_url": "lessons/substancja.md",
+    "questions": [
+      {
+        "id": "q1",
+        "question": "Dlaczego u Kartezjusza tylko Bóg jest substancją w sensie ścisłym, skoro umysł i ciało również nazywa substancjami?",
+        "hint": "Oddziel niezależność absolutną od samodzielności substancji stworzonych. Zajrzyj do Zasad I §§51–54.",
+        "answer": "Bóg nie potrzebuje innego bytu do istnienia. Stworzone substancje potrzebują podtrzymującej mocy Boga, ale nie są jedynie modyfikacjami innych stworzonych substancji. Termin nie jest więc stosowany w jednym niezmiennym sensie. Rozdzielenie atrybutów myślenia i rozciągłości nie usuwa tej zależności.",
+        "criteria": [
+          "Rozróżniam niezależność absolutną i względną.",
+          "Wyjaśniam zależność substancji stworzonych od Boga.",
+          "Nie twierdzę, że istnieją tylko dwie indywidualne substancje.",
+          "Odnoszę rozumowanie do Zasad I §51."
+        ],
+        "work_ids": [
+          "W034"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Czy z samego stwierdzenia „substancja jest niezależna” wynika, że istnieje tylko jedna substancja? Odtwórz brakujące przesłanki Spinozy.",
+        "hint": "Definicja nie zastępuje twierdzeń o odrębności atrybutów i koniecznym istnieniu substancji absolutnie nieskończonej.",
+        "answer": "Nie. Potrzebna jest m.in. teza, że dwie substancje nie dzielą tego samego atrybutu, oraz argument koniecznego istnienia substancji absolutnie nieskończonej. Dopiero w powiązaniu z definicjami atrybutu i Boga uzasadnia to wykluczenie drugiej substancji. Rekonstrukcja powinna wskazać zależność od wcześniejszych dowodów.",
+        "criteria": [
+          "Nie wyprowadzam monizmu z jednego słowa.",
+          "Wskazuję tezę o atrybutach dwóch substancji.",
+          "Uwzględniam istnienie substancji absolutnie nieskończonej.",
+          "Rozróżniam rekonstrukcję i pełny dowód tekstu."
+        ],
+        "work_ids": [
+          "W035"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "Dlaczego monada nie jest materialnym atomem i dlaczego percepcja monady nie oznacza automatycznie świadomego myślenia?",
+        "hint": "Zestaw prostotę z rozciągłością; następnie odróżnij percepcję i apercepcję.",
+        "answer": "Materialny atom rozważany jako coś rozciągłego ma strukturę przestrzenną; monada jest prosta, bez części, a więc nie stanowi najmniejszej przestrzennej bryłki. Percepcja to stan ujmujący wielość w jedności, natomiast apercepcja wprowadza wymiar świadomości. Zdolności ludzkiej samowiedzy nie przysługują w tym samym sensie każdej monadzie.",
+        "criteria": [
+          "Łączę prostotę z brakiem części.",
+          "Nie traktuję monady jako małej kulki materii.",
+          "Rozróżniam percepcję i apercepcję.",
+          "Wyjaśniam rolę wewnętrznej aktywności."
+        ],
+        "work_ids": [
+          "W040"
+        ]
+      },
+      {
+        "id": "q4",
+        "question": "Czy czterej filozofowie odpowiadają na dokładnie to samo pytanie? Porównaj kryteria substancjalności i wskaż granicę porównania.",
+        "hint": "Użyj kryterium predykacyjnego, ontologicznego, pojęciowego i mereologicznego; nie sprowadzaj odpowiedzi do liczb substancji.",
+        "answer": "Wspólne pytanie orientacyjne dotyczy podstawowości, ale jego konstrukcja się zmienia. Arystoteles bada podmiotowość i istotę, Kartezjusz niezależność istnienia, Spinoza niezależność ontologiczną i pojęciową, a Leibniz prostą aktywną jedność. Porównanie jest rekonstrukcją z wybranym wspólnym mianownikiem, a nie dowodem, że autorzy podzielają jedną definicję.",
+        "criteria": [
+          "Wskazuję wspólne pytanie orientacyjne.",
+          "Odróżniam przynajmniej trzy kryteria.",
+          "Nie redukuję stanowisk do liczby substancji.",
+          "Wyjaśniam, czego analogia nie rozstrzyga."
+        ],
+        "work_ids": [
+          "W008",
+          "W009",
+          "W034",
+          "W035",
+          "W040"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "name": "Predykacyjne",
+        "question": "Czy coś jest podmiotem własności, a nie tylko własnością czegoś?",
+        "authors": {
+          "P010": "centralne w Kategoriach",
+          "P034": "zachowane tło substancji i atrybutu",
+          "P036": "wymaga rozróżnienia substancji i modusów",
+          "P039": "łączy się z pojęciem zupełnym jednostki"
+        }
+      },
+      {
+        "name": "Ontologiczne",
+        "question": "Czy coś może istnieć niezależnie od innych bytów?",
+        "authors": {
+          "P010": "pierwszeństwo wobec przypadłości",
+          "P034": "absolutnie Bóg; stworzenia zależne",
+          "P036": "niezależność w sobie",
+          "P039": "substancjalna jedność zależna od Boga"
+        }
+      },
+      {
+        "name": "Pojęciowe",
+        "question": "Czy pojęcie rzeczy wymaga pojęcia czegoś innego?",
+        "authors": {
+          "P010": "istota i definicja rzeczy",
+          "P034": "rozróżnialność myślenia i rozciągłości",
+          "P036": "pojmowanie przez siebie",
+          "P039": "pojęcie zupełne jednostki"
+        }
+      },
+      {
+        "name": "Mereologiczne",
+        "question": "Czy coś stanowi rzeczywistą, niepodzielną jedność?",
+        "authors": {
+          "P010": "jedność formy i złożenia",
+          "P034": "nierozciągły umysł a ciało",
+          "P036": "substancja nie składa się z odrębnych substancji",
+          "P039": "prostota monady, brak części"
+        }
+      }
+    ],
+    "comparison": [
+      [
+        "Podstawowy sens",
+        "Pierwotny byt, istota i forma",
+        "Niezależność absolutna lub względna",
+        "To, co jest w sobie i pojmowane przez siebie",
+        "Prosta, aktywna jedność"
+      ],
+      [
+        "Wielość",
+        "Wiele jednostek; problem pierwszeństwa formy",
+        "Bóg i wielość stworzonych substancji",
+        "Jedna substancja, wielość modi",
+        "Wielość prostych substancji; Bóg nie jest jednym z ich agregatów"
+      ],
+      [
+        "Ciało",
+        "Złożenie materii i formy",
+        "Substancja rozciągła",
+        "Skończony sposób wyrażania atrybutu rozciągłości",
+        "Złożenia i zjawiska wymagające ugruntowania; interpretacje statusu ciał są sporne"
+      ],
+      [
+        "Zmiana",
+        "Możność i akt; podmiot zmiany",
+        "Ruch materii i akty myślenia",
+        "Konieczność natury i zależności modusów",
+        "Wewnętrzna aktywność: percepcja i dążność"
+      ],
+      [
+        "Trudność",
+        "Co jest substancją pierwszą w różnych analizach?",
+        "Jak odrębny umysł i ciało oddziałują?",
+        "Jak jedność wyjaśnia różnorodność i wolność?",
+        "Jak monady są zgodne bez wzajemnego transferu stanów?"
+      ]
+    ]
+  }
+}

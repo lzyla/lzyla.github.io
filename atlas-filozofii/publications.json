@@ -1,0 +1,49 @@
+{
+  "version": "0.4",
+  "items": [
+    {
+      "number": "I",
+      "title": "Kanon, metodologia i program",
+      "stem": "Atlas_Filozofii_Tom_I_Kanon_i_Program",
+      "pdf_pages": 78,
+      "word_count": 19255,
+      "pdf_bytes": 342194,
+      "epub_bytes": 81280,
+      "epub_link_errors": [],
+      "version": "0.4"
+    },
+    {
+      "number": "II",
+      "title": "Rozwinięte artykuły pojęciowe",
+      "stem": "Atlas_Filozofii_Tom_II_Hasla_Problemowe",
+      "pdf_pages": 55,
+      "word_count": 10502,
+      "pdf_bytes": 265925,
+      "epub_bytes": 78505,
+      "epub_link_errors": [],
+      "version": "0.4"
+    },
+    {
+      "number": "III",
+      "title": "Rejestry, glosy i argumenty",
+      "stem": "Atlas_Filozofii_Tom_III_Rejestry_i_Argumenty",
+      "pdf_pages": 118,
+      "word_count": 26683,
+      "pdf_bytes": 367051,
+      "epub_bytes": 117710,
+      "epub_link_errors": [],
+      "version": "0.4"
+    },
+    {
+      "number": "IV",
+      "title": "64 lekcje i warsztaty",
+      "stem": "Atlas_Filozofii_Tom_IV_Kurs_Akademicki",
+      "pdf_pages": 338,
+      "word_count": 96603,
+      "pdf_bytes": 1321326,
+      "epub_bytes": 463124,
+      "epub_link_errors": [],
+      "version": "0.4"
+    }
+  ]
+}

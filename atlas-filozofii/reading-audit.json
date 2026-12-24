@@ -1,0 +1,4223 @@
+{
+  "updated_on": "2026-10-26",
+  "method": "locator_checked=true oznacza wyłącznie częściową kontrolę lokalizatora w jawnie opisanym zakresie checked_scope. Żadnej karty nie uznano za pełną kolację. primary_opened dotyczy otwarcia tekstu pierwotnego, nie samej metryki lub abstraktu. Odczyt spisu treści nie oznacza kolacji treści ani zgodności stron z innym przekładem. Daty dotyczą wskazanej edycji/nośnika; nie muszą być datami pierwodruku. Nie tworzono niewidzianych stron, DOI ani ISBN.",
+  "records": [
+    {
+      "work_id": "W001",
+      "edition": {
+        "title": "Apology",
+        "editor": null,
+        "translator": "Benjamin Jowett",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Plato/apology.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano tytuł, tłumacza oraz otwarcie obrony. Tekst MIT nie podaje numeracji Stephanusa; granic 17a–42a nie skolacjonowano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W001-A"
+      ],
+      "caveats": [
+        "Odczyt wyciągu nie potwierdza wszystkich numerów z karty."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Całość, 17a–42a."
+    },
+    {
+      "work_id": "W002",
+      "edition": {
+        "title": "Euthyphro",
+        "editor": null,
+        "translator": "Benjamin Jowett",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Plato/euthyfro.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano tytuł, tłumacza i rozmowę wstępną. Bez numeracji Stephanusa; zakresu 2a–16a nie skolacjonowano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W002-A"
+      ],
+      "caveats": [
+        "Odczyt wyciągu nie potwierdza wszystkich numerów z karty."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Całość, 2a–16a."
+    },
+    {
+      "work_id": "W003",
+      "edition": {
+        "title": "Meno",
+        "editor": null,
+        "translator": "Benjamin Jowett",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Plato/meno.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano początek dialogu i dane przekładu. Brak konkordancji 70a–100c oraz szczegółowych wyborów 80d–86c, 97a–98b.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W003-A"
+      ],
+      "caveats": [
+        "Odczyt wyciągu nie potwierdza wszystkich numerów z karty."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Całość, 70a–100c; szczególnie 80d–86c i 97a–98b."
+    },
+    {
+      "work_id": "W004",
+      "edition": {
+        "title": "Phaedo",
+        "editor": null,
+        "translator": "Benjamin Jowett",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Plato/phaedo.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano początek narracji i dane przekładu; źródło bez numeracji Stephanusa nie pozwala potwierdzić granic 64a–84b i 95e–107b.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W004-A"
+      ],
+      "caveats": [
+        "Odczyt wyciągu nie potwierdza wszystkich numerów z karty."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "64a–84b i 95e–107b."
+    },
+    {
+      "work_id": "W005",
+      "edition": {
+        "title": "The Republic",
+        "editor": null,
+        "translator": "Benjamin Jowett",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Plato/republic.8.vii.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano spis dziesięciu ksiąg i początek VII z opisem jaskini. Nie skolacjonowano numerów Stephanusa ani pozostałych fragmentów.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W005-A"
+      ],
+      "caveats": [
+        "Odczyt wyciągu nie potwierdza wszystkich numerów z karty."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Ks. I–II; IV 427d–445e; V 473c–480a; VI 504a–511e; VII 514a–521b; X 595a–608b."
+    },
+    {
+      "work_id": "W006",
+      "edition": {
+        "title": "Theaetetus",
+        "editor": null,
+        "translator": "Benjamin Jowett",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Plato/theatu.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano ramę narracyjną i dane tłumacza; nie potwierdzono zakresów 151d–187a i 201c–210d.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W006-A"
+      ],
+      "caveats": [
+        "Odczyt wyciągu nie potwierdza wszystkich numerów z karty."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "151d–187a i 201c–210d."
+    },
+    {
+      "work_id": "W007",
+      "edition": {
+        "title": "Parmenides",
+        "editor": null,
+        "translator": "Benjamin Jowett",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Plato/parmenides.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano scenę i początek rozmowy o wielości. Wersja bez numeracji Stephanusa; nie skolacjonowano 126a–135d ani 137c–142a.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W007-A"
+      ],
+      "caveats": [
+        "Odczyt wyciągu nie potwierdza wszystkich numerów z karty."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "126a–135d; ćwiczenie zaawansowane: 137c–142a."
+    },
+    {
+      "work_id": "W008",
+      "edition": {
+        "title": "Categories",
+        "editor": null,
+        "translator": "E. M. Edghill",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Aristotle/categories.1.1.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano rozdz. 4–5, w tym definicję substancji pierwotnej i wtórnej. Brak numeracji Bekkera w odczytanej wersji; nie sprawdzono 1a1–4b19 i rozdz. 7–8.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W008-A"
+      ],
+      "caveats": [
+        "Odczyt wyciągu nie potwierdza wszystkich numerów z karty."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Rozdz. 1–5, 1a1–4b19; następnie rozdz. 7–8."
+    },
+    {
+      "work_id": "W009",
+      "edition": {
+        "title": "Metaphysics",
+        "editor": null,
+        "translator": "W. D. Ross",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Aristotle/metaphysics.4.iv.html"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono IV.3: badanie aksjomatów i zasadę niesprzeczności. Pozostałe wskazania IV.4, VII, IX i XII pozostają poza odczytanym wyciągiem.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W009-A"
+      ],
+      "caveats": [
+        "Sprawdzono wyłącznie zakres opisany w checked_scope, nie pełną kartę."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Ks. IV rozdz. 3–4; ks. VII rozdz. 1–6 i 10–17; ks. IX rozdz. 1–8; ks. XII rozdz. 6–9."
+    },
+    {
+      "work_id": "W010",
+      "edition": {
+        "title": "Physics",
+        "editor": null,
+        "translator": "R. P. Hardie; R. K. Gaye",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Aristotle/physics.2.ii.html"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono księgę II i rozdz. 9 o konieczności hipotetycznej oraz zakończenie II.8 o celowości; nie potwierdzono pozostałych granic ksiąg III–IV.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W010-A"
+      ],
+      "caveats": [
+        "Sprawdzono wyłącznie zakres opisany w checked_scope, nie pełną kartę."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Ks. II rozdz. 1–3 i 7–9; ks. III rozdz. 1; ks. IV rozdz. 10–14."
+    },
+    {
+      "work_id": "W011",
+      "edition": {
+        "title": "On the Soul",
+        "editor": null,
+        "translator": "J. A. Smith",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Aristotle/soul.2.ii.html"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono II.5 o wrażeniu zmysłowym, możności i aktualności. Nie sprawdzono wszystkich rozdz. II.1–4 ani III.3–5.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W011-A"
+      ],
+      "caveats": [
+        "Sprawdzono wyłącznie zakres opisany w checked_scope, nie pełną kartę."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Ks. II rozdz. 1–5; ks. III rozdz. 3–5."
+    },
+    {
+      "work_id": "W012",
+      "edition": {
+        "title": "Nicomachean Ethics",
+        "editor": null,
+        "translator": "W. D. Ross",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Aristotle/nicomachaen.6.vi.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono spis ksiąg i dostępność księgi VI. Nie potwierdzono wszystkich numerów rozdziałów ani nie skolacjonowano całego wskazanego wyboru.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W012-A"
+      ],
+      "caveats": [
+        "Odczyt wyciągu nie potwierdza wszystkich numerów z karty."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Ks. I rozdz. 1–10; II rozdz. 1–9; III rozdz. 1–5; VI; X rozdz. 6–9."
+    },
+    {
+      "work_id": "W013",
+      "edition": {
+        "title": "Politics",
+        "editor": null,
+        "translator": "Benjamin Jowett",
+        "publisher": "Internet Classics Archive / MIT",
+        "year": null,
+        "url": "https://classics.mit.edu/Aristotle/politics.3.three.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono spis ośmiu ksiąg i dostępność księgi III; nie skolacjonowano wszystkich rozdziałów I.1–7, III.1–13 i VII.1–3.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W013-A"
+      ],
+      "caveats": [
+        "Odczyt wyciągu nie potwierdza wszystkich numerów z karty."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Ks. I rozdz. 1–7; III rozdz. 1–13; krytycznie: VII rozdz. 1–3."
+    },
+    {
+      "work_id": "W014",
+      "edition": {
+        "title": "Outlines of Scepticism (2nd ed.)",
+        "editor": null,
+        "translator": "Julia Annas; Jonathan Barnes",
+        "publisher": "Cambridge University Press",
+        "year": null,
+        "url": "https://www.cambridge.org/bi/academic/subjects/philosophy/philosophy-texts/sextus-empiricus-outlines-scepticism-2nd-edition?format=PB"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Zidentyfikowano akademickie wydanie przekładu w indeksie; otwarcie strony wydawcy zakończyło się 403. Nie odczytano I.1–30, I.164–177 ani II.1–12.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W014-A",
+        "SRC-AUDIT-W014-B"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Ks. I §§1–30 i 164–177; ks. II §§1–12."
+    },
+    {
+      "work_id": "W015",
+      "edition": {
+        "title": "Ennead VI.6–9",
+        "editor": null,
+        "translator": "A. H. Armstrong",
+        "publisher": "Harvard University Press",
+        "year": 1988,
+        "url": "https://www.hup.harvard.edu/books/9780674995154"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono dane tomu obejmującego VI.9. Strona bez odczytywalnej treści; nie sprawdzono tytułów i zakresów I.6 oraz V.1 ani samego tekstu VI.9.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W015-A"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "I.6 O pięknie; V.1 O trzech podstawowych hipostazach; VI.9 O dobru lub Jednym: całość tych traktatów."
+    },
+    {
+      "work_id": "W016",
+      "edition": {
+        "title": "The Confessions of Saint Augustine",
+        "editor": null,
+        "translator": "E. B. Pusey",
+        "publisher": "Project Gutenberg",
+        "year": null,
+        "url": "https://www.gutenberg.org/files/3296/3296-h/3296-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano dane przekładu, początek tekstu i spis trzynastu ksiąg. Wersja HTML nie ma w odczytanym wyciągu numeracji rozdziałów; nie potwierdzono X.8–27 ani XI.14–31.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W016-A"
+      ],
+      "caveats": [
+        "Nie jest to pełna kolacja całej lektury z aparatem krytycznym."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Ks. VII; X rozdz. 8–27; XI rozdz. 14–31."
+    },
+    {
+      "work_id": "W017",
+      "edition": {
+        "title": "The Consolation of Philosophy",
+        "editor": null,
+        "translator": "H. R. James",
+        "publisher": "Elliot Stock; wersja cyfrowa Project Gutenberg",
+        "year": 1897,
+        "url": "https://www.gutenberg.org/files/14328/14328-h/14328-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono dane wydania i istnienie ksiąg III oraz V w spisie treści; odczytano otwarcie V.I o przypadku i streszczenie V o wolnej woli i przedwiedzy. Nie przeprowadzono pełnej kolacji obu ksiąg.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W017-A"
+      ],
+      "caveats": [
+        "Nie jest to pełna kolacja całej lektury z aparatem krytycznym."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Ks. III i V: całość."
+    },
+    {
+      "work_id": "W018",
+      "edition": {
+        "title": "Proslogium",
+        "editor": null,
+        "translator": "S. N. Deane",
+        "publisher": "The Open Court Publishing Company; reedycja Fordham",
+        "year": "1903; przedruk 1926",
+        "url": "https://sourcebooks.fordham.edu/basis/anselm-proslogium.asp"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano rozdz. II i XV oraz spis rozdz. II–V i XIV–XV. Nie sprawdzono całej dodatkowej polemiki Gaunilona.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W018-A"
+      ],
+      "caveats": [
+        "Nie jest to pełna kolacja całej lektury z aparatem krytycznym."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Rozdz. 2–5 i 14–15; dodatkowo odpowiedź Gaunilona w wydaniu zawierającym polemikę."
+    },
+    {
+      "work_id": "W019",
+      "edition": {
+        "title": "Five Texts on the Mediaeval Problem of Universals",
+        "editor": "Paul Vincent Spade",
+        "translator": "Paul Vincent Spade",
+        "publisher": "Hackett",
+        "year": 1994,
+        "url": "https://hackettpublishing.com/philosophy/renaissance-philosophy/five-texts-on-the-mediaeval-problem-of-universals"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono antologię i obecność fragmentu Glosses on Porphyry w katalogu biblioteki USI. Tekstu glosy nie odczytano; nie wyznaczono stron.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W019-A",
+        "SRC-AUDIT-W019-B"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Glosa do początkowych pytań Porfiriusza o uniwersalia; dokładne strony wymagają wybrania wydania."
+    },
+    {
+      "work_id": "W020",
+      "edition": {
+        "title": "Al-Farabi on the Perfect State",
+        "editor": "Richard Walzer",
+        "translator": "Richard Walzer",
+        "publisher": "Clarendon Press",
+        "year": 1985,
+        "url": "https://isamveri.org/pdfdkm/13/DKM130589.pdf"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Indeks skanu ISAM potwierdza tytuł, redakcję/przekład Richarda Walzera i wydanie 1985. Otwarty PDF nie udostępnił warstwy tekstowej; nie uznano go za odczyt całego dzieła.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W020-A"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Całość; do późniejszego wydzielenia fragmentów po wyborze przekładu."
+    },
+    {
+      "work_id": "W021",
+      "edition": {
+        "title": "The Metaphysics of The Healing",
+        "editor": null,
+        "translator": "Michael E. Marmura",
+        "publisher": "Brigham Young University Press; dystrybucja University of Chicago Press",
+        "year": 2005,
+        "url": "https://press.uchicago.edu/ucp/books/book/distributed/M/bo3622795.html"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano bibliografię i spis treści wydawcy: księga I ma osiem rozdziałów, VIII siedem. Zgodność struktury wyboru potwierdzona; nie odczytano tekstu tych rozdziałów.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W021-A"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Ks. I rozdz. 1–8; ks. VIII rozdz. 1–7."
+    },
+    {
+      "work_id": "W022",
+      "edition": {
+        "title": "The Incoherence of the Philosophers (2nd ed.)",
+        "editor": null,
+        "translator": "Michael E. Marmura",
+        "publisher": "Brigham Young University Press; dystrybucja University of Chicago Press",
+        "year": 2000,
+        "url": "https://press.uchicago.edu/ucp/books/book/distributed/I/bo3624354.html"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Spis treści wydawcy potwierdza dyskusję 1 o wieczności świata i 17 o przyczynowości oraz cudach. Samych dyskusji nie odczytano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W022-A"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Dyskusje 1 i 17: całość."
+    },
+    {
+      "work_id": "W023",
+      "edition": {
+        "title": "Decisive Treatise and Epistle Dedicatory",
+        "editor": null,
+        "translator": "Charles E. Butterworth",
+        "publisher": "Brigham Young University Press",
+        "year": 2001,
+        "url": "https://iberian-connections.yale.edu/wp-content/uploads/2019/08/Averroes-DecisiveTreatise.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano nagłówek i początkowe paragrafy przekładu Butterwortha w repozytorium Yale oraz bibliografię wydawcy. Nie potwierdzono kompletności odczytanego PDF względem wydania książkowego.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W023-A"
+      ],
+      "caveats": [
+        "Nie jest to pełna kolacja całej lektury z aparatem krytycznym."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Całość; porównać zasady wykładni z wybranym stanowiskiem Majmonidesa."
+    },
+    {
+      "work_id": "W024",
+      "edition": {
+        "title": "The Guide of the Perplexed, Volume 1",
+        "editor": null,
+        "translator": "Shlomo Pines",
+        "publisher": "University of Chicago Press",
+        "year": 1963,
+        "url": "https://press.uchicago.edu/ucp/books/book/chicago/G/bo28227947.html"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono wydanie Pinesa tomu I i spis ogólny Part I. Nie odczytano I.50–60 ani części II; tom I sam nie obejmuje całego wyboru.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W024-A"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cz. I rozdz. 50–60; cz. II rozdz. 13–25."
+    },
+    {
+      "work_id": "W025",
+      "edition": {
+        "title": "De ente et essentia",
+        "editor": "L. Baur; poprawki J. Koch; rewizja elektroniczna Enrique Alarcón",
+        "translator": null,
+        "publisher": "Corpus Thomisticum",
+        "year": 1933,
+        "url": "https://www.corpusthomisticum.org/oee.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano łaciński tekst początkowych rozróżnień bytu i istoty. Nie wykonano kolacji całego traktatu ani przekładu polskiego.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W025-A"
+      ],
+      "caveats": [
+        "Nie jest to pełna kolacja całej lektury z aparatem krytycznym."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Całość; numeracja rozdziałów różni się między wydaniami."
+    },
+    {
+      "work_id": "W026",
+      "edition": {
+        "title": "Summa Theologiae, Second and Revised Edition",
+        "editor": null,
+        "translator": "Fathers of the English Dominican Province",
+        "publisher": "New Advent (edycja internetowa)",
+        "year": 1920,
+        "url": "https://www.newadvent.org/summa/1002.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono I, q.2, a.1–3 oraz otwarcie I–II, q.90 (istota prawa). Nie odczytano q.3 ani I–II, q.91–94.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W026-A",
+        "SRC-AUDIT-W026-B"
+      ],
+      "caveats": [
+        "Kontrola częściowa; nie wszystkie kwestie z karty odczytano."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "I, q. 2, a. 1–3; I, q. 3, a. 1–8; I–II, q. 90–94: całe kwestie."
+    },
+    {
+      "work_id": "W027",
+      "edition": {
+        "title": "The Mind’s Road to God",
+        "editor": null,
+        "translator": "George Boas",
+        "publisher": "Library of Liberal Arts",
+        "year": 1953,
+        "url": "https://web.sbu.edu/Friedsam/filib/people/bonaventure.htm"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Bibliografia St. Bonaventure University potwierdza przekład George’a Boasa, tytuł i rok. Nie odczytano tekstu ani wszystkich siedmiu rozdziałów.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W027-A"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. I–VII: całość."
+    },
+    {
+      "work_id": "W028",
+      "edition": {
+        "title": "Five Texts on the Mediaeval Problem of Universals: Six Questions on Individuation",
+        "editor": "Paul Vincent Spade",
+        "translator": "Paul Vincent Spade",
+        "publisher": "Hackett",
+        "year": 1994,
+        "url": "https://library.usi.edu/record/172824?ln=en"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Katalog biblioteki potwierdza Six Questions on Individuation w antologii Spade’a; indeks Google Books podaje Ordinatio II, d. 3, part 1, qq. 1–6. Tekstu pytań nie odczytano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W028-A",
+        "SRC-AUDIT-W028-B"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "II, d. 3, pars 1, qq. 1–6; lokalizację porównać z aparatem wybranej edycji."
+    },
+    {
+      "work_id": "W029",
+      "edition": {
+        "title": "Ockham’s Theory of Terms: Part I of the Summa Logicae",
+        "editor": null,
+        "translator": "Michael J. Loux",
+        "publisher": "University of Notre Dame Press",
+        "year": 1974,
+        "url": "https://www.logicmuseum.com/x/index.php?title=Authors/Ockham/Summa_Logicae"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano opis edycji krytycznej i bibliografię przekładu części I. Nie odczytano w tym audycie rozdz. 1–17 ani 63–77.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W029-A"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cz. I rozdz. 1–17 i 63–77."
+    },
+    {
+      "work_id": "W030",
+      "edition": {
+        "title": "Meister Eckhart: The Essential Sermons, Commentaries, Treatises, and Defense",
+        "editor": null,
+        "translator": "Edmund Colledge; Bernard McGinn",
+        "publisher": "Paulist Press / katalog Google Books",
+        "year": "1981",
+        "url": "https://books.google.com/books/about/Meister_Eckhart_the_Essential_Sermons_Co.html?id=YAYxzu8zqK8C"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano metrykę przekładu Colledge’a i McGinna (Paulist Press, 1981) oraz spis, który umieszcza On Detachment na s.283, przed Notes na s.293. Potwierdzono obecność utworu; nie odczytano traktatu ani dyskusji jego atrybucji.",
+      "reading_selection_proposed": "On Detachment w przekładzie Colledge’a i McGinna (1981), od s.283; granice końca tekstu i aparat atrybucji należy sprawdzić w egzemplarzu. Spis wskazuje początek przypisów na s.293.",
+      "source_ids": [
+        "SRC-AUDIT-W030-A",
+        "SRC-AUDIT-W030-B"
+      ],
+      "caveats": [
+        "Brak odczytu wskazanych fragmentów tekstu pierwotnego."
+      ],
+      "status": "bibliografia_czesciowo_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cały traktat Von Abgeschiedenheit; odnotować spór o atrybucję w użytym wydaniu."
+    },
+    {
+      "work_id": "W031",
+      "edition": {
+        "title": "Leviathan, Parts 1–2",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/hobbes1651part1.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono tekst I.13 (stan naturalny ludzi) i II.21 (wolność poddanych) oraz spisy I.13–16 i II.17–21. Nie odczytano całych dziewięciu rozdziałów.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W031-A",
+        "SRC-AUDIT-W031-B"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Cz. I rozdz. 13–16; cz. II rozdz. 17–21."
+    },
+    {
+      "work_id": "W032",
+      "edition": {
+        "title": "Discourse on the Method",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/descartes1637.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono spis sześciu części oraz tekst części IV o odrzuceniu świadectwa zmysłów i zawodnych rozumowań. Nie odczytano całych I–IV.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W032-A"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Cz. I–IV: całość."
+    },
+    {
+      "work_id": "W033",
+      "edition": {
+        "title": "Meditations on First Philosophy",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/descartes1641.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono spis medytacji I–VI i partie Medytacji VI o jedności umysłu i ciała oraz treściach zmysłowych. Nie skolacjonowano całego dzieła.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W033-A"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Medytacje I–VI; szczególnie I, II i VI."
+    },
+    {
+      "work_id": "W034",
+      "edition": {
+        "title": "Principles of Philosophy, Part 1",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja na podstawie przekładu Johna Cottinghama)",
+        "publisher": "Early Modern Texts",
+        "year": "2017 (copyright pliku); ostatnia poprawka tekstu 2012",
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/descartes1644part1.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono cz. I: nagłówek §1 i końcowy §76; zakres §§51–65 wymaga osobnego odczytu. PDF jawnie informuje o modernizacji i pominięciach.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W034-A"
+      ],
+      "caveats": [
+        "Sprawdzono wyłącznie zakres opisany w checked_scope, nie pełną kartę."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Cz. I §§1–76; rdzeń metafizyczny: §§51–65."
+    },
+    {
+      "work_id": "W035",
+      "edition": {
+        "title": "Ethics",
+        "editor": null,
+        "translator": "R. H. M. Elwes",
+        "publisher": "Project Gutenberg",
+        "year": null,
+        "url": "https://www.gutenberg.org/cache/epub/3800/pg3800-images.html"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano metrykę przekładu i twierdzenie I.36 wraz z następującym Appendix. Istnienie końca zakresu I.1–36 potwierdzone; nie sprawdzono wszystkich wskazań II–IV.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W035-A"
+      ],
+      "caveats": [
+        "Nie przeprowadzono kolacji całej karty lektury."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Cz. I: definicje, aksjomaty i tw. 1–36; II tw. 7 i 13; III tw. 6–9; IV przedmowa."
+    },
+    {
+      "work_id": "W036",
+      "edition": {
+        "title": "An Essay Concerning Human Understanding, Books II and IV",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/locke1690book2.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono II.xxvii (Identity and diversity), początek §1, i spis IV.i–iv. Nie odczytano pełnego wyboru II.1,8,23,27 i IV.1–4.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W036-A",
+        "SRC-AUDIT-W036-B"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Ks. II rozdz. 1, 8, 23, 27; ks. IV rozdz. 1–4."
+    },
+    {
+      "work_id": "W037",
+      "edition": {
+        "title": "Second Treatise of Government",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/locke1689a.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono rozdz. XIX o rozwiązaniu rządu, początek §211, oraz spis pozostałych rozdziałów. Nie skolacjonowano całej lektury II, V, VII–IX i XIX.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W037-A"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Rozdz. II, V, VII–IX i XIX."
+    },
+    {
+      "work_id": "W038",
+      "edition": {
+        "title": "The Principles of Human Knowledge",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/berkeley1710.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono w tekście Introduction §25 i oddzielne rozpoczęcie głównego tekstu od §1. Nie sprawdzono całego zakresu do §33.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W038-A"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Wstęp §§1–25; cz. I §§1–33."
+    },
+    {
+      "work_id": "W039",
+      "edition": {
+        "title": "Discourse on Metaphysics",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/leibniz1686d.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono autorską numerację 37 sekcji i §32 w tekście oraz zestawieniu streszczeń. Nie odczytano wszystkich wskazanych §§1–16 i 26–31.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W039-A"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "§§1–16 i 26–32."
+    },
+    {
+      "work_id": "W040",
+      "edition": {
+        "title": "The Principles of Philosophy, known as Monadology",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/leibniz1714b.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano §1 o monadzie prostej oraz końcowy §90; zakres całego traktatu 1–90 potwierdzony w tym pliku. Nie kolacjonowano wszystkich pośrednich numerów.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W040-A"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "§§1–90: całość; szczególnie 1–18, 31–38 i 56–62."
+    },
+    {
+      "work_id": "W041",
+      "edition": {
+        "title": "Treatise of Human Nature, Books I and III",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/hume1739book1.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono I.iv.6 (Personal identity), początek sekcji, oraz spis III.i.1–2. Nie odczytano wszystkich sekcji I.1.1–7 i I.3.1–16.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W041-A",
+        "SRC-AUDIT-W041-B"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "I.1.1–7; I.3.1–16; I.4.6; III.1.1–2."
+    },
+    {
+      "work_id": "W042",
+      "edition": {
+        "title": "Enquiry Concerning Human Understanding",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/hume1748.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono spis sekcji II–IV i tekst sekcji XII The sceptical philosophy. Nie odczytano całego wyboru II–IV, VII–VIII i XII.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W042-A"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Sekcje II–IV, VII–VIII i XII."
+    },
+    {
+      "work_id": "W043",
+      "edition": {
+        "title": "The Social Contract",
+        "editor": null,
+        "translator": "Jonathan Bennett (modernizacja)",
+        "publisher": "Early Modern Texts",
+        "year": 2017,
+        "url": "https://www.earlymoderntexts.com/assets/pdfs/rousseau1762.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono II.4 The limits of the sovereign power, początek rozdziału, i spis księgi I. Nie skolacjonowano całych I.1–8 ani II.1–4.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W043-A"
+      ],
+      "caveats": [
+        "Tekst jest modernizacją Jonathana Bennetta i zawiera jawne pominięcia; nie zastępuje pełnego przekładu krytycznego."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Ks. I rozdz. 1–8; ks. II rozdz. 1–4."
+    },
+    {
+      "work_id": "W044",
+      "edition": {
+        "title": "A Vindication of the Rights of Woman",
+        "editor": null,
+        "translator": null,
+        "publisher": "Project Gutenberg",
+        "year": null,
+        "url": "https://www.gutenberg.org/ebooks/3420"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Indeks oficjalnego katalogu potwierdza tytuł, autorkę i numer ebooka. Bez odczytu tekstu; próba otwarcia starszego pliku HTML nie powiodła się.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W044-A"
+      ],
+      "caveats": [
+        "Nie potwierdzono rozdz. II–IV i IX."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. II–IV i IX."
+    },
+    {
+      "work_id": "W045",
+      "edition": {
+        "title": "The Critique of Pure Reason",
+        "editor": null,
+        "translator": "J. M. D. Meiklejohn",
+        "publisher": "Project Gutenberg",
+        "year": null,
+        "url": "https://www.gutenberg.org/files/4280/4280-h/4280-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano metrykę, spis wstępów, Estetyki transcendentalnej i rozdziałów. Nie odtworzono konkordancji paginacji A/B wskazanej na karcie.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W045-A"
+      ],
+      "caveats": [
+        "Nie przeprowadzono kolacji całej karty lektury."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Wstęp; Estetyka transcendentalna A19/B33–A49/B73; dedukcja B §§15–27; A235/B294–A260/B315."
+    },
+    {
+      "work_id": "W046",
+      "edition": {
+        "title": "Fundamental Principles of the Metaphysic of Morals",
+        "editor": null,
+        "translator": "Thomas Kingsmill Abbott",
+        "publisher": "Project Gutenberg",
+        "year": null,
+        "url": "https://www.gutenberg.org/files/5682/5682-h/5682-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano metrykę i spis trzech sekcji oraz podsekcji o autonomii i wolności. Nie potwierdzono paginacji Akademie 4:421–429 ani 4:446–463.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W046-A"
+      ],
+      "caveats": [
+        "Nie przeprowadzono kolacji całej karty lektury."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Rozdz. I–III; szczególnie Ak. 4:421–429 i 4:446–463."
+    },
+    {
+      "work_id": "W047",
+      "edition": {
+        "title": "The Critique of Practical Reason",
+        "editor": null,
+        "translator": null,
+        "publisher": "Project Gutenberg",
+        "year": null,
+        "url": "https://www.gutenberg.org/files/5683/5683-h/5683-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Otworzono tekst i metrykę cyfrową; nie potwierdzono w tej wersji relacji numeracji §§1–8 do stron Ak. 5:19–57.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W047-A"
+      ],
+      "caveats": [
+        "Nie przeprowadzono kolacji całej karty lektury."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Cz. I, ks. I, rozdz. I: §§1–8; Ak. 5:19–57."
+    },
+    {
+      "work_id": "W048",
+      "edition": {
+        "title": "Kant’s Critique of Judgement, Second Edition Revised",
+        "editor": null,
+        "translator": "J. H. Bernard",
+        "publisher": "Macmillan",
+        "year": 1914,
+        "url": "https://www.gutenberg.org/files/48433/48433-h/48433-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano kartę tytułową i §50 o związku smaku z geniuszem. Zakończenie zakresu §§43–50 potwierdzone; pozostałych paragrafów nie skolacjonowano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W048-A"
+      ],
+      "caveats": [
+        "Kontrola wyłącznie w zakresie checked_scope."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "§§1–22, 23–29 i 43–50."
+    },
+    {
+      "work_id": "W049",
+      "edition": {
+        "title": "The Phenomenology of Spirit",
+        "editor": "Terry Pinkard",
+        "translator": "Terry Pinkard",
+        "publisher": "Cambridge University Press",
+        "year": "2018",
+        "url": "https://assets.cambridge.org/97805218/55792/frontmatter/9780521855792_frontmatter.pdf"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano kartę tytułową, metrykę wydania Pinkarda2018 i spis: Preface s.3, Introduction s.49, Self-Consciousness s.102. Nie odczytano w tym materiale tekstu IV A i nie skolacjonowano §§178–196.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W049-A",
+        "SRC-AUDIT-W049-B"
+      ],
+      "caveats": [
+        "Brak bezpośredniej kolacji wskazanych fragmentów."
+      ],
+      "status": "bibliografia_czesciowo_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Przedmowa i Wstęp; rozdz. IV A, szczególnie §§178–196 według standardowej numeracji akapitów."
+    },
+    {
+      "work_id": "W050",
+      "edition": {
+        "title": "Science of Logic, Volume One, Book One (edycja internetowa)",
+        "editor": null,
+        "translator": null,
+        "publisher": "Marxists Internet Archive",
+        "year": null,
+        "url": "https://www.marxists.org/reference/archive/hegel/works/hl/hlbeing.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono Volume One / Book One / Section One / Chapter 1 Being oraz początek A Being. Odczytano §132 o czystym bycie; bez pełnej kolacji rozdziału o bycie, niczym i stawaniu się.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W050-A"
+      ],
+      "caveats": [
+        "Kontrola wyłącznie w zakresie checked_scope."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Nauka o bycie, dział I, rozdz. I: byt, nic i stawanie się."
+    },
+    {
+      "work_id": "W051",
+      "edition": {
+        "title": "Elements of the Philosophy of Right",
+        "editor": "Allen W. Wood",
+        "translator": "H. B. Nisbet",
+        "publisher": "Cambridge University Press",
+        "year": "1991",
+        "url": "https://assets.cambridge.org/97805213/48881/copyright/9780521348881_copyright_info.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono metrykę wydania Nisbet/Wood1991. Dodatkowo odczytano w wyciągu Columbia fragment o własności, m.in. §§59–62, spoza przyjętego tu zakresu lektury. Nie skolacjonowano zalecanych §§1–33 ani142–157.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W051-A",
+        "SRC-AUDIT-W051-B",
+        "SRC-AUDIT-W051-C"
+      ],
+      "caveats": [
+        "Odczytany fragment o własności nie zastępuje kontroli zalecanych §§1–33 i142–157."
+      ],
+      "status": "bibliografia_czesciowo_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "§§1–33 i 142–157."
+    },
+    {
+      "work_id": "W052",
+      "edition": {
+        "title": "The World as Will and Idea, Vol. I, Seventh Edition",
+        "editor": null,
+        "translator": "R. B. Haldane; J. Kemp",
+        "publisher": "Kegan Paul, Trench, Trübner & Co.",
+        "year": 1909,
+        "url": "https://www.gutenberg.org/cache/epub/38427/pg38427-images.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano kartę tytułową i spis czterech ksiąg. Nie skolacjonowano podziału §§1–16 oraz 17–29.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W052-A"
+      ],
+      "caveats": [
+        "Kontrola wyłącznie w zakresie checked_scope."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "T. I: ks. I §§1–16 i ks. II §§17–29."
+    },
+    {
+      "work_id": "W053",
+      "edition": {
+        "title": "Kierkegaard’s Writings, VI: Fear and Trembling/Repetition",
+        "editor": null,
+        "translator": "Howard V. Hong; Edna H. Hong",
+        "publisher": "Princeton University Press",
+        "year": 1983,
+        "url": "https://www.jstor.org/stable/j.ctt24hrjx"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano oficjalną metrykę udostępnianego przez JSTOR wydania i opis pseudonimów. Serwis wyświetla brak dostępu instytucjonalnego; Problematów I–III nie odczytano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W053-A"
+      ],
+      "caveats": [
+        "Brak bezpośredniej kolacji wskazanych fragmentów."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Problemata I–III; zachować odrębność głosu pseudonimowego autora Johannes de silentio."
+    },
+    {
+      "work_id": "W054",
+      "edition": {
+        "title": "Economic and Philosophic Manuscripts of 1844",
+        "editor": null,
+        "translator": "Martin Milligan",
+        "publisher": "Progress Publishers",
+        "year": 1959,
+        "url": "https://www.marxists.org/archive/marx/works/1844/manuscripts/preface.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Metryka i spis potwierdzają Estranged Labour w First Manuscript i Private Property and Communism w Third Manuscript. Odczytano przedmowę, nie obydwa wybrane fragmenty.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W054-A"
+      ],
+      "caveats": [
+        "Kontrola wyłącznie w zakresie checked_scope."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Pierwszy rękopis: Praca wyobcowana; trzeci rękopis: Własność prywatna i komunizm."
+    },
+    {
+      "work_id": "W055",
+      "edition": {
+        "title": "Capital: Critique of Political Economy, Volume 1",
+        "editor": null,
+        "translator": "Paul Reitter",
+        "publisher": "Princeton University Press",
+        "year": 2024,
+        "url": "https://repository.londonmet.ac.uk/10716/"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Bibliografia recenzji w repozytorium London Metropolitan University potwierdza wydanie Princeton 2024 i przekład Paula Reittera. Dwie próby otwarcia dawnego tekstu Marxists Internet Archive zakończyły się timeoutem; rozdz.1 §§1–4 nie odczytano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W055-A"
+      ],
+      "caveats": [
+        "Bibliografia recenzji nie zastępuje odczytu książki; nie zatwierdzono podziału lektury względem tego przekładu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "T. I, rozdz. 1, §§1–4; porównywać podział przekładów, szczególnie fetyszyzm towarowy."
+    },
+    {
+      "work_id": "W056",
+      "edition": {
+        "title": "On Liberty",
+        "editor": null,
+        "translator": null,
+        "publisher": "The Walter Scott Publishing Co.",
+        "year": null,
+        "url": "https://www.gutenberg.org/files/34901/34901-h/34901-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano metrykę, spis I–IV oraz początek IV o granicach władzy społeczeństwa nad jednostką. Nie skolacjonowano pełnego tekstu wszystkich czterech rozdziałów.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W056-A"
+      ],
+      "caveats": [
+        "Kontrola wyłącznie w zakresie checked_scope."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Rozdz. I–IV."
+    },
+    {
+      "work_id": "W057",
+      "edition": {
+        "title": "Utilitarianism, Seventh Edition",
+        "editor": null,
+        "translator": null,
+        "publisher": "Longmans, Green, and Co.",
+        "year": 1879,
+        "url": "https://www.gutenberg.org/files/11224/11224-h/11224-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Karta tytułowa i spis potwierdzają pięć rozdziałów I–V. Odczytano początek I; nie skolacjonowano całości dzieła.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W057-A"
+      ],
+      "caveats": [
+        "Kontrola wyłącznie w zakresie checked_scope."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Rozdz. I–V: całość."
+    },
+    {
+      "work_id": "W058",
+      "edition": {
+        "title": "The Genealogy of Morals",
+        "editor": "Oscar Levy",
+        "translator": "Horace B. Samuel",
+        "publisher": "T. N. Foulis",
+        "year": 1913,
+        "url": "https://www.gutenberg.org/files/52319/52319-h/52319-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano metrykę tomu, spis Przedmowy i trzech rozpraw oraz III.28 o ideale ascetycznym. Nie skolacjonowano wszystkich granic I.1–17 i II.1–25.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W058-A"
+      ],
+      "caveats": [
+        "Kontrola wyłącznie w zakresie checked_scope."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Przedmowa; rozprawa I §§1–17; II §§1–25; III §§1–28."
+    },
+    {
+      "work_id": "W059",
+      "edition": {
+        "title": "How to Make Our Ideas Clear",
+        "editor": null,
+        "translator": null,
+        "publisher": "Popular Science Monthly; reedycja Peirce.org",
+        "year": 1878,
+        "url": "https://www.peirce.org/writings/p119.html"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano metrykę: Popular Science Monthly 12, January 1878, s.286–302, i początek artykułu o jasności idei. Nie porównano pełnego tekstu ze skanem pierwodruku.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W059-A"
+      ],
+      "caveats": [
+        "Kontrola wyłącznie w zakresie checked_scope."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Cały artykuł How to Make Our Ideas Clear."
+    },
+    {
+      "work_id": "W060",
+      "edition": {
+        "title": "Pragmatism: A New Name for Some Old Ways of Thinking",
+        "editor": null,
+        "translator": null,
+        "publisher": "Project Gutenberg",
+        "year": null,
+        "url": "https://www.gutenberg.org/files/5116/5116-h/5116-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Spis potwierdza Lecture II What Pragmatism Means i Lecture VI Pragmatism’s Conception of Truth; odczytano początek VI. Nie skolacjonowano całych obu wykładów.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W060-A"
+      ],
+      "caveats": [
+        "Kontrola wyłącznie w zakresie checked_scope."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Wykłady II i VI."
+    },
+    {
+      "work_id": "W061",
+      "edition": {
+        "title": "Begriffsschrift, eine der arithmetischen nachgebildete Formelsprache des reinen Denkens",
+        "editor": null,
+        "translator": null,
+        "publisher": "Louis Nebert",
+        "year": 1879,
+        "url": "https://gdz.sub.uni-goettingen.de/id/PPN538957069"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Indeks biblioteki SUB Göttingen potwierdza oryginalne wydanie i spis trzech części, w tym I Erklärung der Bezeichnungen. Po otwarciu serwis nie udostępnił tekstu skanu; nie sprawdzono §§1–12.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W061-A"
+      ],
+      "caveats": [
+        "Brak bezpośredniej kolacji wskazanych fragmentów."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cz. I §§1–12; ćwiczenie: odtworzyć różnicę funkcji i argumentu w użytej notacji."
+    },
+    {
+      "work_id": "W062",
+      "edition": {
+        "title": "Über Sinn und Bedeutung",
+        "editor": null,
+        "translator": null,
+        "publisher": "Zeitschrift für Philosophie und philosophische Kritik",
+        "year": 1892,
+        "url": "https://www.fregesociety.org/media/archive/FregeSB/Frege1892-SB.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano niemiecki pierwodruk w skanie Frege Society: partie o Sinn i Bedeutung oraz nazwach bez odniesienia. Nie kolacjonowano całości artykułu ani konkretnego polskiego przekładu.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W062-A"
+      ],
+      "caveats": [
+        "Nie jest to kolacja całej lektury."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Cały artykuł Über Sinn und Bedeutung; sprawdzić konwencję przekładu Bedeutung jako odniesienia."
+    },
+    {
+      "work_id": "W063",
+      "edition": {
+        "title": "On Denoting",
+        "editor": null,
+        "translator": null,
+        "publisher": "Mind / Oxford University Press",
+        "year": 1905,
+        "url": "https://academic.oup.com/mind/article-abstract/XIV/4/479/964157"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Indeks wydawcy potwierdza Mind XIV(4), 1905, s.479–493. Otwarcie skierowało do niedostępnego pliku CDN; artykułu nie odczytano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W063-A"
+      ],
+      "caveats": [
+        "Brak bezpośredniej kolacji wskazanych fragmentów."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cały artykuł On Denoting."
+    },
+    {
+      "work_id": "W064",
+      "edition": {
+        "title": "The Problems of Philosophy",
+        "editor": null,
+        "translator": null,
+        "publisher": "Project Gutenberg",
+        "year": null,
+        "url": "https://www.gutenberg.org/files/5827/5827-h/5827-h.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano metrykę, Przedmowę i spis rozdz. I–V oraz IX–X, obejmujących powszechniki. Nie skolacjonowano tekstu wszystkich wybranych rozdziałów.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W064-A"
+      ],
+      "caveats": [
+        "Kontrola wyłącznie w zakresie checked_scope."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Rozdz. 1–5 i 9–10."
+    },
+    {
+      "work_id": "W065",
+      "edition": {
+        "title": "Tractatus Logico-Philosophicus, Side-by-Side-by-Side Edition",
+        "editor": "Kevin C. Klement",
+        "translator": "C. K. Ogden / F. P. Ramsey; D. F. Pears / B. F. McGuinness",
+        "publisher": "Kevin C. Klement / University of Massachusetts Amherst",
+        "year": null,
+        "url": "https://people.umass.edu/klement/tlp/"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano tabelaryczny niemiecki tekst i dwa przekłady Klementa; potwierdzono tezę 2.225 i wskazanie 4.1212 w indeksie. Nie skolacjonowano każdej tezy od 1 do 7 ani wszystkich granic 2.1–2.225 i 4.01–4.1212.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W065-A",
+        "SRC-AUDIT-W065-B"
+      ],
+      "caveats": [
+        "Brak bezpośredniej kolacji wskazanych fragmentów."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Całość, tezy 1–7 wraz z podtezami; szczególnie 2.1–2.225 i 4.01–4.1212."
+    },
+    {
+      "work_id": "W066",
+      "edition": {
+        "title": "Philosophical Investigations, 4th edition",
+        "editor": "P. M. S. Hacker; Joachim Schulte",
+        "translator": null,
+        "publisher": "Wiley-Blackwell",
+        "year": 2009,
+        "url": "https://www.wiley-vch.de/en/areas-interest/humanities-social-sciences/philosophical-investigations-978-1-4051-5929-6"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono wydanie 4, redakcję Hackera i Schultego oraz rozdzielenie Part I od Philosophy of Psychology — A Fragment. Tekstu §§1–88, 138–242 i 243–315 nie odczytano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W066-A"
+      ],
+      "caveats": [
+        "Brak bezpośredniej kolacji wskazanych fragmentów."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cz. I §§1–88, 138–242 i 243–315."
+    },
+    {
+      "work_id": "W067",
+      "edition": {
+        "title": "Überwindung der Metaphysik durch logische Analyse der Sprache",
+        "editor": null,
+        "translator": null,
+        "publisher": "Erkenntnis / Springer",
+        "year": 1931,
+        "url": "https://link.springer.com/article/10.1007/BF02028153"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Oficjalna metryka: Erkenntnis 2, s.219–241, 1931. Treść za zaporą subskrypcyjną; nie odczytano pełnego artykułu.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W067-A"
+      ],
+      "caveats": [
+        "Bibliografia nie potwierdza odczytu ani dokładnego zakresu tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cały artykuł Überwindung der Metaphysik durch logische Analyse der Sprache."
+    },
+    {
+      "work_id": "W068",
+      "edition": {
+        "title": "The Concept of Truth in Formalized Languages, w: Logic, Semantics, Metamathematics",
+        "editor": null,
+        "translator": null,
+        "publisher": "Clarendon Press",
+        "year": 1956,
+        "url": "https://cir.nii.ac.jp/crid/1570291226257559808"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Katalog CiNii potwierdza angielski tekst w tomie z 1956, s.152–278. Nie odczytano tekstu ani nie porównano go z polskim pierwodrukiem; ta bibliografia nie jest kontrolą wybranego polskiego wydania.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W068-A"
+      ],
+      "caveats": [
+        "Bibliografia nie potwierdza odczytu ani dokładnego zakresu tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cały traktat; rdzeń: warunek merytorycznej trafności i definicja spełniania, według wybranego wydania."
+    },
+    {
+      "work_id": "W069",
+      "edition": {
+        "title": "Two Dogmas of Empiricism",
+        "editor": null,
+        "translator": null,
+        "publisher": "The Philosophical Review",
+        "year": 1951,
+        "url": "https://sites.ualberta.ca/~francisp/NewPhil448/QuineTwoDogmas51.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano skan pierwodruku: początek sekcji I i sekcji VI Empiricism Without the Dogmas. Potwierdzono numerację I–VI; nie skolacjonowano wszystkich pośrednich granic.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W069-A"
+      ],
+      "caveats": [
+        "Nie jest to kolacja całej lektury."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Sekcje 1–6: całość."
+    },
+    {
+      "work_id": "W070",
+      "edition": {
+        "title": "How To Do Things With Words, 2nd edition",
+        "editor": "J. O. Urmson; Marina Sbisà",
+        "translator": null,
+        "publisher": "Oxford University Press",
+        "year": 1975,
+        "url": "https://academic.oup.com/book/5162"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Metryka wydawcy potwierdza wydanie 1975; spis w indeksie Google Books zawiera wykłady I–XII. Nie odczytano samych wykładów; dokładna kolacja wyboru I–V i VIII–XII pozostaje niewykonana.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W070-A"
+      ],
+      "caveats": [
+        "Bibliografia nie potwierdza odczytu ani dokładnego zakresu tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Wykłady I–V i VIII–XII."
+    },
+    {
+      "work_id": "W071",
+      "edition": {
+        "title": "Studies in the Way of Words",
+        "editor": null,
+        "translator": null,
+        "publisher": "Harvard University Press",
+        "year": 1989,
+        "url": "https://archive.org/details/studiesinwayofwo00gric"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono bibliografię zbioru Grice’a w katalogu i istnienie publikacji w Harvard University Press. Nie odczytano Logic and Conversation ani nie potwierdzono zakresu artykułu w wydaniu.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W071-A"
+      ],
+      "caveats": [
+        "Bibliografia nie potwierdza odczytu ani dokładnego zakresu tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cały artykuł Logic and Conversation."
+    },
+    {
+      "work_id": "W072",
+      "edition": {
+        "title": "Naming and Necessity",
+        "editor": null,
+        "translator": null,
+        "publisher": "Harvard University Press",
+        "year": 1980,
+        "url": "https://archive.org/stream/kripke-1980-naming-and-necessity/Kripke%201980%20Naming%20and%20Necessity_djvu.txt"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano partie przedmowy dotyczące semantic referent i speaker’s reference. Nie skolacjonowano pełnego podziału trzech wykładów; tekst jest OCR, nie krytycznym przekładem.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W072-A"
+      ],
+      "caveats": [
+        "Nie jest to kolacja całej lektury."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Wykłady I–III; przedmowa do wydania książkowego jako uzupełnienie."
+    },
+    {
+      "work_id": "W073",
+      "edition": {
+        "title": "The meaning of ‘meaning’, w: Philosophical Papers",
+        "editor": null,
+        "translator": null,
+        "publisher": "Cambridge University Press",
+        "year": 1975,
+        "url": "https://www.cambridge.org/core/books/philosophical-papers/meaning-of-meaning/70E9A869125AC53E1E6B3AAEB70DDDE6"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Odczytano wyciąg z początku rozdziału oraz metrykę wydawcy: rozdz.12, s.215–271, 1975. Nie odczytano całego artykułu.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W073-A"
+      ],
+      "caveats": [
+        "Nie jest to kolacja całej lektury."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Cały artykuł The Meaning of Meaning."
+    },
+    {
+      "work_id": "W074",
+      "edition": {
+        "title": "Mental Events, w: Essays on Actions and Events",
+        "editor": null,
+        "translator": null,
+        "publisher": "Oxford University Press",
+        "year": 2001,
+        "url": "https://academic.oup.com/book/3354/chapter-abstract/144438526"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono wydanie zbioru 2001 i rozdz.11 Mental Events, s.207–228. Strona odsyłała do niedostępnego CDN; nie odczytano pełnego eseju ani pierwodruku 1970.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W074-A"
+      ],
+      "caveats": [
+        "Bibliografia nie potwierdza odczytu ani dokładnego zakresu tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cały artykuł Mental Events."
+    },
+    {
+      "work_id": "W075",
+      "edition": {
+        "title": "Empiricism and the Philosophy of Mind",
+        "editor": null,
+        "translator": null,
+        "publisher": "Harvard University Press",
+        "year": null,
+        "url": "https://www.hup.harvard.edu/books/9780674251557"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono odrębne wydanie eseju Sellarsa przez Harvard University Press. Otwarta strona nie udostępniła tekstu; krytyki danej bezpośredniej nie odczytano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W075-A"
+      ],
+      "caveats": [
+        "Bibliografia nie potwierdza odczytu ani dokładnego zakresu tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cały esej Empiricism and the Philosophy of Mind; zwłaszcza krytyka bezpośredniej danej."
+    },
+    {
+      "work_id": "W076",
+      "edition": {
+        "title": "Logical Investigations, Volume 2",
+        "editor": "Dermot Moran",
+        "translator": "J. N. Findlay",
+        "publisher": "Routledge",
+        "year": 2001,
+        "url": "https://www.routledge.com/Logical-Investigations-Volume-2/Husserl-Moran/p/book/9780415241908"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono angielskie wydanie tomu II, z nowym wprowadzeniem Dermota Morana. Nie odczytano Badania V §§1–21 ani nie porównano układu z tomami polskiego przekładu.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W076-A",
+        "SRC-AUDIT-W076-B"
+      ],
+      "caveats": [
+        "Bibliografia nie potwierdza odczytu ani dokładnego zakresu tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "T. II, Badanie V §§1–21."
+    },
+    {
+      "work_id": "W077",
+      "edition": {
+        "title": "Ideas for a Pure Phenomenology and Phenomenological Philosophy, First Book",
+        "editor": null,
+        "translator": "Daniel O. Dahlstrom",
+        "publisher": "Hackett",
+        "year": 2014,
+        "url": "https://hackettpublishing.com/philosophy/phenomenology/ideas-for-a-pure-phenomenology-and-phenomenological-philosophy"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Indeks wydawcy potwierdza przekład Dahlstroma z marca 2014. Otwarcie zakończyło się 403; nie odczytano §§27–33 i 84–90.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W077-A"
+      ],
+      "caveats": [
+        "Bibliografia nie potwierdza odczytu ani dokładnego zakresu tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "§§27–33 i 84–90."
+    },
+    {
+      "work_id": "W078",
+      "edition": {
+        "title": "Being and Time: A Revised Edition of the Stambaugh Translation",
+        "editor": null,
+        "translator": "Joan Stambaugh",
+        "publisher": "SUNY Press",
+        "year": 2010,
+        "url": "https://books.google.com/books/about/Being_and_Time.html?id=ksQlnwEACAAJ"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Katalog wydania potwierdza tytuł poprawionej wersji przekładu Stambaugh, SUNY Press, 2010. Nie odczytano §§1–8, 12–18, 25–27 i 45–53.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W078-A"
+      ],
+      "caveats": [
+        "Bibliografia nie potwierdza odczytu ani dokładnego zakresu tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "§§1–8, 12–18, 25–27 i 45–53."
+    },
+    {
+      "work_id": "W079",
+      "edition": {
+        "title": "Being and Nothingness: An Essay in Phenomenological Ontology",
+        "editor": null,
+        "translator": "Sarah Richmond",
+        "publisher": "Routledge",
+        "year": 2018,
+        "url": "https://www.routledge.com/Being-and-Nothingness-An-Essay-in-Phenomenological-Ontology/Sartre/p/book/9780367461409"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono przekład Sarah Richmond; rok 2018 potwierdza bibliografia recenzji JSTOR. Otwarcie strony wydawcy: 403. Nie odczytano części I, rozdz.II.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W079-A",
+        "SRC-AUDIT-W079-B"
+      ],
+      "caveats": [
+        "Bibliografia nie potwierdza odczytu ani dokładnego zakresu tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cz. I, rozdz. II: Zła wiara; całość rozdziału."
+    },
+    {
+      "work_id": "W080",
+      "edition": {
+        "title": "The Second Sex",
+        "editor": null,
+        "translator": "Constance Borde; Sheila Malovany-Chevallier",
+        "publisher": "Vintage",
+        "year": 2011,
+        "url": "https://www.penguinrandomhouse.com/books/10379/the-second-sex-by-simone-de-beauvoir-newly-translated-by-constance-borde-and-sheila-malovany/"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono wydanie i tłumaczki w metryce wydawcy. Nie odczytano wstępu do tomu I ani zakończenia tomu II.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W080-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Wstęp do t. I oraz zakończenie t. II; porównać terminologię przekładów."
+    },
+    {
+      "work_id": "W081",
+      "edition": {
+        "title": "Phenomenology of Perception",
+        "editor": null,
+        "translator": "Donald A. Landes",
+        "publisher": "Routledge",
+        "year": null,
+        "url": "https://www.taylorfrancis.com/books/mono/10.4324/9780203720714/phenomenology-perception-maurice-merleau-ponty-donald-landes-taylor-carman-claude-lefort"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono tytuł i nazwisko tłumacza w rekordzie wydawcy. Otwarcie: 403. Nie odczytano Przedmowy i I.III ani nie ustalono daty konkretnego nośnika wydania.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W081-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Przedmowa; cz. I, rozdz. III o przestrzenności własnego ciała i motoryczności."
+    },
+    {
+      "work_id": "W082",
+      "edition": {
+        "title": "Truth and Method",
+        "editor": null,
+        "translator": "Joel Weinsheimer; Donald G. Marshall (rewizja przekładu)",
+        "publisher": "Bloomsbury",
+        "year": 2013,
+        "url": "https://openlibrary.org/books/OL31126417M/Truth_and_method"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Katalog potwierdza wydanie paperback 2013 i rewizję przekładu. Nie odczytano części II; obecne zalecenie całości pozostaje niewystarczająco zawężone.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W082-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cz. II: całość; w późniejszym planie zawęzić według konkretnego przekładu."
+    },
+    {
+      "work_id": "W083",
+      "edition": {
+        "title": "The Human Condition, Second Edition Enlarged",
+        "editor": null,
+        "translator": null,
+        "publisher": "University of Chicago Press",
+        "year": 2018,
+        "url": "https://press.uchicago.edu/ucp/books/book/chicago/H/bo29137972"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono wydanie 2018, wprowadzenie Margaret Canovan i przedmowę Danielle Allen. Nie odczytano rozdz. I i V.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W083-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. I i V."
+    },
+    {
+      "work_id": "W084",
+      "edition": {
+        "title": "The Work of Art in the Age of Its Technological Reproducibility, Second Version",
+        "editor": "Michael W. Jennings; Brigid Doherty; Thomas Y. Levin",
+        "translator": "Edmund Jephcott; Harry Zohn",
+        "publisher": "The Belknap Press of Harvard University Press",
+        "year": 2008,
+        "url": "https://arl.human.cornell.edu/linked%20docs/Benjamin_Work_of_Art_in_the_Age_of_Its_Technological_Reproducibility_Second_Version.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono etykietę SECOND VERSION, początek eseju, notę przekładu Jephcott/Zohn i kartę tytułową tomu pod redakcją Jenningsa, Doherty i Levina. Nie wykonano kolacji wszystkich sekcji.",
+      "reading_selection_proposed": "Druga wersja eseju (Second Version), w: The Work of Art in the Age of Its Technological Reproducibility, and Other Writings on Media, red. M. W. Jennings, B. Doherty, T. Y. Levin, Harvard University Press 2008, przekład E. Jephcott i H. Zohn: całość tej wersji. Nie mieszać z numeracją wersji trzeciej.",
+      "source_ids": [
+        "SRC-AUDIT-W084-A"
+      ],
+      "caveats": [
+        "Sprawdzony zakres jest ograniczony do opisanego wyciągu."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Cały esej w jednej wskazanej przez wydawcę wersji; nie mieszać numeracji wersji niemieckich i francuskiej."
+    },
+    {
+      "work_id": "W085",
+      "edition": {
+        "title": "Dialectic of Enlightenment",
+        "editor": "Gunzelin Schmid Noerr",
+        "translator": "Edmund Jephcott",
+        "publisher": "Stanford University Press",
+        "year": null,
+        "url": "https://www.sup.org/books/theory-and-philosophy/dialectic-enlightenment"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono akademickie wydanie z przekładem Jephcotta i redakcją Gunzelina Schmida Noerra. Samego tekstu dwóch wybranych esejów nie odczytano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W085-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Pojęcie oświecenia oraz Przemysł kulturalny: oświecenie jako masowe oszustwo."
+    },
+    {
+      "work_id": "W086",
+      "edition": {
+        "title": "The Theory of Communicative Action, Volume 1: Reason and the Rationalization of Society",
+        "editor": null,
+        "translator": null,
+        "publisher": "Beacon Press",
+        "year": null,
+        "url": "https://archive.org/details/theoryofcommunic01habe"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano metrykę katalogową i rozróżnienie tomów 1 i 2. Nie odczytano rozdz. I tomu 1 ani nie skolacjonowano konkretnej wersji przekładu.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W086-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "T. I, rozdz. I: wprowadzenie do problematyki racjonalności."
+    },
+    {
+      "work_id": "W087",
+      "edition": {
+        "title": "Discipline and Punish: The Birth of the Prison",
+        "editor": null,
+        "translator": null,
+        "publisher": "Internet Archive (rekord wydania)",
+        "year": null,
+        "url": "https://archive.org/details/disciplinepunish0000fouc_j5k6"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Katalogowy spis treści potwierdza Part Three: Discipline, rozdział 3 Panopticism. Nie odczytano tekstu rozdziału; roku i tłumacza tej kopii nie przeniesiono bez kontroli metryki.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W087-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cz. III, rozdz. 3: Panoptyzm."
+    },
+    {
+      "work_id": "W088",
+      "edition": {
+        "title": "Of Grammatology, Fortieth Anniversary Edition",
+        "editor": null,
+        "translator": "Gayatri Chakravorty Spivak",
+        "publisher": "Johns Hopkins University Press",
+        "year": 2016,
+        "url": "https://www.press.jhu.edu/books/title/11199/grammatology"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono edycję 2016 i rewizję przekładu Spivak. Nie odczytano wskazanych rozdziałów ani nie potwierdzono dokładnych granic fragmentu o niebezpiecznym suplemencie.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W088-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cz. I, rozdz. 1; cz. II, rozdz. 2, część o niebezpiecznym suplemencie; ustalić podział wybranego przekładu."
+    },
+    {
+      "work_id": "W089",
+      "edition": {
+        "title": "Margins of Philosophy",
+        "editor": null,
+        "translator": "Alan Bass",
+        "publisher": "University of Chicago Press",
+        "year": 1982,
+        "url": "https://press.uchicago.edu/ucp/books/book/chicago/M/bo24847024.html"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Spis wydawcy potwierdza esej Différance w tomie Margins of Philosophy. Dane przekładu i rok 1982 potwierdzone; samego eseju nie odczytano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W089-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cały esej w Marges de la philosophie / Marginesach filozofii."
+    },
+    {
+      "work_id": "W090",
+      "edition": {
+        "title": "Totality and Infinity: An Essay on Exteriority",
+        "editor": null,
+        "translator": "Alphonso Lingis",
+        "publisher": "Duquesne University Press / WorldCat",
+        "year": "1969",
+        "url": "https://search.worldcat.org/en/title/110093"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano rekord bibliograficzny: Lingis, Duquesne University Press, 1969. Nie odczytano The Same and the Other i nie potwierdzono jego granic w tym egzemplarzu.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W090-A",
+        "SRC-AUDIT-W090-B"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_czesciowo_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Dział I: Toż-Samy i Inny, całość według podziału przekładu."
+    },
+    {
+      "work_id": "W091",
+      "edition": {
+        "title": "A Theory of Justice, Revised Edition",
+        "editor": null,
+        "translator": null,
+        "publisher": "The Belknap Press of Harvard University Press",
+        "year": 1999,
+        "url": "https://www.production.hup.harvard.edu/file/feeds/PDF/9780674042582_sample.pdf"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Indeks próbki wydawcy potwierdza Revised Edition i copyright 1971/1999. Otwarta strona nie udostępniła tekstu PDF; nie skolacjonowano §§1–4, 11–17, 20–26.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W091-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Wydanie zmienione: §§1–4, 11–17 i 20–26; porównania ze stronami 1971 wymagają konkordancji."
+    },
+    {
+      "work_id": "W092",
+      "edition": {
+        "title": "Anarchy, State, and Utopia",
+        "editor": null,
+        "translator": null,
+        "publisher": "Basic Books",
+        "year": 1974,
+        "url": "https://www.bard.edu/library/pdfs/archives/2023/06/Nozick-AnarchyStateAndUtopia.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": false,
+      "checked_scope": "Otworzono dziewięciostronicowy wyciąg zawierający wstęp i podziękowania. Nie zawiera on odczytanej teorii uprawnień z II.7.I; nie zatwierdzono lokalizatora na tej podstawie.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W092-A"
+      ],
+      "caveats": [
+        "Sprawdzony zakres jest ograniczony do opisanego wyciągu."
+      ],
+      "status": "tekst_otwarty_bez_kolacji_lokalizatora",
+      "original_reading_selection": "Cz. II, rozdz. 7, sekcja I: teoria uprawnień."
+    },
+    {
+      "work_id": "W093",
+      "edition": {
+        "title": "Reasons and Persons",
+        "editor": null,
+        "translator": null,
+        "publisher": "Oxford University Press",
+        "year": 1986,
+        "url": "https://academic.oup.com/book/12484"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano metrykę katalogową OUP tego wydania (23 stycznia 1986), abstrakt i spis części III rozpoczynającej się od rozdz.10. Nie odczytano rozdz.10–19; nie zamieniano daty tego wydania na rok pierwodruku 1984.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W093-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cz. III rozdz. 10–15; cz. IV rozdz. 16–19."
+    },
+    {
+      "work_id": "W094",
+      "edition": {
+        "title": "Natural Goodness",
+        "editor": null,
+        "translator": null,
+        "publisher": "Oxford University Press",
+        "year": 2001,
+        "url": "https://academic.oup.com/book/10657"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano bibliografię i opis rozdz.1–4 w abstrakcie wydawcy, w tym rozdz.4 o racjonalności praktycznej. Tekstu rozdziałów nie odczytano.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W094-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. 1–4."
+    },
+    {
+      "work_id": "W095",
+      "edition": {
+        "title": "Intention, 2nd edition",
+        "editor": null,
+        "translator": null,
+        "publisher": "Harvard University Press",
+        "year": 2000,
+        "url": "https://openlibrary.org/books/OL6792447M/Intention"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono metrykę drugiego wydania Harvard 2000. Nie odczytano §§1–32; nie przeniesiono paginacji z innej edycji.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W095-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "§§1–32."
+    },
+    {
+      "work_id": "W096",
+      "edition": {
+        "title": "Ethics and the Limits of Philosophy",
+        "editor": null,
+        "translator": null,
+        "publisher": "Routledge",
+        "year": null,
+        "url": "https://www.routledge.com/Ethics-and-the-Limits-of-Philosophy/Williams/p/book/9780415399845"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono tytuł wydania w Routledge. Nie odczytano rozdz.1, 6 i 9 ani nie przypisano daty konkretnego wznowienia bez odczytu metryki.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W096-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. 1, 6 i 9."
+    },
+    {
+      "work_id": "W097",
+      "edition": {
+        "title": "Epistemic Injustice: Power and the Ethics of Knowing",
+        "editor": null,
+        "translator": null,
+        "publisher": "Oxford University Press",
+        "year": 2007,
+        "url": "https://academic.oup.com/book/32817"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano metrykę i spis wydawcy potwierdzający rozdz.7 Hermeneutical Injustice. Nie odczytano tekstu rozdz.1 i 7.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W097-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. 1 i 7."
+    },
+    {
+      "work_id": "W098",
+      "edition": {
+        "title": "Is Justified True Belief Knowledge?",
+        "editor": null,
+        "translator": null,
+        "publisher": "Analysis",
+        "year": 1963,
+        "url": "https://courses.physics.illinois.edu/phys419/sp2019/Gettier.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono metrykę Analysis 23(6), June 1963, s.121–123, oraz Case I (praca i dziesięć monet) i Case II (Ford i Brown w Barcelonie). Plik zawiera dodatkową stronę metadanych JSTOR, która nie jest stroną artykułu.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W098-A"
+      ],
+      "caveats": [
+        "Sprawdzony zakres jest ograniczony do opisanego wyciągu."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Cały artykuł, Analysis 23(6), s. 121–123."
+    },
+    {
+      "work_id": "W099",
+      "edition": {
+        "title": "What Is It Like to Be a Bat?",
+        "editor": null,
+        "translator": null,
+        "publisher": "The Philosophical Review",
+        "year": 1974,
+        "url": "https://philosophy.uconn.edu/wp-content/uploads/sites/365/2020/03/Nagel-What-is-it-like-to-be-a-bat.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono metrykę The Philosophical Review 83(4), October 1974, s.435–450, początkową stronę 435 i końcową 450. Odczytano wyciąg o echolokacji i obcym punkcie widzenia; nie wykonano kolacji całego argumentu.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W099-A"
+      ],
+      "caveats": [
+        "Sprawdzony zakres jest ograniczony do opisanego wyciągu."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Cały artykuł, The Philosophical Review 83(4), s. 435–450."
+    },
+    {
+      "work_id": "W100",
+      "edition": {
+        "title": "Minds, Brains, and Programs",
+        "editor": null,
+        "translator": null,
+        "publisher": "Behavioral and Brain Sciences / Cambridge University Press",
+        "year": 1980,
+        "url": "https://home.csulb.edu/~cwallis/382/readings/482/searle.minds.brains.programs.bbs.1980.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano tytuł i abstrakt pierwodruku oraz granicę: na s.424 zaczyna się Open Peer Commentary. Nagłówek 417–457 obejmuje cały pakiet debaty, nie tylko artykuł główny.",
+      "reading_selection_proposed": "Artykuł główny w Behavioral and Brain Sciences 3 (1980), s.417–424, do granicy nagłówka Open Peer Commentary; komentarze i odpowiedź autora jako osobna lektura.",
+      "source_ids": [
+        "SRC-AUDIT-W100-A"
+      ],
+      "caveats": [
+        "Sprawdzony zakres jest ograniczony do opisanego wyciągu."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Cały artykuł główny; komentarze z czasopisma jako osobna lektura."
+    },
+    {
+      "work_id": "W101",
+      "edition": {
+        "title": "The Logic of Scientific Discovery",
+        "editor": null,
+        "translator": null,
+        "publisher": "Routledge Classics",
+        "year": 2002,
+        "url": "https://archive.org/details/logicofscientifi0000popp_s7y7"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono katalog wydania Routledge 2002 i informację o pierwszym angielskim wydaniu 1959. Nie odczytano rozdz.I–V ani dodatków.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W101-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. I–V; odróżnić pierwotny tekst od późniejszych dodatków."
+    },
+    {
+      "work_id": "W102",
+      "edition": {
+        "title": "The Structure of Scientific Revolutions, 50th Anniversary Edition",
+        "editor": null,
+        "translator": null,
+        "publisher": "University of Chicago Press",
+        "year": 2012,
+        "url": "https://press.uchicago.edu/ucp/books/book/chicago/S/bo13179781.html"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Oficjalny spis potwierdza rozdz.II–V, X–XIII i Postscript-1969 w wydaniu czwartym 2012. Nie odczytano samych rozdziałów i posłowia.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W102-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. II–V i X–XIII oraz Posłowie z 1969 r."
+    },
+    {
+      "work_id": "W103",
+      "edition": {
+        "title": "Falsification and the Methodology of Scientific Research Programmes, w: Criticism and the Growth of Knowledge",
+        "editor": "Imre Lakatos; Alan Musgrave",
+        "translator": null,
+        "publisher": "Cambridge University Press",
+        "year": 1970,
+        "url": "https://www.cambridge.org/core/books/criticism-and-the-growth-of-knowledge/falsification-and-the-methodology-of-scientific-research-programmes/B1AAD974814D6E7BF35E6449691AA58F"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Metryka wydawcy potwierdza esej w tomie Criticism and the Growth of Knowledge, 1970, s.91–196. Odczytano informacje i bibliografię; nie pełny esej.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W103-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cały esej w Criticism and the Growth of Knowledge."
+    },
+    {
+      "work_id": "W104",
+      "edition": {
+        "title": "Against Method: Outline of an Anarchistic Theory of Knowledge",
+        "editor": null,
+        "translator": null,
+        "publisher": "NLB / metryka Google Books",
+        "year": "1975",
+        "url": "https://books.google.com/books/about/Against_method.html?id=HuQIAQAAIAAJ"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano metrykę Google Books: NLB1975, 339 stron, ISBN0902308912. Pole wydania w tym rekordzie brzmi „2, illustrated, reprint”; sam opis nie potwierdza pierwszego nakładu. Tekstu wstępu i rozdz.1–4 nie odczytano ani nie porównano z późniejszymi wersjami.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W104-A",
+        "SRC-AUDIT-W104-B",
+        "SRC-AUDIT-W104-C"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu.",
+        "Wybór pierwotnego układu rozdziałów wymaga sprawdzenia egzemplarza1975; katalogowe oznaczenie przedruku pozostaje do wyjaśnienia."
+      ],
+      "status": "bibliografia_czesciowo_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Wstęp i rozdz. 1–4 pierwszego wydania; późniejsze wydania porównać przed użyciem numeracji."
+    },
+    {
+      "work_id": "W105",
+      "edition": {
+        "title": "Evidence and Inquiry: Towards Reconstruction in Epistemology",
+        "editor": null,
+        "translator": null,
+        "publisher": "Wiley / Blackwell",
+        "year": null,
+        "url": "https://www.wiley.com/en-us/shop/general-philosophy/evidence-and-inquiry-towards-reconstruction-in-epistemology-p-9780631196792"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono tytuł publikacji Haack u wydawcy. Strona nie dostarczyła odczytu tekstu; nie zatwierdzono rozdz.4 ani konkretnego wydania na podstawie samego opisu.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W105-A"
+      ],
+      "caveats": [
+        "Nie odczytano wskazanej lektury; metryka lub spis treści nie są kolacją tekstu."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. 4 o foundherentyzmie; termin przełożyć z uzasadnieniem."
+    },
+    {
+      "work_id": "W106",
+      "edition": {
+        "title": "Analects: With Selections from Traditional Commentaries",
+        "editor": null,
+        "translator": "Edward Slingerland",
+        "publisher": "Hackett",
+        "year": 2003,
+        "url": "https://hackettpublishing.com/analects"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono tytuł i przekład Slingerlanda u wydawcy oraz rok 2003 w bibliografii tłumacza. Chinese Text Project i strona wydawcy nie udostępniły tekstu (403); nie sprawdzono ksiąg I–IV, VII, XII i XV.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W106-A",
+        "SRC-AUDIT-W106-B"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Księgi I–IV, VII, XII i XV; jednostki według księgi i numeru wypowiedzi."
+    },
+    {
+      "work_id": "W107",
+      "edition": {
+        "title": "Mengzi: With Selections from Traditional Commentaries",
+        "editor": null,
+        "translator": "Bryan W. Van Norden",
+        "publisher": "Hackett",
+        "year": 2008,
+        "url": "https://hackettpublishing.com/mengzi"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono przekład Van Nordena oraz wydanie 2008 w katalogu. Nie odczytano 1A, 2A, 6A ani szczegółowo 2A6 i 6A1–8; CText zwrócił 403.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W107-A",
+        "SRC-AUDIT-W107-B"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "1A, 2A i 6A; szczególnie 2A6 i 6A1–8."
+    },
+    {
+      "work_id": "W108",
+      "edition": {
+        "title": "Xunzi: The Complete Text",
+        "editor": null,
+        "translator": "Eric L. Hutton",
+        "publisher": "Princeton University Press",
+        "year": 2014,
+        "url": "https://catalog.princeton.edu/catalog/9987837183506421"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Zidentyfikowano kompletny przekład Huttona w katalogu Princeton oraz bibliografii tłumacza. Otwarty katalog zatrzymał się na weryfikacji połączenia; CText zwrócił 403. Nie sprawdzono rozdz.1, 19, 22, 23.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W108-A",
+        "SRC-AUDIT-W108-B"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. 1, 19, 22 i 23."
+    },
+    {
+      "work_id": "W109",
+      "edition": {
+        "title": "The Mozi: A Bilingual Edition. A Complete Translation",
+        "editor": null,
+        "translator": "Ian Johnston",
+        "publisher": "The Chinese University of Hong Kong Press",
+        "year": 2009,
+        "url": "https://cup.cuhk.edu.hk/index.php?product_id=359&route=product%2Fproduct"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Metryka wydawcy potwierdza przekład Johnstona i wydanie 2009/01. Nie odczytano rozdz.14–16; CText zwrócił 403. Nie utożsamiono bez sprawdzenia tego wydania z dystrybucją Columbia 2010.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W109-A"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. 14–16: trzy wersje Jian ai."
+    },
+    {
+      "work_id": "W110",
+      "edition": {
+        "title": "The Daodejing of Laozi",
+        "editor": null,
+        "translator": "Philip J. Ivanhoe",
+        "publisher": "Hackett",
+        "year": 2002,
+        "url": "https://hackettpublishing.com/the-daodejing-of-laozi"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono edycję Ivanhoe’a i bibliografię 2002 w katalogu Internet Archive. CText i otwarcie wydawcy: 403. Nie skolacjonowano 81 rozdziałów ani porównania dwóch przekładów.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W110-A",
+        "SRC-AUDIT-W110-B"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. 1–81: całość; porównać rozdz. 1, 2, 37 i 48 w dwóch przekładach."
+    },
+    {
+      "work_id": "W111",
+      "edition": {
+        "title": "The Complete Works of Zhuangzi",
+        "editor": null,
+        "translator": "Burton Watson",
+        "publisher": "Columbia University Press",
+        "year": 2013,
+        "url": "https://openlibrary.org/books/OL28390451M/The_Complete_works_of_Zhuangzi"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Katalog potwierdza tytuł i wydanie Columbia 2013; metryka skanu bibliograficznego identyfikuje przekład Watsona i wcześniejszy tytuł 1968. Nie odczytano rozdz.1–7; CText zwrócił 403.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W111-A",
+        "SRC-AUDIT-W111-B"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdziały wewnętrzne 1–7; nie przypisywać automatycznie reszty tekstu jednej osobie."
+    },
+    {
+      "work_id": "W112",
+      "edition": {
+        "title": "The Early Upanisads: Annotated Text and Translation",
+        "editor": null,
+        "translator": "Patrick Olivelle",
+        "publisher": "Oxford University Press",
+        "year": 1998,
+        "url": "https://academic.oup.com/book/50014"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Odczytano opis pełnego wydania z sanskrytem, przekładem i konkordancją dwóch recenzji Brihadaranyaki. Nie odczytano Chandogya VI.8–16, Brihadaranyaka II.4 ani IV.5.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W112-A"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Chandogya VI.8–16; Brihadaranyaka II.4 i IV.5."
+    },
+    {
+      "work_id": "W113",
+      "edition": {
+        "title": "The Bhagavad Gita",
+        "editor": null,
+        "translator": "W. J. Johnson",
+        "publisher": "Oxford University Press",
+        "year": null,
+        "url": "https://global.oup.com/academic/product/the-bhagavad-gita-9780199538126"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono wydanie przekładu Johnsona w Oxford World’s Classics. Strona nie udostępniła tekstu; nie zweryfikowano rozdz.II, III, VI, XIII ani numeracji w obrębie XIII.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W113-A"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. II, III, VI i XIII."
+    },
+    {
+      "work_id": "W114",
+      "edition": {
+        "title": "The Fundamental Wisdom of the Middle Way",
+        "editor": null,
+        "translator": "Jay L. Garfield",
+        "publisher": "Oxford University Press",
+        "year": null,
+        "url": "https://global.oup.com/academic/product/the-fundamental-wisdom-of-the-middle-way-9780195093360"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Oficjalny opis potwierdza przekład Garfielda oparty na tybetańskiej wersji Mulamadhyamakakariki i jego komentarz. Nie odczytano rozdz.I, XV, XVIII, XXIV, XXV ani XXIV.18–19.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W114-A"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. I, XV, XVIII, XXIV i XXV; szczególnie XXIV.18–19."
+    },
+    {
+      "work_id": "W115",
+      "edition": {
+        "title": "The Treatise in Twenty Verses on Consciousness Only, w: Three Texts on Consciousness Only",
+        "editor": null,
+        "translator": "Francis H. Cook (z chińskiej wersji Xuanzanga)",
+        "publisher": "Numata Center for Buddhist Translation and Research",
+        "year": 1999,
+        "url": "https://archive.org/download/cheng-weishi-lun/Cheng%20Weishi%20Lun%20%28Three%20Texts%20on%20Consciousness%20Only%29.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano metrykę, wstęp tłumacza oraz początek tekstu z autokomentarzem. Cook wyraźnie podaje 21 strof w wersji chińskiej i 22 w sanskryckiej; pierwsza chińska odpowiada drugiej sanskryckiej. Potwierdzono, że nie wolno stosować jednego liczenia bez nazwania wersji. Odczytano też strofy (20) i końcową (21) z dalszą prozą, potwierdzając ich rzeczywistą numerację w tekście.",
+      "reading_selection_proposed": "Cały traktat wraz z autokomentarzem w przekładzie Francisa H. Cooka w Three Texts on Consciousness Only (Numata Center 1999): wersja Xuanzanga ma w tym wydaniu 21 strof; numeracja różni się od 22 strof wersji sanskryckiej. Wskazywać tę wersję przy każdym numerze strofy.",
+      "source_ids": [
+        "SRC-AUDIT-W115-A"
+      ],
+      "caveats": [
+        "Sprawdzono wyłącznie jawnie opisane wyciągi; nie jest to pełna kolacja wszystkich wariantów."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Cały tekst wraz z autokomentarzem w wydaniu wskazującym wariant numeracji strof."
+    },
+    {
+      "work_id": "W116",
+      "edition": {
+        "title": "The Vedanta-Sutras with the Commentary by Sankaracharya, Part I",
+        "editor": null,
+        "translator": "George Thibaut",
+        "publisher": "Clarendon Press; reedycja elektroniczna Internet Sacred Text Archive",
+        "year": 1890,
+        "url": "https://sacred-texts.com/hin/sbe34/sbe34007.htm"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Odczytano partie o wzajemnym nałożeniu podmiotu i przedmiotu oraz avidya, poprzedzające komentarz I.1.1. To Adhyasabhasya; nie mylić ze wstępem angielskiego tłumacza, który na WisdomLib również nosi tytuł Introduction. Zakończenie wstępu prowadzi bezpośrednio do zdania wprowadzającego pierwszą sutrę.",
+      "reading_selection_proposed": "Adhyasabhasya: wstęp Śankary o nałożeniu podmiotu i przedmiotu, poprzedzający objaśnienie Brahmasutr I.1.1; w przekładzie G. Thibauta, The Vedanta-Sutras, Part I (1890). Odróżnić od osobnego wstępu tłumacza.",
+      "source_ids": [
+        "SRC-AUDIT-W116-A"
+      ],
+      "caveats": [
+        "Sprawdzono wyłącznie jawnie opisane wyciągi; nie jest to pełna kolacja wszystkich wariantów."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Adhyasabhasya: cały wstęp poprzedzający komentarz do Brahmasutr I.1.1."
+    },
+    {
+      "work_id": "W117",
+      "edition": {
+        "title": "Shobogenzo: The True Dharma-Eye Treasury, Volume I, Second Printing",
+        "editor": null,
+        "translator": "Gudo Wafu Nishijima; Chodo Cross",
+        "publisher": "Numata Center for Buddhist Translation and Research",
+        "year": 2009,
+        "url": "https://www.bdk.or.jp/document/dgtl-dl/dBET_T2582_Shobogenzo1_2009.pdf"
+      },
+      "primary_opened": true,
+      "locator_checked": true,
+      "checked_scope": "Potwierdzono metrykę, Genjō-kōan (The Realized Universe) i jego zakończenie oraz Uji (Existence-Time), z wyciągiem tekstu i zakończeniem. Numerację rozdziałów tej edycji traktowano jako lokalną, nie uniwersalny numer zwoju.",
+      "reading_selection_proposed": "Genjō-kōan (The Realized Universe) i Uji (Existence-Time): całość dwóch tekstów w Shobogenzo, Volume I, przekł. G. W. Nishijima i Chodo Cross, Numata Center, drugie drukowanie 2009. Numery rozdziałów odnoszą się wyłącznie do tej edycji.",
+      "source_ids": [
+        "SRC-AUDIT-W117-A"
+      ],
+      "caveats": [
+        "Sprawdzono wyłącznie jawnie opisane wyciągi; nie jest to pełna kolacja wszystkich wariantów."
+      ],
+      "status": "lokalizator_sprawdzony_czesciowo",
+      "original_reading_selection": "Całość dwóch zwojów; nie stosować numeru zwoju bez wskazania układu edycji."
+    },
+    {
+      "work_id": "W118",
+      "edition": {
+        "title": "Black Skin, White Masks",
+        "editor": null,
+        "translator": "Richard Philcox",
+        "publisher": "Grove Press",
+        "year": 2008,
+        "url": "https://groveatlantic.com/book/black-skin-white-masks/"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Metryka wydawcy potwierdza nowy przekład Philcoxa z 10 września 2008. Nie odczytano rozdz.V i nie sprawdzono jego tytułu w spisie tej konkretnej edycji.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W118-A"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdz. V, o przeżywanym doświadczeniu czarnego człowieka; tytuły przekładów rozdziału różnią się."
+    },
+    {
+      "work_id": "W119",
+      "edition": {
+        "title": "Cultural Universals and Particulars: An African Perspective",
+        "editor": null,
+        "translator": null,
+        "publisher": "Indiana University Press",
+        "year": 1997,
+        "url": "https://iupress.org/9780253210807/cultural-universals-and-particulars/"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono metrykę paperback/ebook z January 1997 i opis wydawcy. Katalog Internet Archive rejestruje też 1996; nie utożsamiono tych nośników. Nie odczytano całej książki ani nie ustalono węższego wyboru esejów.",
+      "reading_selection_proposed": null,
+      "source_ids": [
+        "SRC-AUDIT-W119-A"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Cała książka; wybór konkretnych esejów wymaga kontroli spisu treści danego wydania."
+    },
+    {
+      "work_id": "W120",
+      "edition": {
+        "title": "African Philosophy: Myth and Reality, Second Edition",
+        "editor": null,
+        "translator": null,
+        "publisher": "Indiana University Press",
+        "year": 1996,
+        "url": "https://iupress.org/9780253210968/african-philosophy-second-edition/"
+      },
+      "primary_opened": false,
+      "locator_checked": false,
+      "checked_scope": "Potwierdzono wydanie 1996 i oficjalny spis: Part One: Arguments, rozdz.1 An alienated literature. Tekstu rozdziału nie odczytano; numer 1 ustalono tylko ze spisu wydawcy.",
+      "reading_selection_proposed": "Part One: Arguments, rozdz.1 An alienated literature, w African Philosophy: Myth and Reality, Second Edition, Indiana University Press 1996. Numer rozdziału potwierdzony w spisie; treść wymaga dalszego odczytu.",
+      "source_ids": [
+        "SRC-AUDIT-W120-A"
+      ],
+      "caveats": [
+        "Nie odczytano tekstu zalecanej lektury."
+      ],
+      "status": "bibliografia_zweryfikowana_bez_tekstu",
+      "original_reading_selection": "Rozdział An Alienated Literature; kontrola numeracji i zakresu według przekładu."
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-AUDIT-W001-A",
+      "title": "Apology, przekład: Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/apology.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano tytuł, tłumacza oraz otwarcie obrony. Tekst MIT nie podaje numeracji Stephanusa; granic 17a–42a nie skolacjonowano.",
+      "web_reference": "turn102view0"
+    },
+    {
+      "id": "SRC-AUDIT-W002-A",
+      "title": "Euthyphro, przekład: Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/euthyfro.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano tytuł, tłumacza i rozmowę wstępną. Bez numeracji Stephanusa; zakresu 2a–16a nie skolacjonowano.",
+      "web_reference": "turn102view1"
+    },
+    {
+      "id": "SRC-AUDIT-W003-A",
+      "title": "Meno, przekład: Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/meno.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano początek dialogu i dane przekładu. Brak konkordancji 70a–100c oraz szczegółowych wyborów 80d–86c, 97a–98b.",
+      "web_reference": "turn113view0"
+    },
+    {
+      "id": "SRC-AUDIT-W004-A",
+      "title": "Phaedo, przekład: Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/phaedo.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano początek narracji i dane przekładu; źródło bez numeracji Stephanusa nie pozwala potwierdzić granic 64a–84b i 95e–107b.",
+      "web_reference": "turn113view1"
+    },
+    {
+      "id": "SRC-AUDIT-W005-A",
+      "title": "The Republic, przekład: Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/republic.8.vii.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano spis dziesięciu ksiąg i początek VII z opisem jaskini. Nie skolacjonowano numerów Stephanusa ani pozostałych fragmentów.",
+      "web_reference": "turn114view6"
+    },
+    {
+      "id": "SRC-AUDIT-W006-A",
+      "title": "Theaetetus, przekład: Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/theatu.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano ramę narracyjną i dane tłumacza; nie potwierdzono zakresów 151d–187a i 201c–210d.",
+      "web_reference": "turn113view2"
+    },
+    {
+      "id": "SRC-AUDIT-W007-A",
+      "title": "Parmenides, przekład: Benjamin Jowett",
+      "url": "https://classics.mit.edu/Plato/parmenides.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano scenę i początek rozmowy o wielości. Wersja bez numeracji Stephanusa; nie skolacjonowano 126a–135d ani 137c–142a.",
+      "web_reference": "turn113view3"
+    },
+    {
+      "id": "SRC-AUDIT-W008-A",
+      "title": "Categories, przekład: E. M. Edghill",
+      "url": "https://classics.mit.edu/Aristotle/categories.1.1.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano rozdz. 4–5, w tym definicję substancji pierwotnej i wtórnej. Brak numeracji Bekkera w odczytanej wersji; nie sprawdzono 1a1–4b19 i rozdz. 7–8.",
+      "web_reference": "turn114view0"
+    },
+    {
+      "id": "SRC-AUDIT-W009-A",
+      "title": "Metaphysics, przekład: W. D. Ross",
+      "url": "https://classics.mit.edu/Aristotle/metaphysics.4.iv.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono IV.3: badanie aksjomatów i zasadę niesprzeczności. Pozostałe wskazania IV.4, VII, IX i XII pozostają poza odczytanym wyciągiem.",
+      "web_reference": "turn114view1"
+    },
+    {
+      "id": "SRC-AUDIT-W010-A",
+      "title": "Physics, przekład: R. P. Hardie; R. K. Gaye",
+      "url": "https://classics.mit.edu/Aristotle/physics.2.ii.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono księgę II i rozdz. 9 o konieczności hipotetycznej oraz zakończenie II.8 o celowości; nie potwierdzono pozostałych granic ksiąg III–IV.",
+      "web_reference": "turn114view2"
+    },
+    {
+      "id": "SRC-AUDIT-W011-A",
+      "title": "On the Soul, przekład: J. A. Smith",
+      "url": "https://classics.mit.edu/Aristotle/soul.2.ii.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono II.5 o wrażeniu zmysłowym, możności i aktualności. Nie sprawdzono wszystkich rozdz. II.1–4 ani III.3–5.",
+      "web_reference": "turn114view3"
+    },
+    {
+      "id": "SRC-AUDIT-W012-A",
+      "title": "Nicomachean Ethics, przekład: W. D. Ross",
+      "url": "https://classics.mit.edu/Aristotle/nicomachaen.6.vi.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono spis ksiąg i dostępność księgi VI. Narzędzie nie znalazło wzorca Part 13; nie skolacjonowano całego wyboru rozdziałów.",
+      "web_reference": "turn114view4"
+    },
+    {
+      "id": "SRC-AUDIT-W013-A",
+      "title": "Politics, przekład: Benjamin Jowett",
+      "url": "https://classics.mit.edu/Aristotle/politics.3.three.html",
+      "publisher": "Internet Classics Archive / MIT",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono spis ośmiu ksiąg i dostępność księgi III; nie skolacjonowano wszystkich rozdziałów I.1–7, III.1–13 i VII.1–3.",
+      "web_reference": "turn114view5"
+    },
+    {
+      "id": "SRC-AUDIT-W034-A",
+      "title": "Principles of Philosophy, Part 1, przekład: Jonathan Bennett (modernizacja na podstawie przekładu Johna Cottinghama)",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/descartes1644part1.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono cz. I: nagłówek §1 i końcowy §76; zakres §§51–65 wymaga osobnego odczytu. PDF jawnie informuje o modernizacji i pominięciach.",
+      "web_reference": "turn102view3"
+    },
+    {
+      "id": "SRC-AUDIT-W014-A",
+      "title": "Outlines of Scepticism (2nd ed.)",
+      "url": "https://www.cambridge.org/bi/academic/subjects/philosophy/philosophy-texts/sextus-empiricus-outlines-scepticism-2nd-edition?format=PB",
+      "publisher": "Cambridge University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Zidentyfikowano akademickie wydanie przekładu w indeksie; otwarcie strony wydawcy zakończyło się 403. Nie odczytano I.1–30, I.164–177 ani II.1–12.",
+      "web_reference": "turn124search0"
+    },
+    {
+      "id": "SRC-AUDIT-W015-A",
+      "title": "Ennead VI.6–9",
+      "url": "https://www.hup.harvard.edu/books/9780674995154",
+      "publisher": "Harvard University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono dane tomu obejmującego VI.9. Strona bez odczytywalnej treści; nie sprawdzono tytułów i zakresów I.6 oraz V.1 ani samego tekstu VI.9.",
+      "web_reference": "turn124search1"
+    },
+    {
+      "id": "SRC-AUDIT-W016-A",
+      "title": "The Confessions of Saint Augustine",
+      "url": "https://www.gutenberg.org/files/3296/3296-h/3296-h.htm",
+      "publisher": "Project Gutenberg",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano dane przekładu, początek tekstu i spis trzynastu ksiąg. Wersja HTML nie ma w odczytanym wyciągu numeracji rozdziałów; nie potwierdzono X.8–27 ani XI.14–31.",
+      "web_reference": "turn131view2"
+    },
+    {
+      "id": "SRC-AUDIT-W017-A",
+      "title": "The Consolation of Philosophy",
+      "url": "https://www.gutenberg.org/files/14328/14328-h/14328-h.htm",
+      "publisher": "Elliot Stock; wersja cyfrowa Project Gutenberg",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono dane wydania i istnienie ksiąg III oraz V w spisie treści; odczytano otwarcie V.I o przypadku i streszczenie V o wolnej woli i przedwiedzy. Nie przeprowadzono pełnej kolacji obu ksiąg.",
+      "web_reference": "turn131view3"
+    },
+    {
+      "id": "SRC-AUDIT-W018-A",
+      "title": "Proslogium",
+      "url": "https://sourcebooks.fordham.edu/basis/anselm-proslogium.asp",
+      "publisher": "Fordham University / Internet Medieval Sourcebook",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano rozdz. II i XV oraz spis rozdz. II–V i XIV–XV. Nie sprawdzono całej dodatkowej polemiki Gaunilona.",
+      "web_reference": "turn131view4"
+    },
+    {
+      "id": "SRC-AUDIT-W019-A",
+      "title": "Five Texts on the Mediaeval Problem of Universals",
+      "url": "https://hackettpublishing.com/philosophy/renaissance-philosophy/five-texts-on-the-mediaeval-problem-of-universals",
+      "publisher": "Hackett",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono antologię i obecność fragmentu Glosses on Porphyry w katalogu biblioteki USI. Tekstu glosy nie odczytano; nie wyznaczono stron.",
+      "web_reference": "turn138search3"
+    },
+    {
+      "id": "SRC-AUDIT-W020-A",
+      "title": "Al-Farabi on the Perfect State",
+      "url": "https://isamveri.org/pdfdkm/13/DKM130589.pdf",
+      "publisher": "Clarendon Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Indeks skanu ISAM potwierdza tytuł, redakcję/przekład Richarda Walzera i wydanie 1985. Otwarty PDF nie udostępnił warstwy tekstowej; nie uznano go za odczyt całego dzieła.",
+      "web_reference": "turn132search47"
+    },
+    {
+      "id": "SRC-AUDIT-W021-A",
+      "title": "The Metaphysics of The Healing",
+      "url": "https://press.uchicago.edu/ucp/books/book/distributed/M/bo3622795.html",
+      "publisher": "Brigham Young University Press; dystrybucja University of Chicago Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano bibliografię i spis treści wydawcy: księga I ma osiem rozdziałów, VIII siedem. Zgodność struktury wyboru potwierdzona; nie odczytano tekstu tych rozdziałów.",
+      "web_reference": "turn140view2"
+    },
+    {
+      "id": "SRC-AUDIT-W022-A",
+      "title": "The Incoherence of the Philosophers (2nd ed.)",
+      "url": "https://press.uchicago.edu/ucp/books/book/distributed/I/bo3624354.html",
+      "publisher": "Brigham Young University Press; dystrybucja University of Chicago Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Spis treści wydawcy potwierdza dyskusję 1 o wieczności świata i 17 o przyczynowości oraz cudach. Samych dyskusji nie odczytano.",
+      "web_reference": "turn140view3"
+    },
+    {
+      "id": "SRC-AUDIT-W023-A",
+      "title": "Decisive Treatise and Epistle Dedicatory",
+      "url": "https://iberian-connections.yale.edu/wp-content/uploads/2019/08/Averroes-DecisiveTreatise.pdf",
+      "publisher": "Brigham Young University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano nagłówek i początkowe paragrafy przekładu Butterwortha w repozytorium Yale oraz bibliografię wydawcy. Nie potwierdzono kompletności odczytanego PDF względem wydania książkowego.",
+      "web_reference": "turn140view7"
+    },
+    {
+      "id": "SRC-AUDIT-W024-A",
+      "title": "The Guide of the Perplexed, Volume 1",
+      "url": "https://press.uchicago.edu/ucp/books/book/chicago/G/bo28227947.html",
+      "publisher": "University of Chicago Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono wydanie Pinesa tomu I i spis ogólny Part I. Nie odczytano I.50–60 ani części II; tom I sam nie obejmuje całego wyboru.",
+      "web_reference": "turn140view5"
+    },
+    {
+      "id": "SRC-AUDIT-W025-A",
+      "title": "De ente et essentia",
+      "url": "https://www.corpusthomisticum.org/oee.html",
+      "publisher": "Corpus Thomisticum",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano łaciński tekst początkowych rozróżnień bytu i istoty. Nie wykonano kolacji całego traktatu ani przekładu polskiego.",
+      "web_reference": "turn144view0"
+    },
+    {
+      "id": "SRC-AUDIT-W027-A",
+      "title": "The Mind’s Road to God",
+      "url": "https://web.sbu.edu/Friedsam/filib/people/bonaventure.htm",
+      "publisher": "Library of Liberal Arts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Bibliografia St. Bonaventure University potwierdza przekład George’a Boasa, tytuł i rok. Nie odczytano tekstu ani wszystkich siedmiu rozdziałów.",
+      "web_reference": "turn144view2"
+    },
+    {
+      "id": "SRC-AUDIT-W028-A",
+      "title": "Five Texts on the Mediaeval Problem of Universals: Six Questions on Individuation",
+      "url": "https://library.usi.edu/record/172824?ln=en",
+      "publisher": "Hackett",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Katalog biblioteki potwierdza Six Questions on Individuation w antologii Spade’a; indeks Google Books podaje Ordinatio II, d. 3, part 1, qq. 1–6. Tekstu pytań nie odczytano.",
+      "web_reference": "turn132search8"
+    },
+    {
+      "id": "SRC-AUDIT-W029-A",
+      "title": "Ockham’s Theory of Terms: Part I of the Summa Logicae",
+      "url": "https://www.logicmuseum.com/x/index.php?title=Authors/Ockham/Summa_Logicae",
+      "publisher": "University of Notre Dame Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano opis edycji krytycznej i bibliografię przekładu części I. Nie odczytano w tym audycie rozdz. 1–17 ani 63–77.",
+      "web_reference": "turn144view3"
+    },
+    {
+      "id": "SRC-AUDIT-W030-A",
+      "title": "Selected Writings",
+      "url": "https://www.penguinrandomhouse.com/books/260972/selected-writings-by-meister-eckhart-translated-and-edited-with-an-introduction-by-oliver-davies/",
+      "publisher": "Penguin Classics",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono dane antologii. Nie potwierdzono w odczytanym spisie zawartości traktatu Von Abgeschiedenheit ani aparatu dotyczącego jego atrybucji; antologia jest kandydatem do dalszej kontroli.",
+      "web_reference": "turn140view6"
+    },
+    {
+      "id": "SRC-AUDIT-W026-A",
+      "title": "Summa Theologiae",
+      "url": "https://www.newadvent.org/summa/1002.htm",
+      "publisher": "New Advent",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "I, q.2, a.1–3; metryka przekładu 1920.",
+      "web_reference": "turn131view5"
+    },
+    {
+      "id": "SRC-AUDIT-W026-B",
+      "title": "Summa Theologiae",
+      "url": "https://www.newadvent.org/summa/2090.htm",
+      "publisher": "New Advent",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "I–II, q.90: spis czterech artykułów i początek a.1.",
+      "web_reference": "turn131view6"
+    },
+    {
+      "id": "SRC-AUDIT-W031-A",
+      "title": "Leviathan, Parts 1–2",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/hobbes1651part1.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono tekst I.13 (stan naturalny ludzi) i II.21 (wolność poddanych) oraz spisy I.13–16 i II.17–21. Nie odczytano całych dziewięciu rozdziałów.",
+      "web_reference": "turn152view0"
+    },
+    {
+      "id": "SRC-AUDIT-W032-A",
+      "title": "Discourse on the Method",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/descartes1637.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono spis sześciu części oraz tekst części IV o odrzuceniu świadectwa zmysłów i zawodnych rozumowań. Nie odczytano całych I–IV.",
+      "web_reference": "turn149view1"
+    },
+    {
+      "id": "SRC-AUDIT-W033-A",
+      "title": "Meditations on First Philosophy",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/descartes1641.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono spis medytacji I–VI i partie Medytacji VI o jedności umysłu i ciała oraz treściach zmysłowych. Nie skolacjonowano całego dzieła.",
+      "web_reference": "turn149view2"
+    },
+    {
+      "id": "SRC-AUDIT-W035-A",
+      "title": "Ethics",
+      "url": "https://www.gutenberg.org/cache/epub/3800/pg3800-images.html",
+      "publisher": "Project Gutenberg",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę przekładu i twierdzenie I.36 wraz z następującym Appendix. Istnienie końca zakresu I.1–36 potwierdzone; nie sprawdzono wszystkich wskazań II–IV.",
+      "web_reference": "turn149view3"
+    },
+    {
+      "id": "SRC-AUDIT-W036-A",
+      "title": "An Essay Concerning Human Understanding, Books II and IV",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/locke1690book2.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono II.xxvii (Identity and diversity), początek §1, i spis IV.i–iv. Nie odczytano pełnego wyboru II.1,8,23,27 i IV.1–4.",
+      "web_reference": "turn149view4"
+    },
+    {
+      "id": "SRC-AUDIT-W037-A",
+      "title": "Second Treatise of Government",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/locke1689a.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono rozdz. XIX o rozwiązaniu rządu, początek §211, oraz spis pozostałych rozdziałów. Nie skolacjonowano całej lektury II, V, VII–IX i XIX.",
+      "web_reference": "turn149view6"
+    },
+    {
+      "id": "SRC-AUDIT-W038-A",
+      "title": "The Principles of Human Knowledge",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/berkeley1710.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono w tekście Introduction §25 i oddzielne rozpoczęcie głównego tekstu od §1. Nie sprawdzono całego zakresu do §33.",
+      "web_reference": "turn149view7"
+    },
+    {
+      "id": "SRC-AUDIT-W039-A",
+      "title": "Discourse on Metaphysics",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/leibniz1686d.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono autorską numerację 37 sekcji i §32 w tekście oraz zestawieniu streszczeń. Nie odczytano wszystkich wskazanych §§1–16 i 26–31.",
+      "web_reference": "turn149view8"
+    },
+    {
+      "id": "SRC-AUDIT-W040-A",
+      "title": "The Principles of Philosophy, known as Monadology",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/leibniz1714b.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano §1 o monadzie prostej oraz końcowy §90; zakres całego traktatu 1–90 potwierdzony w tym pliku. Nie kolacjonowano wszystkich pośrednich numerów.",
+      "web_reference": "turn149view9"
+    },
+    {
+      "id": "SRC-AUDIT-W041-A",
+      "title": "Treatise of Human Nature, Books I and III",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/hume1739book1.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono I.iv.6 (Personal identity), początek sekcji, oraz spis III.i.1–2. Nie odczytano wszystkich sekcji I.1.1–7 i I.3.1–16.",
+      "web_reference": "turn152view2"
+    },
+    {
+      "id": "SRC-AUDIT-W042-A",
+      "title": "Enquiry Concerning Human Understanding",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/hume1748.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono spis sekcji II–IV i tekst sekcji XII The sceptical philosophy. Nie odczytano całego wyboru II–IV, VII–VIII i XII.",
+      "web_reference": "turn152view4"
+    },
+    {
+      "id": "SRC-AUDIT-W043-A",
+      "title": "The Social Contract",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/rousseau1762.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono II.4 The limits of the sovereign power, początek rozdziału, i spis księgi I. Nie skolacjonowano całych I.1–8 ani II.1–4.",
+      "web_reference": "turn152view5"
+    },
+    {
+      "id": "SRC-AUDIT-W045-A",
+      "title": "The Critique of Pure Reason",
+      "url": "https://www.gutenberg.org/files/4280/4280-h/4280-h.htm",
+      "publisher": "Project Gutenberg",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę, spis wstępów, Estetyki transcendentalnej i rozdziałów. Nie odtworzono konkordancji paginacji A/B wskazanej na karcie.",
+      "web_reference": "turn152view7"
+    },
+    {
+      "id": "SRC-AUDIT-W046-A",
+      "title": "Fundamental Principles of the Metaphysic of Morals",
+      "url": "https://www.gutenberg.org/files/5682/5682-h/5682-h.htm",
+      "publisher": "Project Gutenberg",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę i spis trzech sekcji oraz podsekcji o autonomii i wolności. Nie potwierdzono paginacji Akademie 4:421–429 ani 4:446–463.",
+      "web_reference": "turn152view8"
+    },
+    {
+      "id": "SRC-AUDIT-W047-A",
+      "title": "The Critique of Practical Reason",
+      "url": "https://www.gutenberg.org/files/5683/5683-h/5683-h.htm",
+      "publisher": "Project Gutenberg",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Otworzono tekst i metrykę cyfrową; nie potwierdzono w tej wersji relacji numeracji §§1–8 do stron Ak. 5:19–57.",
+      "web_reference": "turn152view9"
+    },
+    {
+      "id": "SRC-AUDIT-W031-B",
+      "title": "Leviathan, Part 2",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/hobbes1651part2.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Metryka i spis części II.",
+      "web_reference": "turn152view1"
+    },
+    {
+      "id": "SRC-AUDIT-W036-B",
+      "title": "Essay, Book IV",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/locke1690book4.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Metryka i spis rozdz. I–IV.",
+      "web_reference": "turn149view5"
+    },
+    {
+      "id": "SRC-AUDIT-W041-B",
+      "title": "Treatise, Book III",
+      "url": "https://www.earlymoderntexts.com/assets/pdfs/hume1740book3.pdf",
+      "publisher": "Early Modern Texts",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Metryka i spis III.1.1–2.",
+      "web_reference": "turn152view3"
+    },
+    {
+      "id": "SRC-AUDIT-W044-A",
+      "title": "A Vindication of the Rights of Woman",
+      "url": "https://www.gutenberg.org/ebooks/3420",
+      "publisher": "Project Gutenberg",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Katalog i metryka ebooka, nie rozdziały.",
+      "web_reference": "turn151search3"
+    },
+    {
+      "id": "SRC-AUDIT-W048-A",
+      "title": "Kant’s Critique of Judgement, Second Edition Revised",
+      "url": "https://www.gutenberg.org/files/48433/48433-h/48433-h.htm",
+      "publisher": "Macmillan",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano kartę tytułową i §50 o związku smaku z geniuszem. Zakończenie zakresu §§43–50 potwierdzone; pozostałych paragrafów nie skolacjonowano.",
+      "web_reference": "turn155view0"
+    },
+    {
+      "id": "SRC-AUDIT-W049-A",
+      "title": "Spis treści wydania cyfrowego",
+      "url": "https://www.marxists.org/reference/archive/hegel/works/ph/phconten.htm",
+      "publisher": "Marxists Internet Archive",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano spis Przedmowy i strukturę wydania cyfrowego. Wzorzec 178 nie został znaleziony w spisie; nie odczytano IV A ani nie potwierdzono §§178–196.",
+      "web_reference": "turn155view1"
+    },
+    {
+      "id": "SRC-AUDIT-W050-A",
+      "title": "Science of Logic, Volume One, Book One (edycja internetowa)",
+      "url": "https://www.marxists.org/reference/archive/hegel/works/hl/hlbeing.htm",
+      "publisher": "Marxists Internet Archive",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono Volume One / Book One / Section One / Chapter 1 Being oraz początek A Being. Odczytano §132 o czystym bycie; bez pełnej kolacji rozdziału o bycie, niczym i stawaniu się.",
+      "web_reference": "turn155view2"
+    },
+    {
+      "id": "SRC-AUDIT-W051-A",
+      "title": "Spis treści wydania cyfrowego",
+      "url": "https://www.marxists.org/reference/archive/hegel/works/pr/prconten.htm",
+      "publisher": "Marxists Internet Archive",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano analityczny spis §§142–154, rozpoczynający Ethical Life. Nie odczytano samego tekstu §§1–33 i 142–157 ani nie ustalono przekładu tej wersji cyfrowej.",
+      "web_reference": "turn155view3"
+    },
+    {
+      "id": "SRC-AUDIT-W052-A",
+      "title": "The World as Will and Idea, Vol. I, Seventh Edition",
+      "url": "https://www.gutenberg.org/cache/epub/38427/pg38427-images.html",
+      "publisher": "Kegan Paul, Trench, Trübner & Co.",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano kartę tytułową i spis czterech ksiąg. Nie skolacjonowano podziału §§1–16 oraz 17–29.",
+      "web_reference": "turn176view1"
+    },
+    {
+      "id": "SRC-AUDIT-W053-A",
+      "title": "Kierkegaard’s Writings, VI: Fear and Trembling/Repetition",
+      "url": "https://www.jstor.org/stable/j.ctt24hrjx",
+      "publisher": "Princeton University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano oficjalną metrykę udostępnianego przez JSTOR wydania i opis pseudonimów. Serwis wyświetla brak dostępu instytucjonalnego; Problematów I–III nie odczytano.",
+      "web_reference": "turn176view2"
+    },
+    {
+      "id": "SRC-AUDIT-W054-A",
+      "title": "Economic and Philosophic Manuscripts of 1844",
+      "url": "https://www.marxists.org/archive/marx/works/1844/manuscripts/preface.htm",
+      "publisher": "Progress Publishers",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Metryka i spis potwierdzają Estranged Labour w First Manuscript i Private Property and Communism w Third Manuscript. Odczytano przedmowę, nie obydwa wybrane fragmenty.",
+      "web_reference": "turn155view5"
+    },
+    {
+      "id": "SRC-AUDIT-W056-A",
+      "title": "On Liberty",
+      "url": "https://www.gutenberg.org/files/34901/34901-h/34901-h.htm",
+      "publisher": "The Walter Scott Publishing Co.",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę, spis I–IV oraz początek IV o granicach władzy społeczeństwa nad jednostką. Nie skolacjonowano pełnego tekstu wszystkich czterech rozdziałów.",
+      "web_reference": "turn155view7"
+    },
+    {
+      "id": "SRC-AUDIT-W057-A",
+      "title": "Utilitarianism, Seventh Edition",
+      "url": "https://www.gutenberg.org/files/11224/11224-h/11224-h.htm",
+      "publisher": "Longmans, Green, and Co.",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Karta tytułowa i spis potwierdzają pięć rozdziałów I–V. Odczytano początek I; nie skolacjonowano całości dzieła.",
+      "web_reference": "turn155view8"
+    },
+    {
+      "id": "SRC-AUDIT-W058-A",
+      "title": "The Genealogy of Morals",
+      "url": "https://www.gutenberg.org/files/52319/52319-h/52319-h.htm",
+      "publisher": "T. N. Foulis",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę tomu, spis Przedmowy i trzech rozpraw oraz III.28 o ideale ascetycznym. Nie skolacjonowano wszystkich granic I.1–17 i II.1–25.",
+      "web_reference": "turn155view9"
+    },
+    {
+      "id": "SRC-AUDIT-W059-A",
+      "title": "How to Make Our Ideas Clear",
+      "url": "https://www.peirce.org/writings/p119.html",
+      "publisher": "Popular Science Monthly; reedycja Peirce.org",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę: Popular Science Monthly 12, January 1878, s.286–302, i początek artykułu o jasności idei. Nie porównano pełnego tekstu ze skanem pierwodruku.",
+      "web_reference": "turn160view0"
+    },
+    {
+      "id": "SRC-AUDIT-W060-A",
+      "title": "Pragmatism: A New Name for Some Old Ways of Thinking",
+      "url": "https://www.gutenberg.org/files/5116/5116-h/5116-h.htm",
+      "publisher": "Project Gutenberg",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Spis potwierdza Lecture II What Pragmatism Means i Lecture VI Pragmatism’s Conception of Truth; odczytano początek VI. Nie skolacjonowano całych obu wykładów.",
+      "web_reference": "turn160view1"
+    },
+    {
+      "id": "SRC-AUDIT-W061-A",
+      "title": "Begriffsschrift, eine der arithmetischen nachgebildete Formelsprache des reinen Denkens",
+      "url": "https://gdz.sub.uni-goettingen.de/id/PPN538957069",
+      "publisher": "Louis Nebert",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Indeks biblioteki SUB Göttingen potwierdza oryginalne wydanie i spis trzech części, w tym I Erklärung der Bezeichnungen. Po otwarciu serwis nie udostępnił tekstu skanu; nie sprawdzono §§1–12.",
+      "web_reference": "turn169search3"
+    },
+    {
+      "id": "SRC-AUDIT-W063-A",
+      "title": "On Denoting",
+      "url": "https://academic.oup.com/mind/article-abstract/XIV/4/479/964157",
+      "publisher": "Mind / Oxford University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Indeks wydawcy potwierdza Mind XIV(4), 1905, s.479–493. Otwarcie skierowało do niedostępnego pliku CDN; artykułu nie odczytano.",
+      "web_reference": "turn169search1"
+    },
+    {
+      "id": "SRC-AUDIT-W064-A",
+      "title": "The Problems of Philosophy",
+      "url": "https://www.gutenberg.org/files/5827/5827-h/5827-h.htm",
+      "publisher": "Project Gutenberg",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę, Przedmowę i spis rozdz. I–V oraz IX–X, obejmujących powszechniki. Nie skolacjonowano tekstu wszystkich wybranych rozdziałów.",
+      "web_reference": "turn170view1"
+    },
+    {
+      "id": "SRC-AUDIT-W065-A",
+      "title": "Tractatus Logico-Philosophicus, Side-by-Side-by-Side Edition",
+      "url": "https://people.umass.edu/klement/tlp/",
+      "publisher": "Kevin C. Klement / University of Massachusetts Amherst",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano opis naukowej edycji cyfrowej obejmującej niemiecki oryginał i oba przekłady angielskie. Nie otwarto jeszcze pliku zawierającego tezy; nie potwierdzono wszystkich numerów.",
+      "web_reference": "turn176view0"
+    },
+    {
+      "id": "SRC-AUDIT-W066-A",
+      "title": "Philosophical Investigations, 4th edition",
+      "url": "https://www.wiley-vch.de/en/areas-interest/humanities-social-sciences/philosophical-investigations-978-1-4051-5929-6",
+      "publisher": "Wiley-Blackwell",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono wydanie 4, redakcję Hackera i Schultego oraz rozdzielenie Part I od Philosophy of Psychology — A Fragment. Tekstu §§1–88, 138–242 i 243–315 nie odczytano.",
+      "web_reference": "turn176view5"
+    },
+    {
+      "id": "SRC-AUDIT-W062-A",
+      "title": "Über Sinn und Bedeutung",
+      "url": "https://www.fregesociety.org/media/archive/FregeSB/Frege1892-SB.pdf",
+      "publisher": "Zeitschrift für Philosophie und philosophische Kritik",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano niemiecki pierwodruk w skanie Frege Society: partie o Sinn i Bedeutung oraz nazwach bez odniesienia. Nie kolacjonowano całości artykułu ani konkretnego polskiego przekładu.",
+      "web_reference": "turn181view0"
+    },
+    {
+      "id": "SRC-AUDIT-W067-A",
+      "title": "Überwindung der Metaphysik durch logische Analyse der Sprache",
+      "url": "https://link.springer.com/article/10.1007/BF02028153",
+      "publisher": "Erkenntnis / Springer",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Oficjalna metryka: Erkenntnis 2, s.219–241, 1931. Treść za zaporą subskrypcyjną; nie odczytano pełnego artykułu.",
+      "web_reference": "turn185view0"
+    },
+    {
+      "id": "SRC-AUDIT-W068-A",
+      "title": "The Concept of Truth in Formalized Languages, w: Logic, Semantics, Metamathematics",
+      "url": "https://cir.nii.ac.jp/crid/1570291226257559808",
+      "publisher": "Clarendon Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Katalog CiNii potwierdza angielski tekst w tomie z 1956, s.152–278. Nie odczytano tekstu ani nie porównano go z polskim pierwodrukiem; ta bibliografia nie jest kontrolą wybranego polskiego wydania.",
+      "web_reference": "turn175search6"
+    },
+    {
+      "id": "SRC-AUDIT-W069-A",
+      "title": "Two Dogmas of Empiricism",
+      "url": "https://sites.ualberta.ca/~francisp/NewPhil448/QuineTwoDogmas51.pdf",
+      "publisher": "The Philosophical Review",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano skan pierwodruku: początek sekcji I i sekcji VI Empiricism Without the Dogmas. Potwierdzono numerację I–VI; nie skolacjonowano wszystkich pośrednich granic.",
+      "web_reference": "turn181view2"
+    },
+    {
+      "id": "SRC-AUDIT-W070-A",
+      "title": "How To Do Things With Words, 2nd edition",
+      "url": "https://academic.oup.com/book/5162",
+      "publisher": "Oxford University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Metryka wydawcy potwierdza wydanie 1975; spis w indeksie Google Books zawiera wykłady I–XII. Nie odczytano samych wykładów; dokładna kolacja wyboru I–V i VIII–XII pozostaje niewykonana.",
+      "web_reference": "turn179search0"
+    },
+    {
+      "id": "SRC-AUDIT-W071-A",
+      "title": "Studies in the Way of Words",
+      "url": "https://archive.org/details/studiesinwayofwo00gric",
+      "publisher": "Harvard University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono bibliografię zbioru Grice’a w katalogu i istnienie publikacji w Harvard University Press. Nie odczytano Logic and Conversation ani nie potwierdzono zakresu artykułu w wydaniu.",
+      "web_reference": "turn182search4"
+    },
+    {
+      "id": "SRC-AUDIT-W072-A",
+      "title": "Naming and Necessity",
+      "url": "https://archive.org/stream/kripke-1980-naming-and-necessity/Kripke%201980%20Naming%20and%20Necessity_djvu.txt",
+      "publisher": "Harvard University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano partie przedmowy dotyczące semantic referent i speaker’s reference. Nie skolacjonowano pełnego podziału trzech wykładów; tekst jest OCR, nie krytycznym przekładem.",
+      "web_reference": "turn194view0"
+    },
+    {
+      "id": "SRC-AUDIT-W073-A",
+      "title": "The meaning of ‘meaning’, w: Philosophical Papers",
+      "url": "https://www.cambridge.org/core/books/philosophical-papers/meaning-of-meaning/70E9A869125AC53E1E6B3AAEB70DDDE6",
+      "publisher": "Cambridge University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano wyciąg z początku rozdziału oraz metrykę wydawcy: rozdz.12, s.215–271, 1975. Nie odczytano całego artykułu.",
+      "web_reference": "turn185view5"
+    },
+    {
+      "id": "SRC-AUDIT-W074-A",
+      "title": "Mental Events, w: Essays on Actions and Events",
+      "url": "https://academic.oup.com/book/3354/chapter-abstract/144438526",
+      "publisher": "Oxford University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono wydanie zbioru 2001 i rozdz.11 Mental Events, s.207–228. Strona odsyłała do niedostępnego CDN; nie odczytano pełnego eseju ani pierwodruku 1970.",
+      "web_reference": "turn180search0"
+    },
+    {
+      "id": "SRC-AUDIT-W075-A",
+      "title": "Empiricism and the Philosophy of Mind",
+      "url": "https://www.hup.harvard.edu/books/9780674251557",
+      "publisher": "Harvard University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono odrębne wydanie eseju Sellarsa przez Harvard University Press. Otwarta strona nie udostępniła tekstu; krytyki danej bezpośredniej nie odczytano.",
+      "web_reference": "turn182search2"
+    },
+    {
+      "id": "SRC-AUDIT-W076-A",
+      "title": "Logical Investigations, Volume 2",
+      "url": "https://www.routledge.com/Logical-Investigations-Volume-2/Husserl-Moran/p/book/9780415241908",
+      "publisher": "Routledge",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono angielskie wydanie tomu II, z nowym wprowadzeniem Dermota Morana. Nie odczytano Badania V §§1–21 ani nie porównano układu z tomami polskiego przekładu.",
+      "web_reference": "turn183search1"
+    },
+    {
+      "id": "SRC-AUDIT-W077-A",
+      "title": "Ideas for a Pure Phenomenology and Phenomenological Philosophy, First Book",
+      "url": "https://hackettpublishing.com/philosophy/phenomenology/ideas-for-a-pure-phenomenology-and-phenomenological-philosophy",
+      "publisher": "Hackett",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Indeks wydawcy potwierdza przekład Dahlstroma z marca 2014. Otwarcie zakończyło się 403; nie odczytano §§27–33 i 84–90.",
+      "web_reference": "turn182search3"
+    },
+    {
+      "id": "SRC-AUDIT-W078-A",
+      "title": "Being and Time: A Revised Edition of the Stambaugh Translation",
+      "url": "https://books.google.com/books/about/Being_and_Time.html?id=ksQlnwEACAAJ",
+      "publisher": "SUNY Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Katalog wydania potwierdza tytuł poprawionej wersji przekładu Stambaugh, SUNY Press, 2010. Nie odczytano §§1–8, 12–18, 25–27 i 45–53.",
+      "web_reference": "turn183search6"
+    },
+    {
+      "id": "SRC-AUDIT-W079-A",
+      "title": "Being and Nothingness: An Essay in Phenomenological Ontology",
+      "url": "https://www.routledge.com/Being-and-Nothingness-An-Essay-in-Phenomenological-Ontology/Sartre/p/book/9780367461409",
+      "publisher": "Routledge",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono przekład Sarah Richmond; rok 2018 potwierdza bibliografia recenzji JSTOR. Otwarcie strony wydawcy: 403. Nie odczytano części I, rozdz.II.",
+      "web_reference": "turn183search3"
+    },
+    {
+      "id": "SRC-AUDIT-W080-A",
+      "title": "The Second Sex",
+      "url": "https://www.penguinrandomhouse.com/books/10379/the-second-sex-by-simone-de-beauvoir-newly-translated-by-constance-borde-and-sheila-malovany/",
+      "publisher": "Vintage",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono wydanie i tłumaczki w metryce wydawcy. Nie odczytano wstępu do tomu I ani zakończenia tomu II.",
+      "web_reference": "turn194view6"
+    },
+    {
+      "id": "SRC-AUDIT-W081-A",
+      "title": "Phenomenology of Perception",
+      "url": "https://www.taylorfrancis.com/books/mono/10.4324/9780203720714/phenomenology-perception-maurice-merleau-ponty-donald-landes-taylor-carman-claude-lefort",
+      "publisher": "Routledge",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono tytuł i nazwisko tłumacza w rekordzie wydawcy. Otwarcie: 403. Nie odczytano Przedmowy i I.III ani nie ustalono daty konkretnego nośnika wydania.",
+      "web_reference": "turn186search1"
+    },
+    {
+      "id": "SRC-AUDIT-W082-A",
+      "title": "Truth and Method",
+      "url": "https://openlibrary.org/books/OL31126417M/Truth_and_method",
+      "publisher": "Bloomsbury",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Katalog potwierdza wydanie paperback 2013 i rewizję przekładu. Nie odczytano części II; obecne zalecenie całości pozostaje niewystarczająco zawężone.",
+      "web_reference": "turn227view4"
+    },
+    {
+      "id": "SRC-AUDIT-W083-A",
+      "title": "The Human Condition, Second Edition Enlarged",
+      "url": "https://press.uchicago.edu/ucp/books/book/chicago/H/bo29137972",
+      "publisher": "University of Chicago Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono wydanie 2018, wprowadzenie Margaret Canovan i przedmowę Danielle Allen. Nie odczytano rozdz. I i V.",
+      "web_reference": "turn194view5"
+    },
+    {
+      "id": "SRC-AUDIT-W084-A",
+      "title": "The Work of Art in the Age of Its Technological Reproducibility, Second Version",
+      "url": "https://arl.human.cornell.edu/linked%20docs/Benjamin_Work_of_Art_in_the_Age_of_Its_Technological_Reproducibility_Second_Version.pdf",
+      "publisher": "The Belknap Press of Harvard University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono etykietę SECOND VERSION, początek eseju, notę przekładu Jephcott/Zohn i kartę tytułową tomu pod redakcją Jenningsa, Doherty i Levina. Nie wykonano kolacji wszystkich sekcji.",
+      "web_reference": "turn194view1"
+    },
+    {
+      "id": "SRC-AUDIT-W085-A",
+      "title": "Dialectic of Enlightenment",
+      "url": "https://www.sup.org/books/theory-and-philosophy/dialectic-enlightenment",
+      "publisher": "Stanford University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono akademickie wydanie z przekładem Jephcotta i redakcją Gunzelina Schmida Noerra. Samego tekstu dwóch wybranych esejów nie odczytano.",
+      "web_reference": "turn187search2"
+    },
+    {
+      "id": "SRC-AUDIT-W086-A",
+      "title": "The Theory of Communicative Action, Volume 1: Reason and the Rationalization of Society",
+      "url": "https://archive.org/details/theoryofcommunic01habe",
+      "publisher": "Beacon Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę katalogową i rozróżnienie tomów 1 i 2. Nie odczytano rozdz. I tomu 1 ani nie skolacjonowano konkretnej wersji przekładu.",
+      "web_reference": "turn227view2"
+    },
+    {
+      "id": "SRC-AUDIT-W087-A",
+      "title": "Discipline and Punish: The Birth of the Prison",
+      "url": "https://archive.org/details/disciplinepunish0000fouc_j5k6",
+      "publisher": "Internet Archive (rekord wydania)",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Katalogowy spis treści potwierdza Part Three: Discipline, rozdział 3 Panopticism. Nie odczytano tekstu rozdziału; roku i tłumacza tej kopii nie przeniesiono bez kontroli metryki.",
+      "web_reference": "turn227view3"
+    },
+    {
+      "id": "SRC-AUDIT-W088-A",
+      "title": "Of Grammatology, Fortieth Anniversary Edition",
+      "url": "https://www.press.jhu.edu/books/title/11199/grammatology",
+      "publisher": "Johns Hopkins University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono edycję 2016 i rewizję przekładu Spivak. Nie odczytano wskazanych rozdziałów ani nie potwierdzono dokładnych granic fragmentu o niebezpiecznym suplemencie.",
+      "web_reference": "turn194view3"
+    },
+    {
+      "id": "SRC-AUDIT-W089-A",
+      "title": "Margins of Philosophy",
+      "url": "https://press.uchicago.edu/ucp/books/book/chicago/M/bo24847024.html",
+      "publisher": "University of Chicago Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Spis wydawcy potwierdza esej Différance w tomie Margins of Philosophy. Dane przekładu i rok 1982 potwierdzone; samego eseju nie odczytano.",
+      "web_reference": "turn194view4"
+    },
+    {
+      "id": "SRC-AUDIT-W090-A",
+      "title": "Rekord katalogowy",
+      "url": "https://archive.org/details/totalityinfinity0000levi",
+      "publisher": "Internet Archive (rekord katalogowy)",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono tytuł angielskiego wydania w katalogu. Kopia ma ograniczony dostęp; nie odczytano The Same and the Other i nie zatwierdzono konkretnego przekładu.",
+      "web_reference": "turn227view0"
+    },
+    {
+      "id": "SRC-AUDIT-W091-A",
+      "title": "A Theory of Justice, Revised Edition",
+      "url": "https://www.production.hup.harvard.edu/file/feeds/PDF/9780674042582_sample.pdf",
+      "publisher": "The Belknap Press of Harvard University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Indeks próbki wydawcy potwierdza Revised Edition i copyright 1971/1999. Otwarta strona nie udostępniła tekstu PDF; nie skolacjonowano §§1–4, 11–17, 20–26.",
+      "web_reference": "turn193search0"
+    },
+    {
+      "id": "SRC-AUDIT-W092-A",
+      "title": "Anarchy, State, and Utopia",
+      "url": "https://www.bard.edu/library/pdfs/archives/2023/06/Nozick-AnarchyStateAndUtopia.pdf",
+      "publisher": "Basic Books",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Otworzono dziewięciostronicowy wyciąg zawierający wstęp i podziękowania. Nie zawiera on odczytanej teorii uprawnień z II.7.I; nie zatwierdzono lokalizatora na tej podstawie.",
+      "web_reference": "turn213view1"
+    },
+    {
+      "id": "SRC-AUDIT-W093-A",
+      "title": "Reasons and Persons",
+      "url": "https://academic.oup.com/book/12484",
+      "publisher": "Oxford University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę katalogową OUP tego wydania (23 stycznia 1986), abstrakt i spis części III rozpoczynającej się od rozdz.10. Nie odczytano rozdz.10–19; nie zamieniano daty tego wydania na rok pierwodruku 1984.",
+      "web_reference": "turn213view2"
+    },
+    {
+      "id": "SRC-AUDIT-W094-A",
+      "title": "Natural Goodness",
+      "url": "https://academic.oup.com/book/10657",
+      "publisher": "Oxford University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano bibliografię i opis rozdz.1–4 w abstrakcie wydawcy, w tym rozdz.4 o racjonalności praktycznej. Tekstu rozdziałów nie odczytano.",
+      "web_reference": "turn213view3"
+    },
+    {
+      "id": "SRC-AUDIT-W095-A",
+      "title": "Intention, 2nd edition",
+      "url": "https://openlibrary.org/books/OL6792447M/Intention",
+      "publisher": "Harvard University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono metrykę drugiego wydania Harvard 2000. Nie odczytano §§1–32; nie przeniesiono paginacji z innej edycji.",
+      "web_reference": "turn207search4"
+    },
+    {
+      "id": "SRC-AUDIT-W096-A",
+      "title": "Ethics and the Limits of Philosophy",
+      "url": "https://www.routledge.com/Ethics-and-the-Limits-of-Philosophy/Williams/p/book/9780415399845",
+      "publisher": "Routledge",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono tytuł wydania w Routledge. Nie odczytano rozdz.1, 6 i 9 ani nie przypisano daty konkretnego wznowienia bez odczytu metryki.",
+      "web_reference": "turn207search1"
+    },
+    {
+      "id": "SRC-AUDIT-W097-A",
+      "title": "Epistemic Injustice: Power and the Ethics of Knowing",
+      "url": "https://academic.oup.com/book/32817",
+      "publisher": "Oxford University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę i spis wydawcy potwierdzający rozdz.7 Hermeneutical Injustice. Nie odczytano tekstu rozdz.1 i 7.",
+      "web_reference": "turn213view4"
+    },
+    {
+      "id": "SRC-AUDIT-W098-A",
+      "title": "Is Justified True Belief Knowledge?",
+      "url": "https://courses.physics.illinois.edu/phys419/sp2019/Gettier.pdf",
+      "publisher": "Analysis",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono metrykę Analysis 23(6), June 1963, s.121–123, oraz Case I (praca i dziesięć monet) i Case II (Ford i Brown w Barcelonie). Plik zawiera dodatkową stronę metadanych JSTOR, która nie jest stroną artykułu.",
+      "web_reference": "turn213view8"
+    },
+    {
+      "id": "SRC-AUDIT-W099-A",
+      "title": "What Is It Like to Be a Bat?",
+      "url": "https://philosophy.uconn.edu/wp-content/uploads/sites/365/2020/03/Nagel-What-is-it-like-to-be-a-bat.pdf",
+      "publisher": "The Philosophical Review",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono metrykę The Philosophical Review 83(4), October 1974, s.435–450, początkową stronę 435 i końcową 450. Odczytano wyciąg o echolokacji i obcym punkcie widzenia; nie wykonano kolacji całego argumentu.",
+      "web_reference": "turn213view5"
+    },
+    {
+      "id": "SRC-AUDIT-W100-A",
+      "title": "Minds, Brains, and Programs",
+      "url": "https://home.csulb.edu/~cwallis/382/readings/482/searle.minds.brains.programs.bbs.1980.pdf",
+      "publisher": "Behavioral and Brain Sciences / Cambridge University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano tytuł i abstrakt pierwodruku oraz granicę: na s.424 zaczyna się Open Peer Commentary. Nagłówek 417–457 obejmuje cały pakiet debaty, nie tylko artykuł główny.",
+      "web_reference": "turn213view6"
+    },
+    {
+      "id": "SRC-AUDIT-W101-A",
+      "title": "The Logic of Scientific Discovery",
+      "url": "https://archive.org/details/logicofscientifi0000popp_s7y7",
+      "publisher": "Routledge Classics",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono katalog wydania Routledge 2002 i informację o pierwszym angielskim wydaniu 1959. Nie odczytano rozdz.I–V ani dodatków.",
+      "web_reference": "turn208search6"
+    },
+    {
+      "id": "SRC-AUDIT-W102-A",
+      "title": "The Structure of Scientific Revolutions, 50th Anniversary Edition",
+      "url": "https://press.uchicago.edu/ucp/books/book/chicago/S/bo13179781.html",
+      "publisher": "University of Chicago Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Oficjalny spis potwierdza rozdz.II–V, X–XIII i Postscript-1969 w wydaniu czwartym 2012. Nie odczytano samych rozdziałów i posłowia.",
+      "web_reference": "turn213view7"
+    },
+    {
+      "id": "SRC-AUDIT-W103-A",
+      "title": "Falsification and the Methodology of Scientific Research Programmes, w: Criticism and the Growth of Knowledge",
+      "url": "https://www.cambridge.org/core/books/criticism-and-the-growth-of-knowledge/falsification-and-the-methodology-of-scientific-research-programmes/B1AAD974814D6E7BF35E6449691AA58F",
+      "publisher": "Cambridge University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Metryka wydawcy potwierdza esej w tomie Criticism and the Growth of Knowledge, 1970, s.91–196. Odczytano informacje i bibliografię; nie pełny esej.",
+      "web_reference": "turn220view1"
+    },
+    {
+      "id": "SRC-AUDIT-W104-A",
+      "title": "Rekord katalogowy",
+      "url": "https://archive.org/details/againstmethodout00feye",
+      "publisher": "Internet Archive (rekord katalogowy)",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Znaleziony katalog dotyczy wydania 1978, a karta wymaga pierwszego wydania. Nie utożsamiono go z pierwszym wydaniem 1975 i nie sprawdzono numeracji rozdz.1–4. Konieczna dalsza kontrola właściwej edycji.",
+      "web_reference": "turn211search1"
+    },
+    {
+      "id": "SRC-AUDIT-W105-A",
+      "title": "Evidence and Inquiry: Towards Reconstruction in Epistemology",
+      "url": "https://www.wiley.com/en-us/shop/general-philosophy/evidence-and-inquiry-towards-reconstruction-in-epistemology-p-9780631196792",
+      "publisher": "Wiley / Blackwell",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono tytuł publikacji Haack u wydawcy. Strona nie dostarczyła odczytu tekstu; nie zatwierdzono rozdz.4 ani konkretnego wydania na podstawie samego opisu.",
+      "web_reference": "turn211search6"
+    },
+    {
+      "id": "SRC-AUDIT-W106-A",
+      "title": "Analects: With Selections from Traditional Commentaries",
+      "url": "https://hackettpublishing.com/analects",
+      "publisher": "Hackett",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono tytuł i przekład Slingerlanda u wydawcy oraz rok 2003 w bibliografii tłumacza. Chinese Text Project i strona wydawcy nie udostępniły tekstu (403); nie sprawdzono ksiąg I–IV, VII, XII i XV.",
+      "web_reference": "turn224search0"
+    },
+    {
+      "id": "SRC-AUDIT-W107-A",
+      "title": "Mengzi: With Selections from Traditional Commentaries",
+      "url": "https://hackettpublishing.com/mengzi",
+      "publisher": "Hackett",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono przekład Van Nordena oraz wydanie 2008 w katalogu. Nie odczytano 1A, 2A, 6A ani szczegółowo 2A6 i 6A1–8; CText zwrócił 403.",
+      "web_reference": "turn224search1"
+    },
+    {
+      "id": "SRC-AUDIT-W108-A",
+      "title": "Xunzi: The Complete Text",
+      "url": "https://catalog.princeton.edu/catalog/9987837183506421",
+      "publisher": "Princeton University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Zidentyfikowano kompletny przekład Huttona w katalogu Princeton oraz bibliografii tłumacza. Otwarty katalog zatrzymał się na weryfikacji połączenia; CText zwrócił 403. Nie sprawdzono rozdz.1, 19, 22, 23.",
+      "web_reference": "turn224search14"
+    },
+    {
+      "id": "SRC-AUDIT-W109-A",
+      "title": "The Mozi: A Bilingual Edition. A Complete Translation",
+      "url": "https://cup.cuhk.edu.hk/index.php?product_id=359&route=product%2Fproduct",
+      "publisher": "The Chinese University of Hong Kong Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Metryka wydawcy potwierdza przekład Johnstona i wydanie 2009/01. Nie odczytano rozdz.14–16; CText zwrócił 403. Nie utożsamiono bez sprawdzenia tego wydania z dystrybucją Columbia 2010.",
+      "web_reference": "turn226view3"
+    },
+    {
+      "id": "SRC-AUDIT-W110-A",
+      "title": "The Daodejing of Laozi",
+      "url": "https://hackettpublishing.com/the-daodejing-of-laozi",
+      "publisher": "Hackett",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono edycję Ivanhoe’a i bibliografię 2002 w katalogu Internet Archive. CText i otwarcie wydawcy: 403. Nie skolacjonowano 81 rozdziałów ani porównania dwóch przekładów.",
+      "web_reference": "turn225search0"
+    },
+    {
+      "id": "SRC-AUDIT-W111-A",
+      "title": "The Complete Works of Zhuangzi",
+      "url": "https://openlibrary.org/books/OL28390451M/The_Complete_works_of_Zhuangzi",
+      "publisher": "Columbia University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Katalog potwierdza tytuł i wydanie Columbia 2013; metryka skanu bibliograficznego identyfikuje przekład Watsona i wcześniejszy tytuł 1968. Nie odczytano rozdz.1–7; CText zwrócił 403.",
+      "web_reference": "turn241view3"
+    },
+    {
+      "id": "SRC-AUDIT-W112-A",
+      "title": "The Early Upanisads: Annotated Text and Translation",
+      "url": "https://academic.oup.com/book/50014",
+      "publisher": "Oxford University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano opis pełnego wydania z sanskrytem, przekładem i konkordancją dwóch recenzji Brihadaranyaki. Nie odczytano Chandogya VI.8–16, Brihadaranyaka II.4 ani IV.5.",
+      "web_reference": "turn226view6"
+    },
+    {
+      "id": "SRC-AUDIT-W113-A",
+      "title": "The Bhagavad Gita",
+      "url": "https://global.oup.com/academic/product/the-bhagavad-gita-9780199538126",
+      "publisher": "Oxford University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Potwierdzono wydanie przekładu Johnsona w Oxford World’s Classics. Strona nie udostępniła tekstu; nie zweryfikowano rozdz.II, III, VI, XIII ani numeracji w obrębie XIII.",
+      "web_reference": "turn222search2"
+    },
+    {
+      "id": "SRC-AUDIT-W114-A",
+      "title": "The Fundamental Wisdom of the Middle Way",
+      "url": "https://global.oup.com/academic/product/the-fundamental-wisdom-of-the-middle-way-9780195093360",
+      "publisher": "Oxford University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Oficjalny opis potwierdza przekład Garfielda oparty na tybetańskiej wersji Mulamadhyamakakariki i jego komentarz. Nie odczytano rozdz.I, XV, XVIII, XXIV, XXV ani XXIV.18–19.",
+      "web_reference": "turn219search7"
+    },
+    {
+      "id": "SRC-AUDIT-W115-A",
+      "title": "The Treatise in Twenty Verses on Consciousness Only, w: Three Texts on Consciousness Only",
+      "url": "https://archive.org/download/cheng-weishi-lun/Cheng%20Weishi%20Lun%20%28Three%20Texts%20on%20Consciousness%20Only%29.pdf",
+      "publisher": "Numata Center for Buddhist Translation and Research",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę, wstęp tłumacza oraz początek tekstu z autokomentarzem. Cook wyraźnie podaje 21 strof w wersji chińskiej i 22 w sanskryckiej; pierwsza chińska odpowiada drugiej sanskryckiej. Potwierdzono, że nie wolno stosować jednego liczenia bez nazwania wersji. Odczytano też strofy (20) i końcową (21) z dalszą prozą, potwierdzając ich rzeczywistą numerację w tekście.",
+      "web_reference": "turn227view5"
+    },
+    {
+      "id": "SRC-AUDIT-W116-A",
+      "title": "The Vedanta-Sutras with the Commentary by Sankaracharya, Part I",
+      "url": "https://sacred-texts.com/hin/sbe34/sbe34007.htm",
+      "publisher": "Clarendon Press; reedycja elektroniczna Internet Sacred Text Archive",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano partie o wzajemnym nałożeniu podmiotu i przedmiotu oraz avidya, poprzedzające komentarz I.1.1. To Adhyasabhasya; nie mylić ze wstępem angielskiego tłumacza, który na WisdomLib również nosi tytuł Introduction. Zakończenie wstępu prowadzi bezpośrednio do zdania wprowadzającego pierwszą sutrę.",
+      "web_reference": "turn243view0"
+    },
+    {
+      "id": "SRC-AUDIT-W117-A",
+      "title": "Shobogenzo: The True Dharma-Eye Treasury, Volume I, Second Printing",
+      "url": "https://www.bdk.or.jp/document/dgtl-dl/dBET_T2582_Shobogenzo1_2009.pdf",
+      "publisher": "Numata Center for Buddhist Translation and Research",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono metrykę, Genjō-kōan (The Realized Universe) i jego zakończenie oraz Uji (Existence-Time), z wyciągiem tekstu i zakończeniem. Numerację rozdziałów tej edycji traktowano jako lokalną, nie uniwersalny numer zwoju.",
+      "web_reference": "turn221view7"
+    },
+    {
+      "id": "SRC-AUDIT-W118-A",
+      "title": "Black Skin, White Masks",
+      "url": "https://groveatlantic.com/book/black-skin-white-masks/",
+      "publisher": "Grove Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Metryka wydawcy potwierdza nowy przekład Philcoxa z 10 września 2008. Nie odczytano rozdz.V i nie sprawdzono jego tytułu w spisie tej konkretnej edycji.",
+      "web_reference": "turn221view10"
+    },
+    {
+      "id": "SRC-AUDIT-W119-A",
+      "title": "Cultural Universals and Particulars: An African Perspective",
+      "url": "https://iupress.org/9780253210807/cultural-universals-and-particulars/",
+      "publisher": "Indiana University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono metrykę paperback/ebook z January 1997 i opis wydawcy. Katalog Internet Archive rejestruje też 1996; nie utożsamiono tych nośników. Nie odczytano całej książki ani nie ustalono węższego wyboru esejów.",
+      "web_reference": "turn221view9"
+    },
+    {
+      "id": "SRC-AUDIT-W120-A",
+      "title": "African Philosophy: Myth and Reality, Second Edition",
+      "url": "https://iupress.org/9780253210968/african-philosophy-second-edition/",
+      "publisher": "Indiana University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono wydanie 1996 i oficjalny spis: Part One: Arguments, rozdz.1 An alienated literature. Tekstu rozdziału nie odczytano; numer 1 ustalono tylko ze spisu wydawcy.",
+      "web_reference": "turn221view8"
+    },
+    {
+      "id": "SRC-AUDIT-W065-B",
+      "title": "Tractatus Logico-Philosophicus, tekst równoległy",
+      "url": "https://people.umass.edu/klement/tlp/tlp.html",
+      "publisher": "Kevin C. Klement / University of Massachusetts Amherst",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano tabelaryczny niemiecki tekst i dwa przekłady Klementa; potwierdzono tezę 2.225 i wskazanie 4.1212 w indeksie. Nie skolacjonowano każdej tezy od 1 do 7 ani wszystkich granic 2.1–2.225 i 4.01–4.1212.",
+      "web_reference": "turn252view3"
+    },
+    {
+      "id": "SRC-AUDIT-W055-A",
+      "title": "Capital: Critique of Political Economy, Volume 1 (trans. P. Reitter), Karl Marx (2024) — bibliografia recenzji",
+      "url": "https://repository.londonmet.ac.uk/10716/",
+      "publisher": "London Metropolitan University Repository",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Bibliografia akademickiej recenzji, nie tekst dzieła Marksa.",
+      "web_reference": "turn266view1"
+    },
+    {
+      "id": "SRC-AUDIT-W014-B",
+      "title": "Outlines of Scepticism — rekord biblioteczny",
+      "url": "https://archive.org/details/outlinesofscepti0000sext",
+      "publisher": "Internet Archive",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Bibliografia przekładu Julii Annas i Jonathana Barnesa; tekst ograniczony dostępem.",
+      "web_reference": "turn124search8"
+    },
+    {
+      "id": "SRC-AUDIT-W019-B",
+      "title": "Five Texts — katalog biblioteki USI",
+      "url": "https://library.usi.edu/record/172824?ln=en",
+      "publisher": "University of Southern Indiana Library",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Antologia Spade’a, rok 1994, obecność Glosses on Porphyry; bez odczytu glosy.",
+      "web_reference": "turn132search8"
+    },
+    {
+      "id": "SRC-AUDIT-W028-B",
+      "title": "Five Texts — spis wydania",
+      "url": "https://books.google.com/books/about/Five_Texts_on_the_Mediaeval_Problem_of_U.html?id=bqktAwAAQBAJ",
+      "publisher": "Google Books / Hackett",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Indeks spisu: Six Questions on Individuation from Ordinatio II, d.3, part1, qq.1–6; bez odczytu tekstu.",
+      "web_reference": "turn132search9"
+    },
+    {
+      "id": "SRC-AUDIT-W076-B",
+      "title": "Logical Investigations, Volume 1 — opis serii",
+      "url": "https://www.routledge.com/Logical-Investigations-Volume-1/Dummett-Findlay-Husserl-Moran/p/book/9780415241892",
+      "publisher": "Routledge",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Dane o przekładzie Findlaya, redakcji Morana i wydaniu 2001. Nie Badanie V.",
+      "web_reference": "turn180search3"
+    },
+    {
+      "id": "SRC-AUDIT-W079-B",
+      "title": "Recenzja przekładu Sarah Richmond",
+      "url": "https://www.jstor.org/stable/pdf/48596058.pdf",
+      "publisher": "JSTOR",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Dane bibliograficzne przekładu Routledge 2018; bez traktowania recenzji jako tekstu Sartre’a.",
+      "web_reference": "turn183search11"
+    },
+    {
+      "id": "SRC-AUDIT-W106-B",
+      "title": "Analects of Confucius (2003) — bibliografia tłumacza",
+      "url": "https://www.edwardslingerland.com/academic-books/analects-of-confucius",
+      "publisher": "Edward Slingerland",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Rok i tytuł przekładu potwierdzone w bibliografii tłumacza.",
+      "web_reference": "turn224search4"
+    },
+    {
+      "id": "SRC-AUDIT-W107-B",
+      "title": "Mengzi — rekord wydania",
+      "url": "https://books.google.com/books/about/Mengzi_with_Selections_from_Traditional.html?id=9acJa4FrX1IC",
+      "publisher": "Google Books / Hackett",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Bibliografia przekładu Van Nordena: 2008; bez tekstu wyboru.",
+      "web_reference": "turn224search9"
+    },
+    {
+      "id": "SRC-AUDIT-W108-B",
+      "title": "Xunzi: The Complete Text — bibliografia tłumacza",
+      "url": "https://www.academia.edu/11571146/Xunzi_The_Complete_Text",
+      "publisher": "Eric L. Hutton / Academia.edu",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Profil tłumacza wskazuje tytuł i rok 2014; nie odczytano dostępnego po logowaniu pliku.",
+      "web_reference": "turn244search5"
+    },
+    {
+      "id": "SRC-AUDIT-W110-B",
+      "title": "The Daodejing of Laozi — katalog wydania",
+      "url": "https://archive.org/details/daodejingoflaozi00ivan",
+      "publisher": "Internet Archive",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Katalog: Ivanhoe, Hackett, 2002; bez tekstu rozdziałów.",
+      "web_reference": "turn225search13"
+    },
+    {
+      "id": "SRC-AUDIT-W111-B",
+      "title": "The Complete Works of Zhuangzi — metryka skanu",
+      "url": "https://worldwideway.org/pdfbks/zhuangzi.pdf",
+      "publisher": "Columbia University Press / kopia Worldwideway",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Indeks metryki: przekład Burtona Watsona, wydanie Columbia 2013, wzmianka o poprzedniej edycji 1968. Nie odczytano rozdz.1–7.",
+      "web_reference": "turn244search8"
+    },
+    {
+      "id": "SRC-AUDIT-W030-B",
+      "title": "Meister Eckhart: The Essential Sermons, Commentaries, Treatises, and Defense — metryka i zakres kontroli",
+      "url": "https://books.google.com/books/about/Meister_Eckhart_the_Essential_Sermons_Co.html?id=YAYxzu8zqK8C",
+      "publisher": "Paulist Press / katalog Google Books",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę przekładu Colledge’a i McGinna (Paulist Press, 1981) oraz spis, który umieszcza On Detachment na s.283, przed Notes na s.293. Potwierdzono obecność utworu; nie odczytano traktatu ani dyskusji jego atrybucji.",
+      "web_reference": "turn343view3"
+    },
+    {
+      "id": "SRC-AUDIT-W049-B",
+      "title": "The Phenomenology of Spirit — metryka i zakres kontroli",
+      "url": "https://assets.cambridge.org/97805218/55792/frontmatter/9780521855792_frontmatter.pdf",
+      "publisher": "Cambridge University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano kartę tytułową, metrykę wydania Pinkarda2018 i spis: Preface s.3, Introduction s.49, Self-Consciousness s.102. Nie odczytano w tym materiale tekstu IV A i nie skolacjonowano §§178–196.",
+      "web_reference": "turn341view0"
+    },
+    {
+      "id": "SRC-AUDIT-W051-B",
+      "title": "Elements of the Philosophy of Right — metryka i zakres kontroli",
+      "url": "https://assets.cambridge.org/97805213/48881/copyright/9780521348881_copyright_info.pdf",
+      "publisher": "Cambridge University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Potwierdzono metrykę wydania Nisbet/Wood1991. Dodatkowo odczytano w wyciągu Columbia fragment o własności, m.in. §§59–62, spoza przyjętego tu zakresu lektury. Nie skolacjonowano zalecanych §§1–33 ani142–157.",
+      "web_reference": "turn343view1"
+    },
+    {
+      "id": "SRC-AUDIT-W051-C",
+      "title": "Elements of the Philosophy of Right — wyciąg z rozdziału o własności",
+      "url": "https://hegel1313.law.columbia.edu/files/2026/05/Hegel_Elements-of-the-Philosophy-of-Right.pdf",
+      "publisher": "Columbia Law School / Cambridge University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Metryka Nisbet/Wood1991 oraz fragmenty własności, w tym §§59–62. Nie pełny tekst książki ani wskazanych w kanonie zakresów.",
+      "web_reference": "turn343view2"
+    },
+    {
+      "id": "SRC-AUDIT-W090-B",
+      "title": "Totality and Infinity: An Essay on Exteriority — metryka i zakres kontroli",
+      "url": "https://search.worldcat.org/en/title/110093",
+      "publisher": "Duquesne University Press / WorldCat",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano rekord bibliograficzny: Lingis, Duquesne University Press, 1969. Nie odczytano The Same and the Other i nie potwierdzono jego granic w tym egzemplarzu.",
+      "web_reference": "turn341view3"
+    },
+    {
+      "id": "SRC-AUDIT-W104-B",
+      "title": "Against Method: Outline of an Anarchistic Theory of Knowledge — metryka i zakres kontroli",
+      "url": "https://catalogue.nla.gov.au/catalog/1111078",
+      "publisher": "NLB / National Library of Australia",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Indeks katalogu National Library of Australia identyfikuje wydanie NLB1975. Pełne otwarcie rekordu nie powiodło się. Tekstu wstępu i rozdz.1–4 pierwszego wydania nie odczytano ani nie porównano z późniejszymi wydaniami.",
+      "web_reference": "turn341search1"
+    },
+    {
+      "id": "SRC-AUDIT-W104-C",
+      "title": "Against Method (NLB1975) — metryka Google Books",
+      "url": "https://books.google.com/books/about/Against_method.html?id=HuQIAQAAIAAJ",
+      "publisher": "Google Books / NLB",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Odczytano metrykę Google Books: NLB1975, 339 stron, ISBN0902308912. Pole wydania w tym rekordzie brzmi „2, illustrated, reprint”; sam opis nie potwierdza pierwszego nakładu. Tekstu wstępu i rozdz.1–4 nie odczytano ani nie porównano z późniejszymi wersjami.",
+      "web_reference": "turn345view0"
+    }
+  ],
+  "summary": {
+    "records": 120,
+    "primary_opened": 59,
+    "selected_locators_checked": 33,
+    "editions_identified": 120,
+    "sources": 142,
+    "source_access": {
+      "opened_extracts": 100,
+      "search_index_only": 42
+    },
+    "independent_peer_review": false
+  }
+}

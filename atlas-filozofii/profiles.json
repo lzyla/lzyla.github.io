@@ -1,0 +1,555 @@
+{
+  "metadata": {
+    "version": "0.5",
+    "updated_on": "2026-10-26",
+    "new_profiles": 4,
+    "existing_comparison_profiles": 18,
+    "total_profiles": 22,
+    "expected_total": 150,
+    "new_profile_words": 2039,
+    "new_sources": 12,
+    "source_access": {
+      "opened_extracts": 10,
+      "search_index_only": 2
+    },
+    "missing_ids": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P012",
+      "P013",
+      "P014",
+      "P015",
+      "P016",
+      "P017",
+      "P018",
+      "P019",
+      "P020",
+      "P021",
+      "P022",
+      "P023",
+      "P024",
+      "P025",
+      "P026",
+      "P027",
+      "P028",
+      "P029",
+      "P030",
+      "P031",
+      "P032",
+      "P033",
+      "P034",
+      "P035",
+      "P036",
+      "P037",
+      "P038",
+      "P039",
+      "P040",
+      "P041",
+      "P042",
+      "P043",
+      "P044",
+      "P045",
+      "P046",
+      "P047",
+      "P048",
+      "P049",
+      "P050",
+      "P051",
+      "P052",
+      "P053",
+      "P054",
+      "P055",
+      "P056",
+      "P057",
+      "P058",
+      "P059",
+      "P060",
+      "P061",
+      "P062",
+      "P063",
+      "P064",
+      "P065",
+      "P066",
+      "P067",
+      "P068",
+      "P069",
+      "P070",
+      "P071",
+      "P072",
+      "P073",
+      "P074",
+      "P075",
+      "P076",
+      "P077",
+      "P078",
+      "P079",
+      "P080",
+      "P081",
+      "P082",
+      "P083",
+      "P084",
+      "P085",
+      "P086",
+      "P087",
+      "P088",
+      "P089",
+      "P090",
+      "P091",
+      "P092",
+      "P093",
+      "P094",
+      "P095",
+      "P096",
+      "P097",
+      "P098",
+      "P099",
+      "P100",
+      "P101",
+      "P102",
+      "P103",
+      "P104",
+      "P105",
+      "P106",
+      "P107",
+      "P108",
+      "P109",
+      "P110",
+      "P111",
+      "P112",
+      "P113",
+      "P114",
+      "P115",
+      "P116",
+      "P117",
+      "P118",
+      "P119",
+      "P120",
+      "P121",
+      "P122",
+      "P123",
+      "P124",
+      "P125",
+      "P126",
+      "P129",
+      "P132",
+      "P133",
+      "P134",
+      "P135",
+      "P136",
+      "P137",
+      "P138",
+      "P139",
+      "P140",
+      "P141",
+      "P142",
+      "P143",
+      "P144",
+      "P145",
+      "P146",
+      "P147",
+      "P148",
+      "P149",
+      "P150"
+    ],
+    "concerns": [],
+    "independent_peer_review": false
+  },
+  "profiles": [
+    {
+      "id": "P127",
+      "title": "Zhu Xi — zasada, energia i kształcenie osądu",
+      "facets": {
+        "ontologia": "Rzeczywistość ujmuje poprzez współobecność li, czyli uporządkowania, oraz qi, czyli konkretnego tworzywa i dynamiki przemian. Nie są to dwie niezależnie istniejące substancje. Zasada pozwala rozumieć, dlaczego rzeczy mają określoną postać, lecz urzeczywistnia się zawsze w materialnych i życiowych warunkach. [SRC-PROFILE-P127-A]",
+        "poznanie": "Badanie rzeczy oznacza stopniowe rozpoznawanie ich uporządkowania, także w stosunkach społecznych i własnym postępowaniu. Lektura klasyków wymaga sprawdzania rozumienia w praktyce. Samo zapamiętanie komentarza nie daje jeszcze trafnego osądu sytuacji ani zdolności odpowiedniego działania. [SRC-PROFILE-P127-B]",
+        "podmiot": "Serce i umysł tworzą ośrodek poznania, odczuwania i odpowiedzi moralnej. Natura człowieka jest dobra jako uporządkowanie, ale jakość konkretnego qi może utrudniać jej wyrażanie. Doskonalenie nie polega więc na stworzeniu człowieczeństwa od początku, lecz na usuwaniu jego zakłóceń.",
+        "etyka": "Życzliwość, powinność, stosowność i mądrość wymagają wychowania uczuć oraz uwagi. Szacunek lub skupiona powaga nie oznacza stałego napięcia ani odwrócenia od innych. Ma zapobiegać temu, aby własny interes zasłaniał wymagania sytuacji i relacji.",
+        "metoda": "Zhu łączy analizę terminów, komentarz do Czterech Ksiąg i rozmowę z uczniami. Jego synteza zachowuje różnice między tekstami, choć organizuje je wokół wspólnego programu samokształcenia. Li jako zasada nie jest tym samym słowem co li oznaczające rytuał.",
+        "problem": "Podstawowe pytanie brzmi: jak wyjaśnić wspólne normatywne możliwości ludzi bez pomijania realnych różnic charakteru i wychowania? Odpowiedź ma powiązać kosmologię z odpowiedzialnością. Trudność polega na określeniu, kiedy opis naturalnego uporządkowania uzasadnia normę postępowania."
+      },
+      "work_ids": [],
+      "concept_ids": [
+        "C771",
+        "C763",
+        "C764",
+        "C765",
+        "C766",
+        "C537"
+      ],
+      "sections": [
+        {
+          "title": "Jak kosmologia łączy się z wychowaniem",
+          "body": "Zhu nie traktuje świata przyrody jako obojętnego tła moralności. Wzorce organizujące życie mają pomagać zrozumieć również odpowiedzialność człowieka. Nie wynika z tego, że każde zastane urządzenie społeczne jest dobre. Konkretne qi może być mętne lub nieharmonijne, a zwyczaj wymaga oceny. Powiązanie natury i praktyki zachęca do pytania, które relacje umożliwiają pełniejsze ujawnienie ludzkich zdolności. Edytorskie oddzielenie zasady od rytuału jest tutaj konieczne: krytyka określonego obrzędu nie jest automatycznie odrzuceniem uporządkowania rzeczywistości. [SRC-PROFILE-P127-A]"
+        },
+        {
+          "title": "Rekonstrukcja argumentu za badaniem rzeczy",
+          "body": "Rekonstrukcja dydaktyczna przebiega następująco. Pierwsza przesłanka: człowiek dysponuje zdolnością moralnej odpowiedzi, ale osąd może zostać przesłonięty przez przyzwyczajenia i interes. Druga: trafne działanie wymaga rozpoznania konkretnych okoliczności, a nie wyłącznie posiadania dobrych intencji. Trzecia: systematyczne badanie tekstów, zachowań i relacji pozwala korygować częściowe rozumienie. Wniosek: kształcenie moralne musi obejmować poznawczą pracę nad światem. Nie jest to dowód, że każda szkolna procedura badania będzie skuteczna. Pokazuje raczej, dlaczego sam wysiłek woli nie wystarcza do mądrego postępowania. [SRC-PROFILE-P127-B]"
+        },
+        {
+          "title": "Zarzut dualizmu i problem normatywności",
+          "body": "Czy rozróżnienie li i qi nie wprowadza jednak dwóch bytów, mimo zaprzeczeń? Można odpowiedzieć, że to rozróżnienie funkcji wyjaśniających: ta sama rzecz jest konkretna i uporządkowana. Zarzut wraca, gdy li otrzymuje pierwszeństwo normatywne i ma tłumaczyć doskonały wzorzec, podczas gdy wszelkie niepowodzenia przypisuje się qi. Czy system może wówczas rozpoznać błędny ideał, czy tylko niedoskonałe wykonanie? To pytanie krytyczne, nie teza Zhu. Wymaga porównania jego uwag o wzajemnej zależności obu pojęć z opisem moralnej doskonałości. [SRC-PROFILE-P127-A]"
+        },
+        {
+          "title": "Recepcja i ryzyko szkolnej ortodoksji",
+          "body": "Komentarze Zhu stały się podstawą nauczania i egzaminów, co nadało jego interpretacji wyjątkową siłę instytucjonalną. Powstało napięcie między otwartym badaniem a autorytetem uznanego objaśnienia. Dzisiejszy czytelnik powinien odróżniać projekt filozoficzny od późniejszej praktyki egzaminacyjnej. Wybór rozmów Zhuzi yulei pozwala zobaczyć odpowiedzi zależne od pytań uczniów, a nie tylko gładki katalog definicji. Dla współczesnej edukacji ważne pozostaje pytanie, czy ocenianie wiedzy nagradza samodzielny osąd, czy jedynie odtwarzanie słownictwa poprawności. [SRC-PROFILE-P127-C]"
+        }
+      ],
+      "questions": [
+        {
+          "level": "Foundation",
+          "question": "Czym różni się li jako zasada od qi i od li oznaczającego rytuał?"
+        },
+        {
+          "level": "Advanced",
+          "question": "Odtwórz argument za badaniem rzeczy i wskaż, której przesłanki nie przyjmie zwolennik wystarczalności dobrych intencji."
+        },
+        {
+          "level": "Research",
+          "question": "Porównaj ujęcia Zhu jako dualisty i myśliciela komplementarności li oraz qi, opierając porównanie na konkretnych wypowiedziach z rozmów."
+        }
+      ],
+      "additional_readings": [
+        {
+          "title": "Zhu Xi: Selections from the Classified Conversations",
+          "locator": "Wybór Zhuzi yulei w edycji Columbia University Press; bez zatwierdzonej paginacji fragmentów.",
+          "source_ids": [
+            "SRC-PROFILE-P127-C"
+          ]
+        }
+      ],
+      "status": "redakcyjne_opracowanie_dydaktyczne_bez_niezaleznej_recenzji",
+      "source_ids": [
+        "SRC-PROFILE-P127-A",
+        "SRC-PROFILE-P127-B",
+        "SRC-PROFILE-P127-C"
+      ],
+      "word_count": 509
+    },
+    {
+      "id": "P128",
+      "title": "Wang Yangming — poznanie, działanie i moralna uwaga",
+      "facets": {
+        "ontologia": "Formuła jedności serca i umysłu z zasadą nie oznacza po prostu, że świat jest dowolnym wytworem prywatnej wyobraźni. Moralny porządek nie ma być poszukiwany jak przedmiot całkowicie zewnętrzny wobec człowieka. Trzeba rozpoznać jego obecność w relacjach i odpowiedziach żywego podmiotu. [SRC-PROFILE-P128-A]",
+        "poznanie": "Wiedza moralna w mocnym sensie obejmuje praktyczną zdolność odpowiedzi. Kto deklaruje, że wie, co powinien zrobić, lecz systematycznie działa przeciwnie, może posiadać tylko powierzchowne rozpoznanie słów. Jedność poznania i działania dotyczy tego wymagającego sensu wiedzy.",
+        "podmiot": "Wrodzone poznanie dobra nie jest zbiorem gotowych reguł dla wszystkich sytuacji. Serce i umysł potrafią reagować, ale ich działanie zostaje ograniczone przez samolubne pragnienia. Podmiot doskonali się, oczyszczając uwagę i rozpoznając, jak jego cele zniekształcają ocenę innych. [SRC-PROFILE-P128-B]",
+        "etyka": "Samokształcenie powinno odbywać się podczas zwykłych obowiązków, spotkań i decyzji. Oddzielenie ćwiczenia wewnętrznego od postępowania społecznego grozi stworzeniem pozoru doskonałości. Działanie ma ujawniać, czy deklarowana życzliwość rzeczywiście obejmuje osoby, których interes przeszkadza moim planom.",
+        "metoda": "Wang posługuje się rozmową, objaśnianiem klasyków i przykładami z codzienności. Krytykuje takie rozumienie badania rzeczy, które odkłada moralną przemianę do czasu zgromadzenia ogromnej wiedzy. Nie odrzuca uczenia się, lecz kwestionuje rozdzielenie poznawania i praktycznego przekształcania własnego nastawienia.",
+        "problem": "Główny problem to nieskuteczność moralnej erudycji: dlaczego znajomość dobrych zaleceń tak łatwo współistnieje z krzywdzącym postępowaniem? Wang odpowiada zmianą pojęcia rzeczywistego poznania. Powstaje jednak pytanie, czy tym sposobem wyjaśnia słabość woli, czy usuwa ją definicyjnie."
+      },
+      "work_ids": [],
+      "concept_ids": [
+        "C767",
+        "C766",
+        "C150",
+        "C277",
+        "C763"
+      ],
+      "sections": [
+        {
+          "title": "Jedność jako program praktyczny",
+          "body": "Jedności poznania i działania nie należy sprowadzać do natychmiastowej realizacji każdego przekonania. Wiedza o geografii może pozostać nieużyta bez sprzeczności. Wang pyta przede wszystkim o rozpoznanie moralne, które dotyczy własnej odpowiedzi. Przykładem jest troska o rodzica: opanowanie definicji szacunku nie stanowi jeszcze jego pełnego poznania. Działanie dostarcza sprawdzianu, czy podmiot naprawdę dostrzega rację. Taka interpretacja pozwala rozumieć naukę jako pracę nad sposobem widzenia sytuacji, nie tylko jako dodawanie motywacji do już kompletnej wiedzy. [SRC-PROFILE-P128-A]"
+        },
+        {
+          "title": "Rekonstrukcja argumentu przeciw rozdzieleniu",
+          "body": "Proponowana rekonstrukcja ma trzy przesłanki. Po pierwsze, rozpoznanie dobra powinno obejmować znaczenie tego dobra dla mojej decyzji. Po drugie, poznanie, które pozostaje całkowicie odłączone od uwagi i odpowiedzi, nie ujmuje tego praktycznego znaczenia. Po trzecie, samolubne pragnienia mogą podtrzymywać werbalną poprawność, jednocześnie blokując właściwe rozpoznanie. Wniosek: moralna poprawa wymaga jednoczesnej pracy poznawczej i działania. Warto zauważyć ograniczenie: wniosek dotyczy wiedzy moralnej rozumianej przez Wanga, nie każdej informacji, którą człowiek potrafi prawdziwie powtórzyć. [SRC-PROFILE-P128-B]"
+        },
+        {
+          "title": "Słabość woli czy zmiana definicji wiedzy?",
+          "body": "Przeciwnik może powiedzieć: człowiek naprawdę rozpoznaje obowiązek, lecz ulega silniejszemu pragnieniu. Jeśli każde odstępstwo uznamy za brak wiedzy, teoria przestanie odróżniać niewiedzę od porażki motywacyjnej. Obrońca Wanga może wskazać różnicę między uznaniem zdania a żywym dostrzeganiem jego racji. Spór wymaga więc badania stopni rozumienia, a nie jednego testu polegającego na zapytaniu sprawcy, czy zna normę. W dydaktyce nie należy przypisywać Wangowi bez zastrzeżeń współczesnej tezy o psychologicznej niemożliwości słabości woli. [SRC-PROFILE-P128-A]"
+        },
+        {
+          "title": "Spontaniczność pod kontrolą samokształcenia",
+          "body": "Odwołanie do wrodzonej zdolności osądu może wspierać samodzielność wobec skostniałego komentarza. Może też usprawiedliwiać pochopną pewność, że własny odruch musi być dobry. Praktyczny program Wanga wymaga zatem odróżnienia moralnej wrażliwości od wygodnego impulsu. Zbiór Instructions for Practical Living dokumentuje dialogiczny sposób formowania stanowiska; nie sprawdzono tutaj numeracji poszczególnych wypowiedzi. Czytelnik może badać, jakie ćwiczenia i relacje z innymi zapobiegają utożsamieniu samopoznania z samozadowoleniem. Jest to istotny problem recepcji, zwłaszcza gdy hasło działania zastępuje cierpliwą refleksję. [SRC-PROFILE-P128-C]"
+        }
+      ],
+      "questions": [
+        {
+          "level": "Foundation",
+          "question": "Dlaczego powtórzenie normy moralnej nie musi być dla Wanga pełną wiedzą?"
+        },
+        {
+          "level": "Advanced",
+          "question": "Zrekonstruuj argument jedności poznania i działania, a następnie przedstaw zarzut definicyjnego usunięcia słabości woli."
+        },
+        {
+          "level": "Research",
+          "question": "Porównaj interpretację motywacyjną i interpretację percepcji moralnej, analizując przykłady z Instructions for Practical Living."
+        }
+      ],
+      "additional_readings": [
+        {
+          "title": "Instructions for Practical Living and Other Neo-Confucian Writings",
+          "locator": "Przekład Wing-tsit Chana; fragmenty o jedności poznania i działania, bez zatwierdzonego numeru wypowiedzi.",
+          "source_ids": [
+            "SRC-PROFILE-P128-C"
+          ]
+        }
+      ],
+      "status": "redakcyjne_opracowanie_dydaktyczne_bez_niezaleznej_recenzji",
+      "source_ids": [
+        "SRC-PROFILE-P128-A",
+        "SRC-PROFILE-P128-B",
+        "SRC-PROFILE-P128-C"
+      ],
+      "word_count": 514
+    },
+    {
+      "id": "P130",
+      "title": "Wasubandhu — doświadczenie, reprezentacja i brak trwałej jaźni",
+      "facets": {
+        "ontologia": "Korpus Wasubandhu obejmuje teksty abhidharmaiczne i jogaczarę, dlatego nie należy przypisywać wszystkim jednego niezmiennego systemu. W Wimśatice podważa konieczność zewnętrznych przedmiotów takich, jakimi przedstawia je doświadczenie. Nie jest to twierdzenie, że prywatne ego dowolnie stwarza rzeczy. [SRC-PROFILE-P130-A]",
+        "poznanie": "Poznanie wymaga badania sposobu pojawiania się przedmiotów. Sny pokazują, że lokalizacja, porządek i odczuwana rzeczywistość doświadczenia nie gwarantują jego zgodności z niezależnym obiektem. Argument ma osłabić określone uzasadnienie realizmu, a nie unieważnić wszelkie rozróżnienie poznania i błędu.",
+        "podmiot": "Buddyjska krytyka trwałego ja nie usuwa następstwa doświadczeń ani odpowiedzialności. Podmiot jest ujmowany przez zależności i ciągłość procesów. W jogaczarze analiza reprezentacji dotyczy również przeciwstawienia chwytającego podmiotu i chwytanego przedmiotu; oba mogą zostać błędnie urzeczowione.",
+        "etyka": "Analiza poznania pozostaje związana z wyzwoleniem od niewiedzy i cierpienia. Karmiczne uwarunkowanie doświadczeń nie oznacza prostego obwiniania osoby za wszystko, co ją spotyka. Wymaga teorii nawyków i skutków działania, której nie zastępuje samo hasło idealizmu.",
+        "metoda": "Wasubandhu przedstawia zarzuty przeciwnika i testuje je kontrprzykładami. Posługuje się analizą części, sposobu przedstawiania i warunków przyczynowych. [W115] trzeba czytać wraz z autokomentarzem; tekst strof bez odpowiedzi na obiekcje łatwo zamienia filozoficzny spór w zbiór haseł.",
+        "problem": "Problemem jest przejście od tego, że doświadczamy przedmiotów, do tezy, że muszą one istnieć poza poznaniem w dokładnie przedstawianej postaci. Trzeba zarazem wyjaśnić wspólny świat wielu osób, regularność doświadczenia i różnicę między snem a przebudzeniem."
+      },
+      "work_ids": [
+        "W115"
+      ],
+      "concept_ids": [
+        "C407",
+        "C781",
+        "C776",
+        "C783",
+        "C281",
+        "C220"
+      ],
+      "sections": [
+        {
+          "title": "Dlaczego przykład snu jest filozoficzny",
+          "body": "Przeciwnik uznaje, że porządek miejsca i czasu świadczy o zewnętrznej rzeczywistości przedmiotów. Wasubandhu wskazuje, że sen również może mieć uporządkowany przebieg i wywoływać skutki. Kontrprzykład nie dowodzi sam, że wszystkie przedmioty jawy są snem. Pokazuje słabszy, lecz istotny wniosek: określone cechy doświadczenia nie wystarczają do uzasadnienia realizmu. Ta różnica między odrzuceniem argumentu a wykazaniem przeciwnej ontologii pozwala uniknąć nazbyt łatwego przypisania autorowi solipsyzmu. Dalsza obrona stanowiska wymaga odpowiedzi na pozostałe zastrzeżenia rozmówcy. [SRC-PROFILE-P130-B]"
+        },
+        {
+          "title": "Rekonstrukcja sporu o wspólne doświadczenie",
+          "body": "Rekonstrukcja dydaktyczna zaczyna od przesłanki realistycznej: gdy wiele strumieni doświadczenia ujmuje podobne obiekty, najlepszym wyjaśnieniem jest niezależny przedmiot. Druga przesłanka, kwestionowana przez Wasubandhu, głosi, że nie ma innego wyjaśnienia wspólności. Autor proponuje uwarunkowanie doświadczeń, które nie wymaga obiektów w przyjmowanym sensie. Wniosek jest warunkowy: sama wspólność nie rozstrzyga sporu, jeśli alternatywa potrafi wyjaśnić regularność. Ciężar dowodu przesuwa się na porównanie modeli. Przykład nie daje prawa do twierdzenia, że cudze doświadczenie jest jedynie częścią mojego umysłu. [W115] [SRC-PROFILE-P130-C]"
+        },
+        {
+          "title": "Zarzut niedostatecznego wyjaśnienia",
+          "body": "Krytyk może przyznać, że realizm nie został dowiedziony, i nadal uważać go za lepsze wyjaśnienie wspólnych pomiarów, zaskoczeń oraz skutecznego działania. Odpowiedź odwołująca się do karmicznego uwarunkowania musi pokazać, jakie ograniczenia nakłada na możliwe doświadczenia. Inaczej grozi jej zgodność z dowolnym wynikiem. To współczesna rekonstrukcja zarzutu wyjaśniającego, a nie cytat z dyskusji starożytnej. Powinna być oceniana z uwzględnieniem celu soteriologicznego: tekst diagnozuje także przywiązanie do przeciwstawienia ja i świata, nie tylko formułuje teorię obserwacji. [SRC-PROFILE-P130-A]"
+        },
+        {
+          "title": "Wariant tekstu i odpowiedzialna recepcja",
+          "body": "Przekład Cooka z chińskiej wersji Xuanzanga zawiera dwadzieścia jeden strof, natomiast wstęp tłumacza odnotowuje dwadzieścia dwie w wersji sanskryckiej. Pierwsza chińska odpowiada drugiej sanskryckiej. Nazwa Dwadzieścia strof nie pozwala więc zgadywać numerów. Podobnej ostrożności wymaga zestawianie wczesnych analiz abhidharmaicznych z późniejszym językiem jogaczary. Pytanie o ciągłość autora i zmianę stanowiska jest badaniem historycznym, nie przeszkodą, którą wolno usunąć przez przypisanie jednego współczesnego rodzaju idealizmu całemu korpusowi. [SRC-PROFILE-P130-C]"
+        }
+      ],
+      "questions": [
+        {
+          "level": "Foundation",
+          "question": "Co przykład snu podważa, a czego sam jeszcze nie dowodzi?"
+        },
+        {
+          "level": "Advanced",
+          "question": "Odtwórz zarzut ze wspólności doświadczenia i odpowiedź Wasubandhu, rozdzielając obalenie argumentu od dowodu ontologii."
+        },
+        {
+          "level": "Research",
+          "question": "Porównaj realistyczną i fenomenologiczną interpretację Wimśatiki, uwzględniając autokomentarz i różnice numeracji wersji."
+        }
+      ],
+      "additional_readings": [
+        {
+          "title": "Three Texts on Consciousness Only",
+          "locator": "The Treatise in Twenty Verses, przekład F. H. Cooka; wstęp o numeracji oraz tekst z autokomentarzem.",
+          "source_ids": [
+            "SRC-PROFILE-P130-C"
+          ]
+        }
+      ],
+      "status": "redakcyjne_opracowanie_dydaktyczne_bez_niezaleznej_recenzji",
+      "source_ids": [
+        "SRC-PROFILE-P130-A",
+        "SRC-PROFILE-P130-B",
+        "SRC-PROFILE-P130-C"
+      ],
+      "word_count": 507
+    },
+    {
+      "id": "P131",
+      "title": "Dignaga — percepcja, wnioskowanie i wykluczenie",
+      "facets": {
+        "ontologia": "Dignaga rozróżnia jednostkowy przedmiot bezpośredniego poznania oraz ogólność konstruowaną przez myślenie. Pojęcie gatunku nie musi oznaczać rzeczywiście istniejącego powszechnika. To stanowisko należy osadzać w buddyjskim sporze o poznanie, zamiast utożsamiać automatycznie z europejskim nominalizmem. [SRC-PROFILE-P131-A]",
+        "poznanie": "Dwa podstawowe źródła poznania to percepcja i wnioskowanie. Pierwsza nie polega na stosowaniu nazw i klasyfikacji; drugie działa przez cechy i ogólne zależności. Rozróżnienie nie oznacza, że zwykła obserwacja człowieka zawsze występuje bez domieszki interpretacji.",
+        "podmiot": "Poznanie jest wydarzeniem, które wymaga wyjaśnienia swojej treści i sposobu ujawniania. Dignaga nie opiera epistemologii na trwałej substancjalnej duszy. Pytanie o samoujawnianie poznania nie jest zatem prostym odpowiednikiem kartezjańskiego dowodu istnienia ja.",
+        "etyka": "Zachowane analizy logiczne nie tworzą osobnego katalogu cnót obywatelskich ani pełnej etyki politycznej. Racjonalne usuwanie błędu służy buddyjskiemu projektowi wyzwolenia. Precyzja argumentu ma znaczenie, ponieważ niewłaściwe rozpoznanie podtrzymuje przywiązanie i mylne oceny.",
+        "metoda": "Dignaga odróżnia wnioskowanie dla siebie od argumentu przedstawianego drugiemu. Znak inferencyjny wymaga kontroli obecności w rozpatrywanym przypadku i związku z tym, co ma zostać dowiedzione. Mapa wariantów racji pomaga oddzielać poprawne przejścia od pozornych analogii.",
+        "problem": "Jak słowa i pojęcia mogą być użyteczne poznawczo, jeżeli rzeczywiste są jednostkowe przypadki, a nie wspólna rzecz obecna w każdym z nich? Teoria apoha odpowiada poprzez wykluczenie tego, co inne, lecz sama wymaga wyjaśnienia podstaw trafnego wykluczania."
+      },
+      "work_ids": [],
+      "concept_ids": [
+        "C786",
+        "C787",
+        "C788",
+        "C789",
+        "C225",
+        "C067"
+      ],
+      "sections": [
+        {
+          "title": "Dwa porządki poznania",
+          "body": "Gdy widzę określoną barwę, a następnie nazywam przedmiot niebieskim, można odróżnić jednostkowe pojawienie się od klasyfikacji. Rozróżnienie percepcji i pojęcia nie musi negować związku obu zdarzeń. Wskazuje raczej, że ich poprawność wyjaśnia się inaczej. Pojęcie obejmuje liczne przypadki, podczas gdy jednostkowe doświadczenie nie zawiera całej klasy. Dlatego teoria poznania potrzebuje zarówno analizy bezpośredniego kontaktu, jak i reguł myślenia ogólnego. Edytorska ilustracja z barwą służy objaśnieniu problemu i nie jest zlokalizowanym przykładem cytowanym z Pramanasamuccaji. [SRC-PROFILE-P131-B]"
+        },
+        {
+          "title": "Rekonstrukcja kontroli racji inferencyjnej",
+          "body": "Załóżmy, że chcemy dowieść własności przedmiotu na podstawie rozpoznanego znaku. Pierwsza przesłanka wymaga, aby znak rzeczywiście występował w przedmiocie. Druga kontroluje, czy towarzyszy własności dowodzonej w odpowiednich przypadkach podobnych. Trzecia wyklucza jego obecność w przypadkach pozbawionych tej własności. Wniosek wolno przyjąć dopiero po sprawdzeniu relacji, nie na podstawie efektownego przykładu. Jest to dydaktyczna rekonstrukcja kontroli racji, a nie pełny formalny zapis wszystkich warunków Dignagi. Rozróżnienie wnioskowania wewnętrznego i argumentacji publicznej pokazuje ponadto, że poprawne rozumowanie i skuteczne przekazanie go rozmówcy nie są jednym zadaniem. [SRC-PROFILE-P131-A]"
+        },
+        {
+          "title": "Czy wykluczenie nie zakłada gotowej klasy?",
+          "body": "Najważniejszy zarzut wobec apoha głosi, że rozumienie nie-krowy zdaje się już wymagać rozumienia krowy. Jeżeli wykluczenie zakłada pozytywną klasę, teoria nie wyjaśnia powstania pojęcia, lecz przesuwa problem. Obrona może wskazać praktykę rozróżniania przypadków, w której nie trzeba postulować odrębnego powszechnika. Pozostaje jednak pytanie, co odróżnia trafne uogólnienie od arbitralnego grupowania. Nie należy rozwiązywać tej trudności samym przekładem apoha jako negacji. Potrzebne jest ustalenie, czy chodzi o operację logiczną, praktykę semantyczną czy mechanizm poznawczy. [SRC-PROFILE-P131-B]"
+        },
+        {
+          "title": "Transmisja i zakres pewności",
+          "body": "Korpus Dignagi dociera do nas przez fragmenty, przekłady i późniejsze komentarze. Rekonstrukcje sanskryckiej terminologii wymagają więc ujawnienia podstawy tekstowej. Wydanie Hattoriego dotyczące percepcji jest ważną drogą badania, lecz sama jego metryka nie potwierdza każdego szczegółowego lokalizatora. Dzisiejsza recepcja często pyta o związki tej epistemologii z filozofią języka i analizą argumentów. Porównania są użyteczne, gdy zachowują różnicę między oryginalnym problemem wyzwalającego poznania a współczesnym projektem modelowania przekonań lub reprezentacji. [SRC-PROFILE-P131-C]"
+        }
+      ],
+      "questions": [
+        {
+          "level": "Foundation",
+          "question": "Dlaczego percepcja i wnioskowanie stanowią różne źródła poznania?"
+        },
+        {
+          "level": "Advanced",
+          "question": "Sprawdź dowolny argument ze znaku za pomocą trzech warunków racji i przedstaw zarzut kolistości wobec apoha."
+        },
+        {
+          "level": "Research",
+          "question": "Porównaj semantyczne i poznawcze interpretacje wykluczenia, wskazując znaczenie przekładów i komentarzy dla rekonstrukcji stanowiska."
+        }
+      ],
+      "additional_readings": [
+        {
+          "title": "Dignāga, On Perception",
+          "locator": "Wydanie i przekład M. Hattoriego, Harvard Oriental Series 47, 1968; rozdział o percepcji, bez sprawdzonej paginacji szczegółowych tez.",
+          "source_ids": [
+            "SRC-PROFILE-P131-C"
+          ]
+        }
+      ],
+      "status": "redakcyjne_opracowanie_dydaktyczne_bez_niezaleznej_recenzji",
+      "source_ids": [
+        "SRC-PROFILE-P131-A",
+        "SRC-PROFILE-P131-B",
+        "SRC-PROFILE-P131-C"
+      ],
+      "word_count": 509
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-PROFILE-P127-A",
+      "title": "Zhu Xi — SEP",
+      "url": "https://plato.stanford.edu/entries/zhu-xi/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Li i qi, badanie rzeczy i problem komplementarności."
+    },
+    {
+      "id": "SRC-PROFILE-P127-B",
+      "title": "Zhu Xi — IEP",
+      "url": "https://iep.utm.edu/zhu-xi-chu-hsi-chinese-philosopher/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Samokształcenie, Cztery Księgi i funkcja serca-umysłu."
+    },
+    {
+      "id": "SRC-PROFILE-P127-C",
+      "title": "Zhu Xi — wybór rozmów",
+      "url": "https://cup.columbia.edu/book/zhu-xi/9780231206327/",
+      "publisher": "Columbia University Press",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Opis i zakres wydania wybranych Classified Conversations; nie pełny odczyt rozmów."
+    },
+    {
+      "id": "SRC-PROFILE-P128-A",
+      "title": "Wang Yangming — SEP",
+      "url": "https://plato.stanford.edu/entries/wang-yangming/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Jedność poznania i działania oraz spór o słabość woli."
+    },
+    {
+      "id": "SRC-PROFILE-P128-B",
+      "title": "Wang Yangming — IEP",
+      "url": "https://iep.utm.edu/wangyang/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Moralna antropologia, wrodzone poznanie i społeczna praktyka."
+    },
+    {
+      "id": "SRC-PROFILE-P128-C",
+      "title": "Instructions for Practical Living",
+      "url": "https://archive.org/download/instructionsforp00wang/instructionsforp00wang.pdf",
+      "publisher": "Columbia University Press / Internet Archive",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Identyfikacja przekładu Wing-tsit Chana i zakresu zbioru; pliku nie odczytano."
+    },
+    {
+      "id": "SRC-PROFILE-P130-A",
+      "title": "Vasubandhu — SEP",
+      "url": "https://plato.stanford.edu/entries/vasubandhu/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Korpus abhidharmaiczny i jogaczara; argumenty z doświadczenia."
+    },
+    {
+      "id": "SRC-PROFILE-P130-B",
+      "title": "Vasubandhu — IEP",
+      "url": "https://iep.utm.edu/vasubandhu/",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Wimśatika, sny, rozróżnienie argumentu i idealizmu."
+    },
+    {
+      "id": "SRC-PROFILE-P130-C",
+      "title": "Three Texts on Consciousness Only — Cook",
+      "url": "https://archive.org/download/cheng-weishi-lun/Cheng%20Weishi%20Lun%20%28Three%20Texts%20on%20Consciousness%20Only%29.pdf",
+      "publisher": "Numata Center for Buddhist Translation and Research",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Wstęp do Twenty Verses, tekst strof i prozy oraz wariant 21/22 strof; ponowne użycie odczytu z audytu."
+    },
+    {
+      "id": "SRC-PROFILE-P131-A",
+      "title": "Logic in Classical Indian Philosophy — SEP",
+      "url": "https://plato.stanford.edu/entries/logic-india/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Sekcja 4.1: Dignaga, wnioskowanie dla siebie i drugiego, kontrola racji."
+    },
+    {
+      "id": "SRC-PROFILE-P131-B",
+      "title": "Epistemology in Classical Indian Philosophy — SEP",
+      "url": "https://plato.stanford.edu/entries/epistemology-india/",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "accessed_on": "2026-10-26",
+      "access": "opened_extracts",
+      "checked_scope": "Percepcja i wnioskowanie w buddyjskim kontekście; zakres porównawczy."
+    },
+    {
+      "id": "SRC-PROFILE-P131-C",
+      "title": "Dignāga, On Perception — bibliografia wydania",
+      "url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/dignaga-on-perception-being-the-pratyaksapariccheda-of-dignagas-pramanasamuccaya-from-the-sanskrit-fragments-and-the-tibetan-versions-translated-and-annotated-by-masaaki-hattori-harvard-oriental-series-vol-47-pp-x-265-cambridge-mass-harvard-university-press-london-oxford-university-press-1968-875/7EE24962B22A55504787B071E1CA8DE3",
+      "publisher": "Cambridge University Press",
+      "accessed_on": "2026-10-26",
+      "access": "search_index_only",
+      "checked_scope": "Metryka przekładu Hattoriego 1968; nie odczytano jego pełnego tekstu."
+    }
+  ]
+}
