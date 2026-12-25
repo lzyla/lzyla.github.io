@@ -15,6 +15,9 @@
 @media(max-width:710px){.coach{padding:13px 15px}.trend .bar{align-items:baseline}}
 .chain{align-items:center;color:var(--g);gap:8px}.chain .tag{font-size:19px;overflow-wrap:anywhere}.chain .tag:first-child{background:var(--g);color:white}.choose select{display:block;width:100%}.symbols{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:9px;overflow-wrap:anywhere;font-size:15px}.symbols dt{font-weight:600}.symbols dd{margin:0}.steps span{min-width:0}.steps strong{font-weight:650}
 .pairBox{padding:7px 16px}.pairBox summary{padding:11px 0;overflow-wrap:anywhere;line-height:1.45}.pairBox summary:focus-visible{outline:3px solid #d99032;outline-offset:3px}.pairBox .pairHint p{font:20px/1.45 Georgia,serif;padding:2px 0 12px;color:#143c33}.pairBox details .pairHint{margin:0;border-top:1px solid #c3dace}.pairBox .pairHint[open]{padding-top:0;border-top:0}.pairBox details .pairHint[open]{border-top:1px solid #c3dace}
+.bookEntry{margin-top:15px;min-height:84px;background:#fffaf0;border-color:#e8dfc7}.bookEntry .tile{background:#f9ebce;color:#8f5d17}.narrow .bookEntry{margin-top:0}.stage{overflow-wrap:anywhere}
+@media(min-width:901px) and (max-width:1070px){nav button{padding:9px 10px}}
+@media(max-width:420px){nav button{font-size:clamp(11px,3.35vw,14px);padding-inline:1px}}
 </style></head>
 <body><header><div class="wrap"><div class="bar" id="header"></div></div></header><div class="wrap"><div id="warning"></div><main id="app"></main></div>
 <dialog id="help" aria-labelledby="helpTitle"></dialog>
@@ -102,25 +105,25 @@ let page='home',filter=-1,selId,active=null;
 const button=(txt,fn,c='secondary',ico='')=>'<button class="'+c+'" onclick="'+fn+'">'+(ico?ic(ico):'')+txt+'</button>',go=(t,f)=>button(t+ic('arrow'),f,'main'),back=(t="Wróć",f="nav('home')")=>button(t,f,'back','back'),box=t=>'<section class="panel stack">'+t+'</section>',title=(t,s='')=>'<div class="stack"><h1 class="stage">'+t+'</h1>'+(s?'<p class="info">'+s+'</p>':'')+'</div>',options=(a,v)=>a.map(([n,t])=>'<option value="'+n+'" '+(n===v?'selected':'')+'>'+t+'</option>').join('');
 function nav(p){pause();page=p;render()}
 function render(top=true){
-const nextHash=page==='guide'?guideHashes[guidePart]:'';
-if(location.hash!==nextHash && (nextHash||guideHashes.includes(location.hash))){
+const nextHash=page==='books'?'#lektury'+(openExcerpt===null?'':'/'+(openExcerpt+1)):page==='guide'?guideHashes[guidePart]:'';
+if(location.hash!==nextHash && (nextHash||guideHashes.includes(location.hash)||bookHash.test(location.hash))){
  try{history.replaceState(null,'',location.pathname+location.search+nextHash)}catch{}
 }
 let s=db.session;
-$('header').innerHTML='<button class="brand" onclick="nav(\'home\')">'+logo+'Memoria</button><nav>'+['Trening','Materiały','Postępy','Poradnik'].map((t,i)=>{let p=['home','lib','stats','guide'][i];return button(t,"nav('"+p+"')",page===p||i===0&&page==='run'||i===1&&['detail','add'].includes(page)?'on':'',['home','book','chart','star'][i])}).join('')+'</nav><button aria-label="Ustawienia" class="tool" onclick="nav(\'settings\')">'+ic('gear',23)+'</button>';
-$('app').innerHTML=page==='home'?home():'<div class="narrow stack">'+({guide,lib:library,stats:stats,settings:settings,run:exercise,detail:detail,add:add,finish:finish}[page]())+'</div>';if(top)window.scrollTo(0,0);if(page==='run')tick();
+$('header').innerHTML='<button class="brand" onclick="nav(\'home\')">'+logo+'Memoria</button><nav>'+['Trening','Materiały','Lektury','Postępy','Poradnik'].map((t,i)=>{let p=['home','lib','books','stats','guide'][i];return button(t,p==='books'?'openBooks()':"nav('"+p+"')",page===p||i===0&&page==='run'||i===1&&['detail','add'].includes(page)?'on':'',['home','book','quote','chart','star'][i])}).join('')+'</nav><button aria-label="Ustawienia" class="tool" onclick="nav(\'settings\')">'+ic('gear',23)+'</button>';
+$('app').innerHTML=page==='home'?home():'<div class="narrow stack">'+({guide,books,lib:library,stats:stats,settings:settings,run:exercise,detail:detail,add:add,finish:finish}[page]())+'</div>';if(top)window.scrollTo(0,0);if(page==='run')tick();
 }
 function home(){
 const d=done(today()),s=db.session,all=d.length===6;
-return '<section class="hero">'+art()+'<p class="eyebrow">'+date(today(),true)+'</p><h1>'+(s?'Wróć do treningu':all?'Trening ukończony':'Codzienny trening')+'</h1><div class="meta"><span>'+ic('clock',18)+(s?format(s.left):'30 min')+'</span><span>'+ic('layers',18)+(s?types[s.i]:'6 ćwiczeń')+'</span>'+(!s?'<span>'+ic('chart',18)+levels[level()]+'</span>':'')+'</div><div class="actions">'+go(s?'Wznów trening':all?'Trenuj ponownie':'Rozpocznij trening',s?'resume()':'start(-1)')+(s?button('Zakończ próbę','discard()','bare'):button('Jak ćwiczyć?','guideView()','how','book'))+'</div></section><div class="section bar"><h2>Plan sesji</h2><span class="sub">'+d.length+' z 6 ukończonych</span></div><div class="grid">'+types.map((t,i)=>'<button class="card" onclick="start('+i+')"><span class="tile" style="background:'+colors[i]+'">'+ic(tiles[i],27)+'</span><span><h3>'+t+'</h3><span class="sub">'+(s?.i===i?'W toku · '+format(s.left):i===0&&dueLink()?'Powtórz skojarzenie z wcześniejszego dnia':i===5&&due().length?'Na dziś · '+due().length+' do powtórki':desc[i])+'</span></span><span class="tail">'+(d.includes(i)?'<b class="done">'+ic('ok')+'</b>':'<span>5 min</span>')+ic('right',18)+'</span></button>').join('')+'</div><div class="end bar"><small>Zakres · '+(topics[db.cat]||'Wszystkie dziedziny')+'</small>'+button('Dodaj własny tekst',"nav('add')",'bare','plus')+'</div>'
+return '<section class="hero">'+art()+'<p class="eyebrow">'+date(today(),true)+'</p><h1>'+(s?'Wróć do treningu':all?'Trening ukończony':'Codzienny trening')+'</h1><div class="meta"><span>'+ic('clock',18)+(s?format(s.left):'30 min')+'</span><span>'+ic('layers',18)+(s?types[s.i]:'6 ćwiczeń')+'</span>'+(!s?'<span>'+ic('chart',18)+levels[level()]+'</span>':'')+'</div><div class="actions">'+go(s?'Wznów trening':all?'Trenuj ponownie':'Rozpocznij trening',s?'resume()':'start(-1)')+(s?button('Zakończ próbę','discard()','bare'):button('Jak ćwiczyć?','guideView()','how','book'))+'</div></section>'+bookEntry()+'<div class="section bar"><h2>Plan sesji</h2><span class="sub">'+d.length+' z 6 ukończonych</span></div><div class="grid">'+types.map((t,i)=>'<button class="card" onclick="start('+i+')"><span class="tile" style="background:'+colors[i]+'">'+ic(tiles[i],27)+'</span><span><h3>'+t+'</h3><span class="sub">'+(s?.i===i?'W toku · '+format(s.left):i===0&&dueLink()?'Powtórz skojarzenie z wcześniejszego dnia':i===5&&due().length?'Na dziś · '+due().length+' do powtórki':desc[i])+'</span></span><span class="tail">'+(d.includes(i)?'<b class="done">'+ic('ok')+'</b>':'<span>5 min</span>')+ic('right',18)+'</span></button>').join('')+'</div><div class="end bar"><small>Zakres · '+(topics[db.cat]||'Wszystkie dziedziny')+'</small>'+button('Dodaj własny tekst',"nav('add')",'bare','plus')+'</div>'
 }
 function discard(){if(confirm('Porzucić bieżącą próbę? Ukończone ćwiczenia pozostaną w historii.')){pause();db.session=null;save();nav('home')}}
 function settings(){
 return back()+title('Ustawienia treningu')+box('<label>Dziedzina<select onchange="db.cat=+this.value;save()">'+options([[-1,'Wszystkie dziedziny'],...topics.map((x,i)=>[i,x]).filter(([i])=>i<4||db.custom.length)],db.cat)+'</select></label><p class="sub">Zmiana dotyczy nowych zadań. Powtórki obejmują wszystkie dziedziny. W „Skojarzeniach” pierwsze trzy etapy korzystają z codziennych przedmiotów. Kolejne dobierają pojęcia z wybranej dziedziny. Dla własnych tekstów używają całego słownika.</p><label>Poziom trudności<select onchange="db.level=+this.value;save();render(false)">'+options([[-1,'Automatyczny'],...levels.map((x,i)=>[i,x])],db.level)+'</select></label><p class="sub">Teraz · '+levels[level()]+'. Przy średniej co najmniej 80% z ostatnich 18 ćwiczeń automat podnosi poziom po 7 i 28 pełnych dniach. Zmienia długość list, fragmentów i liczbę elementów do odtworzenia.</p>')+box('<h3>Jak działa sesja?</h3><p>Masz pięć minut na każdy blok. Po sprawdzeniu możesz wykonać kolejną próbę w tym samym czasie lub przejść dalej. Po upływie czasu dokończ odpowiedź we własnym tempie.</p><p>Po wyjściu z ćwiczenia czas się zatrzymuje. Trening wznowisz ze strony głównej.</p>')+box('<h3>Dane w tej przeglądarce</h3><p class="info">Materiały, historia i rozpoczęta próba są przechowywane lokalnie. Czyszczenie danych witryny je usuwa. Kopię możesz przenieść na drugie urządzenie.</p><div class="actions">'+button('Pobierz kopię','backup()')+button('Wczytaj kopię',"$('file').click()")+'<input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])"></div>')
 }
-function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,...db,session:null})],{type:'application/json'}));a.download='memoria-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Kopia zawiera ukończone ćwiczenia i własne teksty.')}
-async function restore(f){if(!f)return;try{let x=JSON.parse(await f.text()),n=Number.isInteger,dateOK=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d);if(x.version!==1||!x.hist.every(h=>dateOK(h.d)&&n(h.i)&&h.i>=0&&h.i<6&&n(h.score)&&h.score>=0&&h.score<=100&&n(h.sec)&&h.sec>=0&&h.sec<=300&&n(h.id))||!x.custom.every(t=>n(t.id)&&t.id>100&&typeof t.title==='string'&&typeof t.text==='string'&&t.text.trim()&&t.cat===4)||!x.queue.every(q=>n(q.id)&&n(q.step)&&q.step>=0&&q.step<=4&&dateOK(q.when)&&(!q.fragment||typeof q.fragment==="string"))||![-1,0,1,2].includes(x.level)||![-1,0,1,2,3,4].includes(x.cat))throw Error();if(confirm('Zastąpić bieżące dane kopią? Rozpoczęta próba zostanie usunięta.')){db={hist:x.hist,custom:x.custom.map(t=>({...t,parts:null})),queue:x.queue,level:x.level,cat:x.cat,session:null};save();nav('home')}}catch{toast('Nieprawidłowy plik kopii.')}}
-function library(){let list=db.custom.concat(bank).filter(t=>t.cat===filter||filter<0);return '<div class="bar"><h1 class="stage">Materiały</h1>'+button('Dodaj tekst',"nav('add')",'secondary','plus')+'</div><p class="info">Autorskie teksty do ćwiczeń, w tym fikcyjne kazusy. Możesz również ćwiczyć na własnych fragmentach ustaw i książek.</p><div class="bar"><select aria-label="Dziedzina" onchange="filter=+this.value;render(false)">'+options([[-1,'Wszystkie materiały'],...topics.map((x,i)=>[i,x])],filter)+'</select><small>'+list.length+' tekstów</small></div><div class="shelf">'+list.map(t=>'<button class="card" onclick="selId='+t.id+';nav(\'detail\')"><span><p class="eyebrow">'+topics[t.cat]+'</p><h3>'+esc(t.title)+'</h3></span><span class="tail">'+words(t.text).length+' słów '+ic('right')+'</span></button>').join('')+'</div>'}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,...db,session:null,bookDraft:undefined,localDraft:undefined})],{type:'application/json'}));a.download='memoria-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Kopia zawiera wyniki ćwiczeń i lektur oraz własne teksty.')}
+async function restore(f){if(!f)return;try{let x=JSON.parse(await f.text()),n=Number.isInteger,dateOK=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d);if([x.bookLog,x.localLog].some(log=>log!==undefined&&(!Array.isArray(log)||!log.every(r=>r&&n(r.id)&&excerpts[r.id]&&dateOK(r.d)&&n(r.hits)&&r.hits>=0&&r.hits<=10&&n(r.reads)&&r.reads>=0&&typeof r.hint==='boolean'))))throw Error();if(x.version!==1||!x.hist.every(h=>dateOK(h.d)&&n(h.i)&&h.i>=0&&h.i<6&&n(h.score)&&h.score>=0&&h.score<=100&&n(h.sec)&&h.sec>=0&&h.sec<=300&&n(h.id))||!x.custom.every(t=>n(t.id)&&t.id>100&&typeof t.title==='string'&&typeof t.text==='string'&&t.text.trim()&&t.cat===4)||!x.queue.every(q=>n(q.id)&&n(q.step)&&q.step>=0&&q.step<=4&&dateOK(q.when)&&(!q.fragment||typeof q.fragment==="string"))||![-1,0,1,2].includes(x.level)||![-1,0,1,2,3,4].includes(x.cat))throw Error();if(confirm('Zastąpić bieżące dane kopią? Rozpoczęte próby i robocze odpowiedzi do lektur zostaną usunięte.')){bookResult=null;openExcerpt=null;db={useLocal:x.useLocal===true,localLog:x.localLog||[],bookLog:x.bookLog||[],hist:x.hist,custom:x.custom.map(t=>({...t,parts:null})),queue:x.queue,level:x.level,cat:x.cat,session:null};excerpts=localPack&&db.useLocal?localPack:starterReadings;save();nav('home')}}catch{toast('Nieprawidłowy plik kopii.')}}
+function library(){let list=db.custom.concat(bank).filter(t=>t.cat===filter||filter<0);return '<div class="bar"><h1 class="stage">Materiały</h1>'+button('Dodaj tekst',"nav('add')",'secondary','plus')+'</div><p class="info">Autorskie teksty do ćwiczeń, w tym fikcyjne kazusy. Możesz również ćwiczyć na własnych fragmentach ustaw i książek.</p>'+bookEntry()+'<div class="bar"><select aria-label="Dziedzina" onchange="filter=+this.value;render(false)">'+options([[-1,'Wszystkie materiały'],...topics.map((x,i)=>[i,x])],filter)+'</select><small>'+list.length+' tekstów</small></div><div class="shelf">'+list.map(t=>'<button class="card" onclick="selId='+t.id+';nav(\'detail\')"><span><p class="eyebrow">'+topics[t.cat]+'</p><h3>'+esc(t.title)+'</h3></span><span class="tail">'+words(t.text).length+' słów '+ic('right')+'</span></button>').join('')+'</div>'}
 function detail(){let t=one(selId);return back('Materiały',"nav('lib')")+title(esc(t.title),topics[t.cat])+box('<div class="read">'+esc(t.text)+'</div><div class="line"></div><h3>Ćwicz na tym tekście</h3><div class="actions">'+[1,2,3,4].map(i=>button(types[i],'start('+i+','+t.id+')')).join('')+'</div>')+(t.cat===4?button('Usuń tekst','removeText()','bare'):'')}
 function removeText(){if(db.session?.id===selId){toast('Najpierw zakończ ćwiczenie z tym tekstem.');return}if(confirm('Usunąć ten tekst i jego zaplanowane powtórki?')){db.custom=db.custom.filter(t=>t.id!==selId);db.queue=db.queue.filter(t=>t.id!==selId);if(!db.custom.length&&db.cat===4)db.cat=-1;save();nav('lib')}}
 function add(){return back('Materiały',"nav('lib')")+title('Własny tekst','Wklej jeden spójny fragment, najlepiej od 50 do 300 słów. Tekst pozostanie w tej przeglądarce.')+box('<label>Tytuł<input id="name" maxlength="100" placeholder="Np. Kant · autonomia woli"></label><label>Treść<textarea rows="10" id="text" maxlength="12000" placeholder="Wklej fragment…" oninput="$(\'count\').textContent=words(this.value).length+\' słów\'"></textarea></label><small id="count">Minimum 10 słów</small>'+go('Zapisz materiał','saveText()'))}
@@ -660,7 +663,7 @@ let just;
 function complete(){let s=db.session;queue(s);just={d:today(),i:s.i,id:s.id,score:avg(s.scores),sec:Math.round((300000-s.left)/1000),rounds:s.scores.length,attempts:s.attempts||[]};db.hist.push(just);db.session=null;save();if(s.order.length>1)init(s.order.slice(1));else nav('finish')}
 function finish(){let d=done(today());return title(d.length===6?'Trening ukończony':'Ćwiczenie zapisane',date(today(),true))+box('<h3>'+types[just.i]+' · '+just.score+'%</h3><p class="info">Wynik bloku to średnia pierwszych odpowiedzi. Poprawki możesz sprawdzić w zakładce „Postępy”.</p><p>Dziś ukończono '+d.length+' z 6 ćwiczeń. '+(just.i===0&&just.attempts.some(r=>r.cue&&!r.retest)?'Od jutra wróć do pierwszego bloku i wybierz „Powtórz skojarzenie”. ':db.queue.length?'Powtórki czekają w ostatnim bloku kolejnych sesji.':'')+'</p><div class="actions">'+(d.length<6?go('Kontynuuj plan','start(-1)'):go('Zobacz postępy',"nav('stats')"))+button('Wróć do planu',"nav('home')")+'</div>')}
 function stats(){let days=fullDays(),hist=db.hist,week=Array.from({length:7},(_,i)=>today(i-6)),sum=a=>a.reduce((n,h)=>n+h.sec,0);
-return title('Twoje postępy','Wyniki z tej przeglądarki')+'<div class="stats">'+[[days.length,'Pełne dni'],[Math.round(sum(hist)/60),'Minuty'],[hist.length?avg(hist.map(h=>h.score))+'%':'—','Średnia']].map(([n,t])=>'<div><div class="serif num">'+n+'</div><small>'+t+'</small></div>').join('')+'</div>'+linkProgress()+firstResults(hist)+box('<h3>Ostatnie 7 dni</h3><div class="week">'+week.map(d=>'<div class="day '+(d===today()?'now ':'')+(days.includes(d)?'full':'')+'">'+new Date(d+'T12:00:00').toLocaleDateString('pl-PL',{weekday:'short'})+'<b>'+done(d).length+'/6</b></div>').join('')+'</div><small>Pełny dzień oznacza zaliczenie wszystkich sześciu rodzajów ćwiczeń.</small>')+box('<div class="bar"><h3>Powtórki na dziś · '+due().length+'</h3>'+button('Powtarzaj','start(5)','bare','repeat')+'</div><p class="sub">Nowy tekst wraca jutro. Liczy się wynik przed poprawką. Za wynik co najmniej 80% w zaplanowanej powtórce odstęp rośnie do 3, 7, 14 i 30 dni. Słabszy wynik skraca go do jednego dnia.</p>'+db.queue.slice().sort((a,b)=>a.when.localeCompare(b.when)).slice(0,6).map(q=>'<div class="bar"><span>'+esc(one(q.id)?.title)+'</span><small>'+date(q.when)+'</small></div>').join(''))+box('<h3>Średnie ze wszystkich bloków</h3>'+types.map((t,i)=>{let a=hist.filter(h=>h.i===i),v=avg(a.map(h=>h.score));return '<div><div class="bar"><span>'+t+'</span><b>'+(a.length?v+'%':'—')+'</b></div><div class="meter"><div style="width:'+v+'%"></div></div></div>'}).join('')+'<small>Średnie łączą samoocenę i porównania słów. Opisują wyniki ćwiczeń, nie mierzą ogólnej pojemności pamięci.</small>')+box('<h3>Ostatnie ćwiczenia</h3>'+(hist.slice(-20).reverse().map(h=>'<div class="bar"><div>'+types[h.i]+'<p class="sub">'+date(h.d)+' · '+format(h.sec*1000)+'</p></div><b>'+h.score+'%</b></div>').join('')||'<p class="sub">Po pierwszej sesji zobaczysz tu swoje wyniki.</p>'))}
+return title('Twoje postępy','Wyniki z tej przeglądarki')+'<div class="stats">'+[[days.length,'Pełne dni'],[Math.round(sum(hist)/60),'Minuty'],[hist.length?avg(hist.map(h=>h.score))+'%':'—','Średnia']].map(([n,t])=>'<div><div class="serif num">'+n+'</div><small>'+t+'</small></div>').join('')+'</div>'+bookStats()+linkProgress()+firstResults(hist)+box('<h3>Ostatnie 7 dni</h3><div class="week">'+week.map(d=>'<div class="day '+(d===today()?'now ':'')+(days.includes(d)?'full':'')+'">'+new Date(d+'T12:00:00').toLocaleDateString('pl-PL',{weekday:'short'})+'<b>'+done(d).length+'/6</b></div>').join('')+'</div><small>Pełny dzień oznacza zaliczenie wszystkich sześciu rodzajów ćwiczeń.</small>')+box('<div class="bar"><h3>Powtórki na dziś · '+due().length+'</h3>'+button('Powtarzaj','start(5)','bare','repeat')+'</div><p class="sub">Nowy tekst wraca jutro. Liczy się wynik przed poprawką. Za wynik co najmniej 80% w zaplanowanej powtórce odstęp rośnie do 3, 7, 14 i 30 dni. Słabszy wynik skraca go do jednego dnia.</p>'+db.queue.slice().sort((a,b)=>a.when.localeCompare(b.when)).slice(0,6).map(q=>'<div class="bar"><span>'+esc(one(q.id)?.title)+'</span><small>'+date(q.when)+'</small></div>').join(''))+box('<h3>Średnie ze wszystkich bloków</h3>'+types.map((t,i)=>{let a=hist.filter(h=>h.i===i),v=avg(a.map(h=>h.score));return '<div><div class="bar"><span>'+t+'</span><b>'+(a.length?v+'%':'—')+'</b></div><div class="meter"><div style="width:'+v+'%"></div></div></div>'}).join('')+'<small>Średnie łączą samoocenę i porównania słów. Opisują wyniki ćwiczeń, nie mierzą ogólnej pojemności pamięci.</small>')+box('<h3>Ostatnie ćwiczenia</h3>'+(hist.slice(-20).reverse().map(h=>'<div class="bar"><div>'+types[h.i]+'<p class="sub">'+date(h.d)+' · '+format(h.sec*1000)+'</p></div><b>'+h.score+'%</b></div>').join('')||'<p class="sub">Po pierwszej sesji zobaczysz tu swoje wyniki.</p>'))}
 // Dane używane w poradniku i w pomocy podczas ćwiczeń.
 const lessons=[
 {
@@ -823,12 +826,138 @@ $('help').addEventListener('close',()=>{
  helpRunning=false
 });
 
+const starterReadings=[
+ ['Kto ustawia kurs?','Filozofia','Na rozstaju dróg kierowca może wybrać dowolną trasę. Jeżeli jednak zawsze jedzie tam, gdzie wskaże pasażer, trudno z samej liczby dróg wywnioskować, kto kieruje podróżą.','Co w tym przykładzie pokazują drogi, a co decyzja kierowcy?','drogi · pasażer','Dostępność wielu opcji nie przesądza, kto naprawdę wybiera kierunek.',['Jest wiele dostępnych dróg.','O kierunku może w praktyce decydować pasażer.'],'Jak odróżnisz radę pasażera od wydawania poleceń?'],
+ ['Dwa modele','AI i osąd','Dwa modele prognozują czas przejazdu równie trafnie. Jeden myli się zwykle o minutę. Drugi niemal zawsze trafia idealnie, lecz sporadycznie myli się o godzinę. Miarą trafności był średni błąd bezwzględny.','Co może zginąć, gdy porównasz tylko średnie?','minuta · godzina · średnia','Podobna średnia może ukryć dużą różnicę w częstości i rozmiarze pomyłek.',['Wynik według średniej jest taki sam.','Jeden model popełnia częste drobne błędy.','Drugi rzadko popełnia bardzo duże błędy.'],'Który model wybierzesz w drodze na samolot i dlaczego?'],
+ ['Zasada czy wygoda?','Kant · interpretacja','Wyobraź sobie zasadę pozwalającą każdemu omijać kolejkę, gdy tylko się spieszy. Zadaj sobie pytanie, czy możesz chcieć powszechnego obowiązywania tej zasady również wtedy, gdy sam czekasz na końcu.','Jak z własnej chęci zrobiono pytanie o zasadę?','pośpiech · każdy · kolejka','Mam sprawdzić, czy chcę dla wszystkich reguły, z której pragnę skorzystać w swoim przypadku.',['Przywilej wynika z pośpiechu.','Reguła obejmuje wszystkich.','Trzeba ją rozważyć również z mniej korzystnej pozycji.'],'Czy zmieni się twoja ocena, gdy chodzi o wezwanie pomocy?'],
+ ['Powód decyzji','AI i osąd','Program wybrał jeden z dwóch projektów. Po ogłoszeniu wyników ekspert znalazł dobry argument za tym wyborem. Nadal pozostaje do sprawdzenia, czy wskazana cecha projektu wpłynęła na działanie programu.','Co udało się ekspertowi ustalić, a czego jeszcze nie wiadomo?','wybór · argument · wpływ','Ekspert potrafi obronić wynik, ale wciąż nie zna faktycznej roli wskazanej cechy w obliczeniu.',['Ekspert podał rację za wyborem.','Wpływ tej racji na wynik programu pozostaje nieustalony.'],'Jakie porównanie pomogłoby sprawdzić wpływ tej cechy?'],
+ ['Granica uprzejmości','Kant · interpretacja','Redaktor bardzo uprzejmie prosi reporterkę o jeszcze jeden wywiad. Kiedy słyszy odmowę, grozi jej odebraniem autorstwa ukończonego materiału. Dopiero reakcja na odmowę pokazuje, ile znaczyła dla niego jej decyzja.','Które zachowanie pozwala ocenić stosunek redaktora do decyzji reporterki?','prośba · odmowa · groźba','Uprzejma forma prośby nie gwarantuje szacunku dla osoby, jeśli za odmowę grozi się jej utratą autorstwa.',['Prośba jest uprzejma.','Po odmowie pojawia się groźba.','Reakcja ujawnia stosunek do cudzej decyzji.'],'Jak mógł postąpić redaktor po odmowie?'],
+ ['Prawo do przerwania','AI i osąd','Operatorka może zatrzymać automatyczne sortowanie paczek. Widzi jednak tylko liczbę przesyłek na minutę. Gdy etykiety są odczytywane błędnie, tempo pozostaje takie samo.','Czego brakuje do skutecznego użycia przycisku?','przycisk · tempo · błąd','Możliwość zatrzymania taśmy niewiele daje, gdy dostępny wskaźnik nie ujawnia błędu.',['Operatorka może przerwać pracę.','Obserwuje wyłącznie tempo.','Błędy odczytu mogą nie zmieniać tempa.'],'Jaki drugi wskaźnik warto jej pokazać?'],
+ ['Obraz i pojęcie','Filozofia','Do zapamiętania słowa „sprawiedliwość” wystarcza czasem obraz wagi. Sama waga nie powie jednak, czy przy podziale żywności należy uwzględnić liczbę osób, ich potrzeby, czy wkład pracy.','W czym pomaga obraz, a jakie pytanie pozostawia otwarte?','waga · podział · kryterium','Obraz przywołuje pojęcie. Wybór kryterium sprawiedliwego podziału wymaga dalszego argumentu.',['Waga jest wskazówką pamięciową.','Istnieją różne kryteria podziału.','Obraz nie rozstrzyga, które wybrać.'],'Podaj przykład dwóch kryteriów prowadzących do różnych podziałów.'],
+ ['Cisza w danych','AI i osąd','Po zmianie formularza liczba skarg spadła. Zespół uznał to za dowód poprawy obsługi. Nie sprawdził, ilu użytkowników nowego formularza przerwało jego wypełnianie przed wysłaniem.','Podaj obserwację, jej interpretację oraz konkurencyjne wyjaśnienie.','skargi · obsługa · porzucenia','Spadek liczby skarg może świadczyć o lepszej obsłudze albo o trudniejszym zgłaszaniu problemów.',['Zarejestrowano mniej skarg.','Zespół przypisał to lepszej obsłudze.','Część osób mogła porzucić formularz.'],'Co jeszcze należałoby policzyć przed wyciągnięciem wniosku?'],
+ ['Wyjątek dla siebie','Kant · interpretacja','Badacz chce, by inni udostępniali dane potrzebne do sprawdzenia ich wyników. Swoich danych odmawia wyłącznie dlatego, że sprawdzanie jego pracy jest dla niego niewygodne. Warto zapytać, jaką zasadę byłby gotów ogłosić wszystkim badaczom.','Gdzie pojawia się asymetria i jak ją sprawdzić?','cudze dane · wygoda · wspólna reguła','Badacz przyznaje sobie ze względu na wygodę wyjątek od wymagania stawianego innym. Powinien rozważyć go jako regułę dla wszystkich.',['Od innych wymaga udostępniania danych.','Sobie przyznaje wyjątek ze względu na wygodę.','Sprawdzianem jest uogólnienie reguły.'],'Jak zmieni się przykład, jeśli dane są objęte poufnością?'],
+ ['Kiedy sprostowanie pomaga?','AI i osąd','System omyłkowo pominął projekt w konkursie. Po miesiącu komisja poprawiła wynik na liście, ale wszystkie środki zostały już rozdysponowane. W dokumentacji projekt figuruje jako zakwalifikowany. Jego autor nadal nie może rozpocząć pracy.','Odtwórz kolejność zdarzeń i wyjaśnij, dlaczego moment korekty miał znaczenie.','pominięcie · pieniądze · korekta','Komisja poprawiła zapis dopiero po podziale środków, więc przywrócenie projektu na listę nie przywróciło możliwości jego realizacji.',['System pominął projekt.','Środki rozdzielono przed korektą.','Poprawiono wpis.','Autor nadal nie może rozpocząć pracy.'],'Jaki mechanizm mógłby zachować szansę na realizację projektu?']
+].map(([name,type,text,question,hints,model,points,extra])=>({name,type,text,question,hints,model,points,extra,ref:'Memoria · autorski przykład do ćwiczeń'}));
+const ownBookKey='memoria.local.readings.v1';
+function cleanPack(pack){
+ if(!Array.isArray(pack)||pack.length!==10)throw Error();
+ return pack.map(t=>{
+  const field=v=>{if(typeof v!=='string'||!v.trim()||v.length>3000)throw Error();return esc(v)};
+  if(!Array.isArray(t.points)||!t.points.length||t.points.length>10||typeof t.text!=='string'||!t.text.trim()||t.text.length>5000)throw Error();
+  return {name:field(t.name),type:field(t.type),text:t.text,ref:field(t.ref),question:field(t.question),hints:field(t.hints),model:field(t.model),points:t.points.map(field),extra:field(t.extra)};
+ });
+}
+let localPack=null;
+try{const data=localStorage.getItem(ownBookKey);if(data)localPack=cleanPack(JSON.parse(data))}catch{}
+let excerpts=localPack&&db.useLocal!==false?localPack:starterReadings;
+function selectPack(local){
+ excerpts=local&&localPack?localPack:starterReadings;db.useLocal=excerpts!==starterReadings;save();openBooks();
+}
+async function loadPack(file){
+ if(!file)return;
+ try{
+  if(file.size>300000)throw Error();
+  const raw=JSON.parse(await file.text());
+  const pack=cleanPack(raw);
+  if(localPack&&JSON.stringify(pack)!==JSON.stringify(localPack)){toast('Masz już inny zestaw lokalny. Pozostawiono go bez zmian.');return}
+  localStorage.setItem(ownBookKey,JSON.stringify(raw));localPack=pack;selectPack(true);toast('Wczytano 10 lektur w tej przeglądarce.');
+ }catch{toast('Nie udało się wczytać zestawu. Wybierz plik JSON i sprawdź dostęp do pamięci przeglądarki.')}
+}
+function bookPicker(){
+ return '<div class="stack">'+(localPack?`<div class="segments"><button aria-pressed="${excerpts===starterReadings}" onclick="selectPack(false)">Ćwiczenia</button><button aria-pressed="${excerpts===localPack}" onclick="selectPack(true)">Moje lektury</button></div>`:
+ '<div class="actions">'+button('Wczytaj moje lektury','document.getElementById(&quot;bookUpload&quot;).click()','secondary','book')+'<input id="bookUpload" type="file" accept=".json,application/json" hidden onchange="loadPack(this.files[0]);this.value=\'\'"><small>Wybierz zestaw JSON. Treść pozostanie w tej przeglądarce.</small></div>')+'</div>';
+}
+const localBooks=()=>excerpts!==starterReadings;
+const bookRecords=()=>localBooks()?(db.localLog??=[]):(db.bookLog??=[]);
+const bookDrafts=()=>localBooks()?(db.localDraft??={}):(db.bookDraft??={});
+const bookHash=/^#lektury(?:\/(10|[1-9]))?$/;
+let openExcerpt=null;
+function bookLog(i){return bookRecords().filter(r=>r.id===i)}
+function bookCount(){return excerpts.filter((_,i)=>bookLog(i).length).length}
+function bookMode(r){return (r.reads===0?'Bez lektury':r.reads===1?'Po lekturze':'Po ponownej lekturze')+(r.hint?' · z hasłami':'')}
+function bookEntry(){
+ return `<button class="card bookEntry" onclick="openBooks()"><span class="tile">${ic('book',26)}</span><span><h3>Krótkie lektury</h3><span class="sub">${localBooks()?'Moje lektury':'Kant i ludzki osąd w AI'} · ${bookCount()} z 10 ukończonych</span></span><span class="tail">${ic('right')}</span></button>`;
+}
+function bookStats(){
+ const log=bookRecords();
+ return box(`<div class="bar"><h3>Krótkie lektury · ${localBooks()?'moje':'ćwiczenia'}</h3><b>${bookCount()} / 10</b></div>
+ <div class="meter"><div style="width:${bookCount()*10}%"></div></div>
+ <p class="info">Liczba różnych ukończonych fragmentów. Wyniki lektur zapisujemy osobno od sześciu ćwiczeń na czas.</p>`+
+ log.slice(-4).reverse().map(r=>`<div class="bar"><div>${excerpts[r.id].name}<p class="sub">${date(r.d)} · ${bookMode(r)}</p></div><b>${r.hits}/${excerpts[r.id].points.length}</b></div>`).join('')+
+ button('Otwórz lektury','openBooks()','secondary','book'));
+}
+function openBooks(i=null){
+ bookResult=null;openExcerpt=i;nav('books')
+}
+function bookList(){
+ const due=excerpts.findIndex((_,i)=>{const a=bookLog(i);return a.length&&a.at(-1).d<today()&&!bookDrafts()[i]});
+ const next=excerpts.findIndex((_,i)=>!bookLog(i).length);
+ const resumeId=excerpts.findIndex((_,i)=>bookDrafts()[i]);
+ const focus=resumeId>=0?resumeId:due>=0?due:next>=0?next:0;
+ const action=resumeId>=0?'Wznów':due>=0?'Powtórz':next>=0?'Zacznij':'Przećwicz ponownie';
+ return title('Krótkie lektury','10 fragmentów · bez limitu czasu')+bookPicker()+
+ `<section class="panel intro stack"><p class="eyebrow">${bookCount()} z 10 ukończonych</p><h2>${excerpts[focus].name}</h2>
+ <p>${due===focus?'Spróbuj odtworzyć myśl bez zaglądania do tekstu.':resumeId>=0?'Wróć do miejsca, w którym przerwałeś ćwiczenie.':'Przeczytaj krótki fragment, ukryj go i opowiedz własnymi słowami. Na początek wystarczy jedna myśl.'}</p>
+ <div class="actions">${go(action,'openBooks('+focus+')')}</div></section>`+
+ '<h3>Wybierz fragment</h3><div class="shelf">'+excerpts.map((t,i)=>{
+  const last=bookLog(i).at(-1);
+  const note=bookDrafts()[i]?'W toku':last?'Ostatnio '+last.hits+'/'+t.points.length+(last.d<today()?' · do powtórki':''):'';
+  return `<button class="card" onclick="openBooks(${i})"><span class="tile" style="background:${colors[t.type.startsWith('AI')?3:0]}">${String(i+1).padStart(2,'0')}</span><span><h3>${t.name}</h3><span class="sub">${t.type} · ${words(t.text).length} sł.${note?' · '+note:''}</span></span><span class="tail">${ic('right',18)}</span></button>`
+ }).join('')+'</div>'+
+ '<details class="chapter"><summary>Źródła i zasady oceny</summary><div class="stack"><p>'+(localBooks()?'Przy każdym fragmencie znajdziesz opis źródła z wczytanego pliku. Zestaw pozostaje w tej przeglądarce. Zachowaj plik do ponownego wczytania na innym urządzeniu.':'Wbudowane teksty są autorskimi przykładami do ćwiczeń. Fragmenty inspirowane Kantem to współczesne interpretacje. Oryginalny zestaw z lektur możesz wczytać lokalnie z pliku JSON.')+'</p><p>Za każdą zachowaną myśl przyznaj sobie jeden punkt. Możesz używać synonimów. Porównuj próby z tego samego fragmentu, uwzględniając korzystanie z haseł. Wyniki znajdziesz w „Postępach”.</p></div></details>';
+}
+function bookState(){return bookDrafts()[openExcerpt]}
+function bookStep(phase){
+ const i=openExcerpt;
+
+ const s=bookDrafts()[i]??={answer:'',reads:0,hint:false,checks:[]};
+ if(phase==='read')s.reads++;
+ s.phase=phase;save();render()
+}
+function bookHint(el){
+ if(el.open&&el.isConnected&&bookState()?.phase==='recall'){bookState().hint=true;save()}
+}
+function bookTally(){
+ const count=bookState().checks.filter(Boolean).length;
+ $('bookPoints').textContent=count+' z '+excerpts[openExcerpt].points.length+' pkt';save()
+}
+function bookFinish(){
+ const i=openExcerpt,s=bookState();
+ if(s?.phase!=='check')return;
+ bookRecords().push({id:i,d:today(),hits:s.checks.filter(Boolean).length,reads:s.reads,hint:s.hint});
+ delete bookDrafts()[i];save();bookResult=i;render()
+}
+let bookResult=null;
+function books(){
+ const i=openExcerpt;
+ if(i===null)return bookList();
+ const t=excerpts[i],s=bookState(),log=bookLog(i),last=log.at(-1);
+ const step=s?.phase||(last&&bookResult===i?'result':'intro');
+ const top=back('Wszystkie lektury','openBooks()')+`<div><p class="eyebrow">Fragment ${i+1} z 10 · ${({intro:'Przygotowanie',read:'Czytaj',recall:'Z pamięci',check:'Porównanie',result:'Utrwalenie'})[step]}</p><h1 class="stage">${t.name}</h1></div>`;
+ const source='<small>'+t.ref+'</small>'+read(t.text);
+ const history=log.length?box('<h3>Ostatnie próby</h3>'+log.slice(-4).reverse().map(r=>'<div class="bar"><div>'+date(r.d)+'<p class="sub">'+bookMode(r)+'</p></div><b>'+r.hits+'/'+t.points.length+'</b></div>').join('')):'';
+ const question='<h3>'+t.question+'</h3>';
+ const study=go('Przeczytaj fragment',"bookStep('read')"),blind=button('Próba bez czytania',"bookStep('recall')",'secondary','repeat');
+ if(step==='intro')return top+box(question+'<p class="info">Odpowiedz pisemnie lub na głos. Przed sprawdzeniem możesz wrócić do tekstu albo skorzystać z haseł.</p><div class="actions">'+(last?blind+study:study+blind)+'</div>')+history;
+ if(step==='read')return top+box(source+'<p class="info">Zachowaj główną myśl i sprawdź, które słowa ograniczają jej znaczenie. Możesz czytać kilka razy.</p>'+go('Ukryj tekst i odtwórz sens',"bookStep('recall')"));
+ if(step==='recall')return top+box(question+`<label>Twoja odpowiedź<textarea rows="4" maxlength="8000" placeholder="Wystarczy jedno lub dwa zdania. Możesz też odpowiedzieć na głos." oninput="bookState().answer=this.value;save()">${esc(s.answer)}</textarea></label>
+ <details class="coach" ontoggle="bookHint(this)"><summary>Potrzebuję haseł</summary><p>${t.hints}</p></details>`+
+ '<div class="actions">'+go('Porównaj z oryginałem',"bookStep('check')")+button('Przeczytaj ponownie',"bookStep('read')")+'</div>');
+ if(step==='check')return top+box((s.answer.trim()?'<h3>Twoja odpowiedź</h3><div class="quote wraplong">'+esc(s.answer)+'</div>':'<p class="info">Porównaj swoją ustną odpowiedź z fragmentem.</p>')+
+ source+'<h3>Przykładowe uproszczenie</h3><aside class="coach">'+t.model+'</aside><h3>Co udało Ci się zachować?</h3><p class="info">Zaznacz tylko myśli, które udało Ci się odtworzyć przed odsłonięciem tekstu.</p>'+
+ t.points.map((p,j)=>`<label class="check"><input type="checkbox" ${s.checks[j]?'checked':''} onchange="bookState().checks[${j}]=this.checked;bookTally()"><span>${p}</span></label>`).join('')+
+ '<b id="bookPoints" aria-live="polite">'+s.checks.filter(Boolean).length+' z '+t.points.length+' pkt</b>'+go('Zapisz wynik','bookFinish()'));
+ return top+box('<h2 class="good">'+last.hits+' z '+t.points.length+' pkt</h2><p class="info">'+bookMode(last)+' · Jutro spróbuj bez lektury.</p><div class="coach"><b>Pytanie na zakończenie</b><p>'+t.extra+'</p></div><div class="actions">'+(i<9?go('Następny fragment','openBooks('+(i+1)+')'):go('Wszystkie lektury','openBooks()'))+button('Powtórz fragment','openBooks('+i+')')+'</div>')+history;
+}
+
 const guideHashes=['#poradnik','#instrukcje','#teoria'];
 function followHash(){
+ const match=bookHash.exec(location.hash);
+ if(match){if($('help').open)$('help').close();openBooks(match[1]?Number(match[1])-1:null);return}
  const pos=guideHashes.indexOf(location.hash);
  if(pos>=0){if($('help').open)$('help').close();guideView(pos)}
- else if(page==='guide')nav('home')
+ else if(page==='guide'||page==='books')nav('home')
 }
 window.addEventListener('hashchange',followHash);
-if(guideHashes.includes(location.hash))followHash();else render();
+if(guideHashes.includes(location.hash)||bookHash.test(location.hash))followHash();else render();
 </script></body></html>
