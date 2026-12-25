@@ -2830,6 +2830,79 @@ const casebook={
  "799": 796,
  "800": 796
 };
+const definitionArticles={
+6:[
+['Jakie pytanie zadajemy?', 'Załóżmy, że dwie osoby potrafią bezbłędnie używać słowa „woda”. Jedna z nich pyta teraz, co wspólnego mają ciecz w szklance, lód i para wodna. Zmienił się cel rozmowy. Chodzi o ustalenie, z jaką substancją mamy do czynienia i co decyduje o jej tożsamości mimo zmiany stanu skupienia.'],
+['Czego dowiadujemy się o rzeczy?', 'W uproszczonym przykładzie z chemii odpowiedź odwołuje się do budowy cząsteczek H₂O. Pozwala zrozumieć, dlaczego przezroczystość i płynność w temperaturze pokojowej nie wystarczą do rozpoznania wody. Inne substancje też mogą tak wyglądać.'],
+['Co to znaczy „realna”?', 'Termin odnosi się do przedmiotu definicji. W tradycji klasycznej chodziło o uchwycenie istoty rzeczy, czyli tego, dzięki czemu jest tym, czym jest. W części podręczników logiki wystarcza słabsze wymaganie jednoznacznego scharakteryzowania przedmiotu. Warto sprawdzić, jakiego kryterium używa dany autor.'],
+['Jak odróżnić ją od nominalnej?', 'Pytanie „Jak przetłumaczyć angielskie słowo water?” dotyczy znaczenia wyrazu. Pytanie „Co sprawia, że ta substancja jest wodą?” dotyczy samej substancji. Można znać odpowiedź na pierwsze i nie znać odpowiedzi na drugie.']],
+7:[
+['Najprostszy przykład', 'Wyobraź sobie, że czytasz recenzję koncertu i po raz pierwszy spotykasz słowo „bis”. Pytasz, co ono znaczy. Ktoś odpowiada, że **„bis” to dodatkowy utwór wykonany na życzenie publiczności po zakończeniu zaplanowanego programu**. Właśnie otrzymałeś definicję nominalną jednego ze znaczeń tego słowa.'],
+['Dlaczego nazywa się ją nominalną?', 'Łacińskie słowo *nomen* znaczy „nazwa”. W definicji nominalnej przedmiotem objaśnienia jest wyrażenie językowe. Może to być jeden wyraz, na przykład „bis”, albo całe wyrażenie, takie jak „eksperyment myślowy”. Po usłyszeniu definicji powinieneś umieć zrozumieć wypowiedź, w której ktoś używa tego wyrażenia.'],
+['Jak rozpoznać, co jest definiowane?', 'W zdaniu „Wyraz «bis» oznacza dodatkowy utwór wykonany na życzenie publiczności” można wyróżnić trzy części. **Wyrażenie definiowane** to „bis”. Słowo **„oznacza”** łączy je z objaśnieniem. **Wyrażenie definiujące** to cały opis, który podaliśmy, żeby zastąpić nieznany wyraz słowami już zrozumiałymi dla rozmówcy.'],
+['Dwa różne cele definicji nominalnej', 'Jeżeli autor słownika opisuje, jak ludzie już używają słowa „bis”, tworzy definicję **sprawozdawczą**. Można ją zakwestionować, pokazując, że nie oddaje dobrze zwyczaju językowego.\n\nBadacz koncertów może też napisać „W tym badaniu przez «bis» rozumiem każdy dodatkowy utwór rozpoczęty po pierwszym zejściu wykonawców ze sceny”. W ten sposób ustala regułę liczenia utworów na potrzeby badania. Jest to definicja **projektująca**. Oceniając ją, zapytamy, czy pozwala konsekwentnie klasyfikować nagrania i czy odpowiada celowi badania.'],
+['Czym różni się od definicji realnej?', 'Załóżmy, że ktoś pyta, co znaczy angielskie słowo „gold”. Odpowiedź „Po polsku znaczy tyle co «złoto»” wystarcza osobie, która zna polską nazwę. Z kolei pytanie, co sprawia, że pierwiastek jest złotem, prowadzi do informacji o liczbie protonów w jądrze atomu. Pierwsze pytanie dotyczy języka, drugie natury przedmiotu.\n\nSamo brzmienie zdania nie zawsze rozstrzyga, którą rolę ono pełni. Wyjaśnienie budowy złota może również pomagać uczniowi zrozumieć termin. Decyduje to, na jakie pytanie odpowiada rozmówca.'],
+['Czy definicja dowodzi istnienia rzeczy?', 'Możemy zrozumiale wyjaśnić słowo „jednorożec” jako nazwę baśniowego stworzenia przypominającego konia z jednym rogiem na czole. Zrozumienie tej nazwy nie daje podstaw do stwierdzenia, że takie stworzenia żyją w przyrodzie. To dobry sposób zapamiętania, czego dowiadujemy się z definicji nominalnej.']],
+8:[
+['Kiedy trzeba doprecyzować słowo?', 'Redaktorzy proszą o „krótkie recenzje”. Wszyscy zgodzą się, że dwa zdania to krótka recenzja, a trzydzieści stron to długa. Przy dwóch stronach zaczną się rozbieżności. Redakcja ustala więc, że krótka recenzja na potrzeby tego działu liczy najwyżej 300 słów.'],
+['Co się zmieniło?', 'Nowa granica przesądza, jak traktować teksty mające 300 i 301 słów. Z codziennej polszczyzny nie da się wyczytać tej liczby. Redakcja ją wybrała, zachowując typowe przypadki dotychczasowego użycia.'],
+['Gdzie przebiega granica regulacji?', 'Gdyby redakcja określiła mianem krótkich wyłącznie recenzje powyżej trzydziestu stron, odwróciłaby zwykły sens słowa. Byłoby to nadanie nowego znaczenia. Definicję regulującą zalicza się do projektujących właśnie dlatego, że zawiera decyzję o przyszłym użyciu wyrażenia.']],
+9:[
+['Po co ustanawiać znaczenie?', 'Dwoje badaczy analizuje dyskusje w internecie. Pierwszy liczy każdą wiadomość jako osobną wypowiedź, drugi łączy kilka następujących po sobie wpisów tej samej osoby. Nawet przy bezbłędnym liczeniu otrzymają różne wyniki.'],
+['Jak wygląda taka definicja?', 'Badacze mogą zapisać „W tym badaniu wypowiedzią nazywamy wszystkie kolejne wiadomości jednej osoby do chwili, gdy odezwie się inny uczestnik”. Dzięki tej umowie trzy wpisy Anny, po których pisze Bartek, dadzą dwie wypowiedzi.'],
+['Jak ją oceniać?', 'Jeżeli rozmówca wraca po miesiącu, poprzednia reguła nadal może połączyć jego wpisy. To powód, by rozważyć dodatkową granicę czasu. Decyzję oceniamy ze względu na cel badania, jej jasność i konsekwencje. Definicja projektująca może doprecyzować dotychczasowe użycie albo nadać słowu całkiem nowe znaczenie.']],
+10:[
+['Co znaczy „pokazać znaczenie”?', 'Dziecko pyta o kolor turkusowy. Pokazujesz próbkę i mówisz „To jest turkusowy”. Zamiast opisywać proporcje błękitu i zieleni, pozwalasz dziecku zobaczyć przykład barwy. Taki sposób objaśniania nazywa się również definicją przez wskazanie.'],
+['Dlaczego sam gest bywa niejasny?', 'Jeśli wskażesz turkusowy kubek, dziecko może uznać, że nowe słowo oznacza kubek, jego kształt albo materiał. O poprawnym rozumieniu świadczy dopiero to, czy potrafi użyć słowa w innym przypadku.'],
+['Jak sprawdzić zrozumienie?', 'Pokaż turkusowy guzik i turkusową kartkę, a obok połóż czerwony kubek. Poproś o wskazanie rzeczy turkusowych. Zmieniasz przedmioty, zachowując cechę, o którą chodziło. Właśnie dlatego dobrze dobrana seria przykładów potrafi nauczyć więcej niż wielokrotne wskazywanie tej samej rzeczy.']]
+};
+function definitionArticle(n){
+ const test={
+ 6:['Czy przekład nazwy pierwiastka wyjaśnia, czym jest sam pierwiastek?', 'Przekład podaje odpowiednik językowy. Pytanie o pierwiastek wymaga jeszcze charakterystyki tego, co odróżnia go od pozostałych.'],
+ 7:['Ktoś mówi „W tym artykule przez «decyzję» rozumiem wybór jednej z co najmniej dwóch możliwości”. Co właśnie zrobił?', 'Ustalił znaczenie wyrazu „decyzja” na potrzeby tekstu. To definicja nominalna ze względu na przedmiot i projektująca ze względu na cel. Sama definicja nie rozstrzyga, czy do podjęcia decyzji konieczna jest świadomość.'],
+ 8:['Czy próg 300 słów odkryto w słowniku?', 'Nie. Redakcja wybrała granicę, która usuwa niepewność przy klasyfikacji tekstów.'],
+ 9:['Czy słownik może obalić przyjętą przez badaczy umowę?', 'Może pokazać różnicę między umową a zwyczajem językowym. O przydatności umowy rozstrzyga to, czy odpowiada ona celowi badania.'],
+ 10:['Czy pokazanie pięciu jednakowych turkusowych kubków usuwa niejasność?', 'Niekoniecznie. Każdy nadal ma zarówno tę samą barwę, jak i ten sam kształt. Lepiej zmienić kształt, zachowując kolor.']
+ };
+ return definitionArticles[n].map(([title,t])=>'<h3>'+esc(title)+'</h3>'+prose(t).replace('*nomen*','<i>nomen</i>')).join('')+questionBox(...test[n])+
+ '<section class="contrast"><h3>Porównaj rodzaje definicji</h3>'+[6,7,8,9,10].filter(i=>i!==n).map(i=>entityButton('C'+String(i).padStart(3,'0'))).join(' · ')+'</section><div class="logic-refs"><h3>Dalsza lektura</h3><a href="https://plato.stanford.edu/entries/definitions/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy · Definitions ↗</a><a href="https://prawo.uwr.edu.pl/wp-content/uploads/sites/210/2023/08/Wyk_ad_3_Logika_dla_prawnik_w.pdf" target="_blank" rel="noopener noreferrer">Uniwersytet Wrocławski · Logika dla prawników, rodzaje definicji (PDF) ↗</a></div>';
+}
+
+const plainDefinitions={
+ "6": "Definicja realna to sposób określenia, czym jest dana rzecz lub co wyróżnia rzeczy pewnego rodzaju. Odpowiada na pytanie „Co sprawia, że coś jest właśnie taką rzeczą?”.",
+ "7": "Definicja nominalna to wyjaśnienie, co znaczy dane słowo lub wyrażenie. Podaje się w niej znaczenie już przyjęte w języku albo ustala, jak odtąd będziemy rozumieć to wyrażenie w określonym tekście lub rozmowie.",
+ "8": "Definicja regulująca to definicja, która precyzuje znane już słowo, żeby było jasne, do jakich przypadków je stosować. Zachowuje jego dotychczasowe znaczenie tam, gdzie nie budziło ono wątpliwości.",
+ "9": "Definicja projektująca to propozycja lub postanowienie, jak od tej chwili będziemy używać danego wyrażenia. Może wprowadzić nowe słowo, nadać znanemu słowu nowe znaczenie albo uściślić jego dotychczasowy sens.",
+ "10": "Definicja ostensywna to sposób wyjaśniania znaczenia słowa przez pokazanie tego, do czego się ono odnosi. Osoba ucząca się musi przy tym rozpoznać, którą cechę wskazanego przykładu mamy na myśli.",
+ "13": "Rozróżnienie pojęciowe to wskazanie, pod jakim względem dwie myśli, cechy lub sytuacje różnią się od siebie, choć często opisujemy je tymi samymi słowami.",
+ "14": "Intuicja filozoficzna to osąd, który nasuwa nam się, gdy rozważamy jakiś przypadek, zanim jeszcze potrafimy uzasadnić swoją odpowiedź. Filozof może go następnie sprawdzić, zmieniając szczegóły przypadku.",
+ "15": "Eksperyment myślowy to badanie pomysłu przez wyobrażenie sobie starannie dobranej sytuacji i sprawdzenie, do jakich wniosków prowadzi w niej badana zasada.",
+ "16": "Równowaga refleksyjna to stan, w którym ogólne zasady, oceny konkretnych przypadków i pozostałe przekonania wzajemnie się wspierają. Dochodzimy do niego, korygując zarówno zasady, jak i poszczególne oceny.",
+ "17": "Metoda transcendentalna to sposób rozumowania, w którym wychodzimy od czegoś, co uznajemy za możliwe lub rzeczywiste, i pytamy, jakie warunki muszą być spełnione, aby w ogóle było to możliwe.",
+ "18": "Metoda fenomenologiczna to sposób badania doświadczenia przez dokładny opis tego, jak coś się nam ukazuje. Można na przykład opisać, jak widzimy cały stół, choć oglądamy go tylko z jednej strony.",
+ "19": "Metoda hermeneutyczna to sposób dochodzenia do znaczenia tekstu, działania lub wytworu kultury przez interpretację jego części w świetle całości i okoliczności powstania.",
+ "20": "Genealogia to w filozofii metoda odtwarzania historii przekonań, wartości i praktyk, która pokazuje, jak konkretne konflikty i decyzje nadały im formę uznawaną dziś za oczywistą.",
+ "21": "Dialektyka to nazwa różnych sposobów rozwijania myśli przez ujawnianie napięć lub przeciwieństw. U Platona może przyjmować postać rozmowy badającej przekonania, u Hegla dotyczy także przemian samych pojęć.",
+ "22": "Krytyka immanentna to ocena stanowiska lub praktyki według zasad, które one same przyjmują. Pokazuje na przykład, że sposób działania instytucji udaremnia jej własny deklarowany cel.",
+ "23": "Krytyka transcendentna to ocena stanowiska lub praktyki według kryteriów zaczerpniętych spoza ocenianego stanowiska. Krytyk musi wyjaśnić, dlaczego warto przyjąć właśnie te kryteria.",
+ "24": "Naturalizm metodologiczny to podejście, według którego badanie zjawisk powinno korzystać z metod nauk empirycznych i szukać wyjaśnień w przyrodzie. Sam wybór tej metody nie rozstrzyga, co istnieje.",
+ "25": "Antynaturalizm metodologiczny to pogląd, że metody nauk przyrodniczych nie wystarczają do odpowiedzi na wszystkie pytania poznawcze. Rozumienie ludzkiego działania może wymagać na przykład interpretacji jego celu.",
+ "26": "Scjentyzm to pogląd przypisujący naukom szczegółowym wyjątkowy, a w mocnej wersji wyłączny autorytet w ustalaniu, co można uznać za wiedzę.",
+ "27": "Filozofia eksperymentalna to nurt filozofii, który za pomocą ankiet i eksperymentów bada między innymi, jakie sądy ludzie wydają w sprawach filozoficznych i co wpływa na ich odpowiedzi.",
+ "28": "Filozofia porównawcza to badanie pytań, pojęć i argumentów różnych tradycji filozoficznych przez zestawienie ich ze sobą, z uwzględnieniem odmiennych języków i celów autorów.",
+ "29": "Kontekstualizm metodologiczny to podejście, według którego do zrozumienia twierdzenia potrzebna jest wiedza o sytuacji, w której je sformułowano, i o problemie, na który odpowiadało.",
+ "30": "Anachronizm to błąd polegający na przypisaniu ludziom z jednej epoki pojęć, intencji lub sposobów myślenia właściwych innej epoce, bez wystarczających podstaw historycznych.",
+ "31": "Zasada życzliwości to wskazówka, by spośród interpretacji zgodnych z wypowiedzią rozmówcy wybierać tę, która czyni jego rozumowanie możliwie spójnym i rozsądnym.",
+ "32": "Rekonstrukcja racjonalna to odtworzenie argumentu w uporządkowanej postaci, która uwidacznia jego przesłanki i wniosek. Czasem wymaga dopisania założenia, które autor pozostawił niewypowiedziane.",
+ "33": "Historia problemów to sposób pisania historii filozofii, w którym śledzi się, jak kolejne pokolenia formułowały i rozwiązywały pewne pytanie, na przykład o granice wiedzy.",
+ "34": "Historia pojęć to badanie zmian znaczenia pojęć i roli, jaką odgrywały w różnych epokach. To samo słowo może przetrwać stulecia, choć zmieni się to, co ludzie przez nie rozumieją.",
+ "35": "System filozoficzny to uporządkowany zespół powiązanych ze sobą twierdzeń, w którym przyjęcie określonych zasad pomaga wyjaśnić wiele różnych problemów filozoficznych.",
+ "36": "Stanowisko filozoficzne to określona odpowiedź na pytanie filozoficzne wraz z założeniami, od których ta odpowiedź zależy. Różne stanowiska mogą opierać się na tych samych obserwacjach.",
+ "37": "Problem filozoficzny to pytanie o podstawy naszego rozumienia świata, poznania lub działania, którego rozstrzygnięcie wymaga zbadania pojęć, założeń i racji.",
+ "38": "Postęp filozoficzny to poprawa naszego rozumienia problemów filozoficznych. Może polegać na znalezieniu rozwiązania, ale też na ujawnieniu błędu albo trafniejszym sformułowaniu pytania.",
+ "39": "Pluralizm metodologiczny to pogląd, że w badaniu jednego zagadnienia może być uzasadnione stosowanie kilku metod, ponieważ każda pozwala ustalić coś innego.",
+ "40": "Autonomia filozofii to zdolność filozofii do stawiania własnych pytań i uzasadniania odpowiedzi za pomocą właściwych jej metod, nawet gdy korzysta z wyników innych nauk."
+};
 function casebookHTML(n){
  const [start,q,answers]=Array.isArray(casebook[n])?casebook[n]:casebook[casebook[n]];
  const related=answers.map((a,i)=>{
@@ -2878,6 +2951,7 @@ function logicEssay(n,row){
 }
 function explanationHTML(e){
  const n=+e.id.slice(1);
+ if(definitionArticles[n])return definitionArticle(n);
  if(logicEntries[n])return logicEssay(n,logicEntries[n]);
  if(!e.explanation)return '';
  const parts=e.explanation.split('\n\n'), c=e.comparison, other=records.get(c?.id);
@@ -2924,7 +2998,7 @@ function renderDetail(e){
  let explanation='',content='',status='Nota redakcyjna. Pełna kontrola źródeł i edycji pozostaje otwarta.',badge='KARTA',draft=true;
  if(e.type==='concept'){
   if(e.article_id){const a=records.get(e.article_id);badge='ARTYKUŁ · ADVANCED';draft=false;status='Rozwinięte opracowanie z kontrolą wybranych źródeł. Pełny audyt edycji i niezależna recenzja pozostają otwarte.';content=Object.entries(a.sections).map(([h,t])=>`<section><h3>${esc(h)}</h3>${prose(t)}</section>`).join('');}
-  else{badge=logicEntries[+e.id.slice(1)]?'POJĘCIE · OPRACOWANIE':'POJĘCIE · Z PRZYKŁADEM';status='Opracowanie redakcyjne. Bez indywidualnej recenzji naukowej.';}
+  else{badge=(definitionArticles[+e.id.slice(1)]||logicEntries[+e.id.slice(1)])?'POJĘCIE · OPRACOWANIE':'POJĘCIE · Z PRZYKŁADEM';status='Opracowanie redakcyjne. Bez indywidualnej recenzji naukowej.';}
   if(e.explanation)explanation='<div class="body-copy explanation">'+explanationHTML(e)+'</div>';
  }
  if(e.type==='philosopher'){badge='BIOGRAFIA I MYŚL';status='Krótki życiorys ze wskazaniem źródeł. Synteza filozofii pozostaje opracowaniem redakcyjnym.';content=`${window.AtlasAcademy?.essay(e.id)||''}${e.id==='P055'?Nietzsche.card:''}<div data-biography-host="${e.id}">${window.AtlasAcademy?.biographyCard(e.id)||''}</div><h3>Miejsce w kanonie</h3>${prose(e.summary)}<p><a class="text-link" href="#systems/${e.id}">Otwórz pełną kartę: biografia, lektury i system →</a></p>`;}
@@ -2935,7 +3009,7 @@ function renderDetail(e){
  if(e.type==='competency'){badge='KOMPETENCJA';content=['Foundation','Advanced','Research'].map(l=>'<h3>'+l+'</h3>'+prose(e[l])).join('')+'<h3>Sprawdzenie</h3>'+prose(e.assessment);}
  const senses=data.senses.filter(s=>s.concept_id===e.id);
  const senseHTML=senses.length?`<section class="senses"><h3>Odrębne sensy historyczne</h3>${senses.map(s=>`<div class="sense"><strong>${esc(s.context)} · ${s.id}</strong><p>${esc(s.definition)} ${s.work_id?entityButton(s.work_id,s.work_id):''}</p></div>`).join('')}<p class="small-note">To rozróżnienia redakcyjne; nie są relacją tożsamości między systemami.</p></section>`:'';
- $('#detail').innerHTML=`<button class="back-to-results" id="backResults">↑ Wróć do wyników</button><div class="detail-top"><div class="detail-meta"><span>${e.id}</span><span> / </span><span>${esc(labels[e.type])}</span>${e.domain_id?'<span> / '+esc(records.get(e.domain_id).label)+'</span>':''}</div><span class="tag ${draft?'draft':''}">${badge}</span></div><h2 class="detail-title">${esc(e.label)}</h2>${e.gloss?'<p class="detail-gloss">'+esc(e.gloss)+'</p>':''}${e.explanation?'':'<div class="detail-status">'+status+'</div>'}${explanation}<div class="detail-actions"><button class="outline" data-favorite="${e.id}" aria-pressed="${saved.favorites.includes(e.id)}">${star(e.id)} ${saved.favorites.includes(e.id)?'W moim wyborze':'Dodaj do wyboru'}</button><button class="outline" id="markLearned">${saved.learned.includes(e.id)?'✓ Przepracowano':'Zaznacz jako przepracowane'}</button><button class="outline" id="copyLink">Kopiuj odnośnik ↗</button></div><div class="body-copy">${content}${e.explanation?'<div class="detail-status">'+status+'</div>':''}${senseHTML}<div data-course-host="${e.id}">${window.AtlasCourse?.relatedLessons(e.id)||''}</div></div>${renderRelations(e.id)}<div class="local-note"><label for="note">Własna notatka</label><textarea id="note" placeholder="Pytanie, brakująca przesłanka, pomysł na lekturę…">${esc(saved.notes[e.id]||'')}</textarea><p class="small-note">Zapis w tej przeglądarce. Eksport postępu znajdziesz w „O wydaniu”.</p></div>`;
+ $('#detail').innerHTML=`<button class="back-to-results" id="backResults">↑ Wróć do wyników</button><div class="detail-top"><div class="detail-meta"><span>${e.id}</span><span> / </span><span>${esc(labels[e.type])}</span>${e.domain_id?'<span> / '+esc(records.get(e.domain_id).label)+'</span>':''}</div><span class="tag ${draft?'draft':''}">${badge}</span></div><h2 class="detail-title">${esc(e.label)}</h2>${e.type==='concept'?'<div class="meaning-heading">Co to znaczy?</div>':''}${e.gloss?'<p class="detail-gloss">'+esc(e.gloss)+'</p>':''}${e.explanation?'':'<div class="detail-status">'+status+'</div>'}${explanation}<div class="detail-actions"><button class="outline" data-favorite="${e.id}" aria-pressed="${saved.favorites.includes(e.id)}">${star(e.id)} ${saved.favorites.includes(e.id)?'W moim wyborze':'Dodaj do wyboru'}</button><button class="outline" id="markLearned">${saved.learned.includes(e.id)?'✓ Przepracowano':'Zaznacz jako przepracowane'}</button><button class="outline" id="copyLink">Kopiuj odnośnik ↗</button></div><div class="body-copy">${content}${e.explanation?'<div class="detail-status">'+status+'</div>':''}${senseHTML}<div data-course-host="${e.id}">${window.AtlasCourse?.relatedLessons(e.id)||''}</div></div>${renderRelations(e.id)}<div class="local-note"><label for="note">Własna notatka</label><textarea id="note" placeholder="Pytanie, brakująca przesłanka, pomysł na lekturę…">${esc(saved.notes[e.id]||'')}</textarea><p class="small-note">Zapis w tej przeglądarce. Eksport postępu znajdziesz w „O wydaniu”.</p></div>`;
  $('#note').addEventListener('input',ev=>{saved.notes[e.id]=ev.target.value;persist();});
  $('#markLearned').addEventListener('click',()=>{saved.learned=saved.learned.includes(e.id)?saved.learned.filter(x=>x!==e.id):[...saved.learned,e.id];persist();$('#markLearned').textContent=saved.learned.includes(e.id)?'✓ Przepracowano':'Zaznacz jako przepracowane';});
  $('#copyLink').addEventListener('click',async()=>{const url=new URL('./',location.href).href+'#'+e.id;try{await navigator.clipboard.writeText(url);toast('Skopiowano odnośnik.');}catch(err){toast(url);}});
@@ -2998,6 +3072,14 @@ $('#importProgress').addEventListener('change',async ev=>{
 window.addEventListener('popstate',()=>{const id=location.hash.slice(1);if(records?.has(id))openEntity(id,{scroll:false,history:false});});
 async function init(){
  try{const response=await fetch('atlas.json?v=824');if(!response.ok)throw Error('Nie można wczytać bazy.');data=await response.json();records=new Map(data.entities.map(e=>[e.id,e]));sources=new Map(data.sources.map(s=>[s.id,s]));outgoing=new Map();incoming=new Map();
+ for(const [num,definition] of Object.entries(plainDefinitions)){
+  const e=records.get('C'+num.padStart(3,'0'));
+  e.gloss=definition;
+  if(definitionArticles[num]){
+    e.explanation=definitionArticles[num].map(row=>row.join(' ')).join('\n\n');
+    delete e.comparison;
+  }
+ }
  for(const [i,row] of Object.entries(logicEntries)){
  const entry=records.get('C'+i.padStart(3,'0'));
  entry.gloss=row[0];
