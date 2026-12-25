@@ -13,6 +13,7 @@
 .coach details[open]{border-top:1px solid #c3dace;padding-top:5px}.trend{border-top:1px solid var(--line);padding-top:12px}.trend p{margin-top:5px;font-variant-numeric:tabular-nums}
 .stack>*{min-width:0}.trend,.coach,.narrow h3{overflow-wrap:anywhere}
 @media(max-width:710px){.coach{padding:13px 15px}.trend .bar{align-items:baseline}}
+.chain{align-items:center;color:var(--g);gap:8px}.chain .tag{font-size:19px;overflow-wrap:anywhere}.chain .tag:first-child{background:var(--g);color:white}.choose select{display:block;width:100%}.symbols{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:9px;overflow-wrap:anywhere;font-size:15px}.symbols dt{font-weight:600}.symbols dd{margin:0}.steps span{min-width:0}.steps strong{font-weight:650}
 </style></head>
 <body><header><div class="wrap"><div class="bar" id="header"></div></div></header><div class="wrap"><div id="warning"></div><main id="app"></main></div>
 <dialog id="help" aria-labelledby="helpTitle"></dialog>
@@ -79,7 +80,7 @@ const bank=`
 3|Średnia i rozkład|W dwóch redakcjach przeciętny czas przygotowania materiału wynosi pięć dni. W pierwszej każdy tekst powstaje dokładnie tyle samo czasu.|Jednakowa średnia nie wyznacza liczby obserwacji przekraczających konkretny termin, ponieważ nie opisuje całego rozkładu czasów.|W drugiej redakcji połowa artykułów powstaje w jeden dzień, a druga połowa w dziewięć dni.|Przy terminie siedmiu dni wszystkie teksty pierwszej redakcji będą gotowe na czas, a w drugiej zdąży tylko połowa.|Z punktu widzenia planowania łącznej liczby dni pracy średnia nadal może być użyteczna.|Wybór miary zależy zatem od tego, czy pytamy o sumę nakładów, czy o dotrzymanie terminów.
 3|Pomiar pojęcia|Zespół chce zbadać jakość debaty publicznej. Jako wskaźnik wybiera liczbę komentarzy pod każdym artykułem i porównuje dwa serwisy.|Dobry wskaźnik powinien reagować na zmiany tej cechy, którą ma reprezentować, w sposób dający się uzasadnić.|Liczba komentarzy może wzrosnąć po pojawieniu się wielu powtarzalnych wpisów, chociaż uczestnicy przestali wymieniać argumenty.|Interpretowanie samego wzrostu liczby wpisów jako poprawy jakości rozmowy wymaga dodatkowego uzasadnienia.|Duża liczba wypowiedzi może jednak sprzyjać pojawieniu się nowych perspektyw.|Można to ocenić, badając różnorodność argumentów oraz to, czy uczestnicy odnoszą się do siebie nawzajem.
 `.trim().split('\n').map((line,i)=>{const [cat,title,...parts]=line.split('|');return {id:i,cat:+cat,title,parts,text:parts.join(' ')}});
-const topics=['Filozofia','Teoria prawa','AI i społeczeństwo','Metody badań','Moje teksty'],levels=['Podstawowy','Średni','Zaawansowany'],types=['Pojęcia abstrakcyjne','Rekonstrukcja zdań','Słowo w słowo','Struktura argumentu','Kompresja tekstu','Odroczone przypominanie'],desc=['Zapamiętaj listę i odtwórz kolejność','Odtwórz sens i budowę wypowiedzi','Zapisz fragment jak najdokładniej','Rozpoznaj przesłanki, wniosek i zarzut','Od trzech haseł do pełnej myśli','Wróć do wcześniejszego materiału'],tiles=['network','lines','quote','tree','compress','repeat'],colors=['#e1f1e7;color:#186550','#e6edf9;color:#3b5f9a','#fbefd6;color:#9b6215','#eee8f8;color:#725494','#f8e6e0;color:#a85039','#dff0f1;color:#246970'];
+const topics=['Filozofia','Teoria prawa','AI i społeczeństwo','Metody badań','Moje teksty'],levels=['Podstawowy','Średni','Zaawansowany'],types=['Skojarzenia','Rekonstrukcja zdań','Słowo w słowo','Struktura argumentu','Kompresja tekstu','Odroczone przypominanie'],desc=['Od pary przedmiotów do abstrakcji','Odtwórz sens i budowę wypowiedzi','Zapisz fragment jak najdokładniej','Rozpoznaj przesłanki, wniosek i zarzut','Od trzech haseł do pełnej myśli','Wróć do wcześniejszego materiału'],tiles=['network','lines','quote','tree','compress','repeat'],colors=['#e1f1e7;color:#186550','#e6edf9;color:#3b5f9a','#fbefd6;color:#9b6215','#eee8f8;color:#725494','#f8e6e0;color:#a85039','#dff0f1;color:#246970'];
 const terms=[
 'autonomia wolność determinizm poznanie doświadczenie świadomość substancja powinność intencjonalność prawda tożsamość rozum przyczynowość transcendencja istnienie percepcja wola byt sąd konieczność możliwość tożsamość obiektywność empatia przekonanie abstrakcja sceptycyzm fenomen intuicja cnota moralność istota paradoks godność',
 'norma przepis reguła odpowiedzialność uprawnienie wykładnia sankcja kompetencja legitymizacja obowiązek legalność domniemanie dowód przesłanka wyjątek proporcjonalność analogia bezstronność słuszność jawność uzasadnienie swoboda decyzja zakaz dozwolenie odpowiedzialność równość podmiotowość bezprawność ważność hierarchia procedura skutek',
@@ -110,11 +111,11 @@ $('app').innerHTML=page==='home'?home():'<div class="narrow stack">'+({guide,lib
 }
 function home(){
 const d=done(today()),s=db.session,all=d.length===6;
-return '<section class="hero">'+art()+'<p class="eyebrow">'+date(today(),true)+'</p><h1>'+(s?'Wróć do treningu':all?'Trening ukończony':'Codzienny trening')+'</h1><div class="meta"><span>'+ic('clock',18)+(s?format(s.left):'30 min')+'</span><span>'+ic('layers',18)+(s?types[s.i]:'6 ćwiczeń')+'</span>'+(!s?'<span>'+ic('chart',18)+levels[level()]+'</span>':'')+'</div><div class="actions">'+go(s?'Wznów trening':all?'Trenuj ponownie':'Rozpocznij trening',s?'resume()':'start(-1)')+(s?button('Zakończ próbę','discard()','bare'):button('Jak ćwiczyć?','guideView()','how','book'))+'</div></section><div class="section bar"><h2>Plan sesji</h2><span class="sub">'+d.length+' z 6 ukończonych</span></div><div class="grid">'+types.map((t,i)=>'<button class="card" onclick="start('+i+')"><span class="tile" style="background:'+colors[i]+'">'+ic(tiles[i],27)+'</span><span><h3>'+t+'</h3><span class="sub">'+(s?.i===i?'W toku · '+format(s.left):i===5&&due().length?'Na dziś · '+due().length+' do powtórki':desc[i])+'</span></span><span class="tail">'+(d.includes(i)?'<b class="done">'+ic('ok')+'</b>':'<span>5 min</span>')+ic('right',18)+'</span></button>').join('')+'</div><div class="end bar"><small>Zakres · '+(topics[db.cat]||'Wszystkie dziedziny')+'</small>'+button('Dodaj własny tekst',"nav('add')",'bare','plus')+'</div>'
+return '<section class="hero">'+art()+'<p class="eyebrow">'+date(today(),true)+'</p><h1>'+(s?'Wróć do treningu':all?'Trening ukończony':'Codzienny trening')+'</h1><div class="meta"><span>'+ic('clock',18)+(s?format(s.left):'30 min')+'</span><span>'+ic('layers',18)+(s?types[s.i]:'6 ćwiczeń')+'</span>'+(!s?'<span>'+ic('chart',18)+levels[level()]+'</span>':'')+'</div><div class="actions">'+go(s?'Wznów trening':all?'Trenuj ponownie':'Rozpocznij trening',s?'resume()':'start(-1)')+(s?button('Zakończ próbę','discard()','bare'):button('Jak ćwiczyć?','guideView()','how','book'))+'</div></section><div class="section bar"><h2>Plan sesji</h2><span class="sub">'+d.length+' z 6 ukończonych</span></div><div class="grid">'+types.map((t,i)=>'<button class="card" onclick="start('+i+')"><span class="tile" style="background:'+colors[i]+'">'+ic(tiles[i],27)+'</span><span><h3>'+t+'</h3><span class="sub">'+(s?.i===i?'W toku · '+format(s.left):i===0&&dueLink()?'Powtórz skojarzenie z wcześniejszego dnia':i===5&&due().length?'Na dziś · '+due().length+' do powtórki':desc[i])+'</span></span><span class="tail">'+(d.includes(i)?'<b class="done">'+ic('ok')+'</b>':'<span>5 min</span>')+ic('right',18)+'</span></button>').join('')+'</div><div class="end bar"><small>Zakres · '+(topics[db.cat]||'Wszystkie dziedziny')+'</small>'+button('Dodaj własny tekst',"nav('add')",'bare','plus')+'</div>'
 }
 function discard(){if(confirm('Porzucić bieżącą próbę? Ukończone ćwiczenia pozostaną w historii.')){pause();db.session=null;save();nav('home')}}
 function settings(){
-return back()+title('Ustawienia treningu')+box('<label>Dziedzina<select onchange="db.cat=+this.value;save()">'+options([[-1,'Wszystkie dziedziny'],...topics.map((x,i)=>[i,x]).filter(([i])=>i<4||db.custom.length)],db.cat)+'</select></label><p class="sub">Zmiana dotyczy nowych zadań. Powtórki obejmują wszystkie dziedziny. Listy pojęć pochodzą z gotowego słownika.</p><label>Poziom trudności<select onchange="db.level=+this.value;save();render(false)">'+options([[-1,'Automatyczny'],...levels.map((x,i)=>[i,x])],db.level)+'</select></label><p class="sub">Teraz · '+levels[level()]+'. Przy średniej co najmniej 80% z ostatnich 18 ćwiczeń automat podnosi poziom po 7 i 28 pełnych dniach. Zmienia długość list, fragmentów i liczbę elementów do odtworzenia.</p>')+box('<h3>Jak działa sesja?</h3><p>Masz pięć minut na każdy blok. Po sprawdzeniu możesz wykonać kolejną próbę w tym samym czasie lub przejść dalej. Po upływie czasu dokończ odpowiedź we własnym tempie.</p><p>Po wyjściu z ćwiczenia czas się zatrzymuje. Trening wznowisz ze strony głównej.</p>')+box('<h3>Dane w tej przeglądarce</h3><p class="info">Materiały, historia i rozpoczęta próba są przechowywane lokalnie. Czyszczenie danych witryny je usuwa. Kopię możesz przenieść na drugie urządzenie.</p><div class="actions">'+button('Pobierz kopię','backup()')+button('Wczytaj kopię',"$('file').click()")+'<input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])"></div>')
+return back()+title('Ustawienia treningu')+box('<label>Dziedzina<select onchange="db.cat=+this.value;save()">'+options([[-1,'Wszystkie dziedziny'],...topics.map((x,i)=>[i,x]).filter(([i])=>i<4||db.custom.length)],db.cat)+'</select></label><p class="sub">Zmiana dotyczy nowych zadań. Powtórki obejmują wszystkie dziedziny. W „Skojarzeniach” pierwsze trzy etapy korzystają z codziennych przedmiotów. Kolejne dobierają pojęcia z wybranej dziedziny. Dla własnych tekstów używają całego słownika.</p><label>Poziom trudności<select onchange="db.level=+this.value;save();render(false)">'+options([[-1,'Automatyczny'],...levels.map((x,i)=>[i,x])],db.level)+'</select></label><p class="sub">Teraz · '+levels[level()]+'. Przy średniej co najmniej 80% z ostatnich 18 ćwiczeń automat podnosi poziom po 7 i 28 pełnych dniach. Zmienia długość list, fragmentów i liczbę elementów do odtworzenia.</p>')+box('<h3>Jak działa sesja?</h3><p>Masz pięć minut na każdy blok. Po sprawdzeniu możesz wykonać kolejną próbę w tym samym czasie lub przejść dalej. Po upływie czasu dokończ odpowiedź we własnym tempie.</p><p>Po wyjściu z ćwiczenia czas się zatrzymuje. Trening wznowisz ze strony głównej.</p>')+box('<h3>Dane w tej przeglądarce</h3><p class="info">Materiały, historia i rozpoczęta próba są przechowywane lokalnie. Czyszczenie danych witryny je usuwa. Kopię możesz przenieść na drugie urządzenie.</p><div class="actions">'+button('Pobierz kopię','backup()')+button('Wczytaj kopię',"$('file').click()")+'<input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])"></div>')
 }
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,...db,session:null})],{type:'application/json'}));a.download='memoria-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Kopia zawiera ukończone ćwiczenia i własne teksty.')}
 async function restore(f){if(!f)return;try{let x=JSON.parse(await f.text()),n=Number.isInteger,dateOK=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d);if(x.version!==1||!x.hist.every(h=>dateOK(h.d)&&n(h.i)&&h.i>=0&&h.i<6&&n(h.score)&&h.score>=0&&h.score<=100&&n(h.sec)&&h.sec>=0&&h.sec<=300&&n(h.id))||!x.custom.every(t=>n(t.id)&&t.id>100&&typeof t.title==='string'&&typeof t.text==='string'&&t.text.trim()&&t.cat===4)||!x.queue.every(q=>n(q.id)&&n(q.step)&&q.step>=0&&q.step<=4&&dateOK(q.when)&&(!q.fragment||typeof q.fragment==="string"))||![-1,0,1,2].includes(x.level)||![-1,0,1,2,3,4].includes(x.cat))throw Error();if(confirm('Zastąpić bieżące dane kopią? Rozpoczęta próba zostanie usunięta.')){db={hist:x.hist,custom:x.custom.map(t=>({...t,parts:null})),queue:x.queue,level:x.level,cat:x.cat,session:null};save();nav('home')}}catch{toast('Nieprawidłowy plik kopii.')}}
@@ -133,17 +134,18 @@ const i=order[0],lev=level(),pool=db.custom.concat(bank).filter(t=>db.cat<0||db.
 let previousDay;let t=one(id)||shuffle(pool.length?pool:bank).sort((a,b)=>seen.lastIndexOf(a.id)-seen.lastIndexOf(b.id))[0],isDue=false;
 if(i===5){let q=due().find(q=>!old?.seen.includes(q.id)),r=db.hist.slice().reverse().filter(h=>h.i>0&&h.i<5&&one(h.id)&&!old?.seen.includes(h.id));let pick=q||r.find(h=>h.d<today())||r.at(-1);if(pick){t=one(pick.id);isDue=true;previousDay=pick.last||pick.d}}
 let s=db.session={i,id:t.id,order,lev,left:old?old.left:300000,scores:old?.scores||[],attempts:old?.attempts||[],days:previousDay?Math.max(0,Math.round((Date.parse(today())-Date.parse(previousDay))/86400000)):undefined,seen:[...old?.seen||[],t.id],phase:isDue?'write':'read',a:{},checks:[],isDue,oral:false};
-if(i===0){s.list=shuffle(set(terms[db.cat]||terms.flat())).slice(0,[8,12,16][lev]);s.target=s.list.join(' ')}
+if(i===0){s.stage=suggestedStage(s);s.phase='prep'}
 else if(i<3){let lines=t.parts||t.text.match(/[^.!?]+[.!?]*/g)?.map(l=>l.trim()).filter(l=>words(l).length>5)||[];if(!lines.length)lines=[t.text];let k=t.parts?(i===2?3:1):Math.floor(Math.random()*lines.length);if(old&&t.id===old.id)k=(old.k+1)%lines.length;s.k=k;let target=lines.slice(k,k+1+lev).join(' ');if(words(target).length>65)target=cut(target.split(/\s+/),[22,35,55][lev]);s.target=target}
 else {const fragment=isDue&&db.queue.find(q=>q.id===t.id)?.fragment;s.partial=!!fragment;s.target=fragment||t.text}
 save();resume()
 }
 function format(ms){let n=Math.ceil(ms/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function pause(){if(active!==null){tick();active=null;save()}}
-function resume(){page='run';if(db.session.left>0&&db.session.phase!=='score')active=Date.now();render()}
+function resume(){page='run';if(db.session.left>0&&!['score','prep'].includes(db.session.phase))active=Date.now();render()}
 function tick(){
 let s=db.session;if(!s||active===null)return;
-let now=Date.now();s.left=Math.max(0,s.left-Math.max(0,now-active));active=now;
+let now=Date.now(),elapsed=Math.max(0,now-active);s.left=Math.max(0,s.left-elapsed);active=now;
+if(s.stage!=null&&s.phase==='read'&&!s.retry){s.encodeMs+=elapsed;if(!s.left)s.overTime=true}
 if($('time'))$('time').textContent=format(s.left);
 if(!s.left){active=null;save();render(false);toast('Minęło 5 minut. Możesz spokojnie dokończyć próbę.')}
 }
@@ -153,11 +155,108 @@ window.addEventListener('pagehide',pause);window.addEventListener('pageshow',()=
 function phase(p){db.session.phase=p;save();render()}
 function field(k,l,ph='',rows=3){let s=db.session;return '<label>'+l+'<textarea id="a'+k+'" maxlength="10000" rows="'+rows+'" placeholder="'+esc(ph)+'" oninput="db.session.a['+k+']=this.value;save()">'+esc(s.a[k])+'</textarea></label>'}
 const read=t=>'<div class="read quote">'+esc(t)+'</div>',labels=['Kontekst','Pierwsza przesłanka','Druga przesłanka','Wniosek','Możliwy zarzut','Dalsze pytanie lub odpowiedź'];
+const objects='gitara kawa rower kot pies parasol jabłko łódka poduszka but ser klucz piłka świeca kubek telefon fotel książka pociąg okulary zegar marchewka bęben banan krzesło mydło czajnik lampa butelka koc kurtka plecak talerz łyżka chleb walizka piła pianino mikrofon stół balon garnek gruszka nożyczki młotek samochód kanapa lustro czapka doniczka'.split(' ');
+const symbols={
+ wolność:'pękające kajdany',determinizm:'marionetka na sznurkach',świadomość:'zapalająca się żarówka',autonomia:'kierownica we własnych dłoniach',poznanie:'lupa nad liściem',prawda:'czyste lustro',przyczynowość:'przewracające się domino',tożsamość:'odcisk palca',sceptycyzm:'uniesiona brew',moralność:'kompas w dłoni',sprawiedliwość:'waga z dwiema szalami',władza:'korona',nieskończoność:'schody bez końca',czas:'klepsydra',
+ odpowiedzialność:'ciężki plecak',norma:'linijka',przepis:'kartka z paragrafem',obowiązek:'budzik o świcie',zakaz:'czerwony szlaban',wyjątek:'jedyna otwarta furtka',sankcja:'czerwona kartka',równość:'dwie wieże tej samej wysokości',dowód:'ślad buta',jawność:'otwarta kurtyna',
+ model:'makieta miasta',algorytm:'przepis na ciasto',nadzór:'oko nad ekranem',ryzyko:'cienki lód',korekta:'gumka do mazania',predykcja:'prognoza pogody',kontrola:'ręka na hamulcu',automatyzacja:'ramię robota',klasyfikacja:'szuflady z etykietami',
+ hipoteza:'znak zapytania',obserwacja:'lornetka',pomiar:'taśma miernicza',próba:'łyżka zupy',zmienna:'pokrętło',zależność:'dwa zazębione koła',korelacja:'dwie linie biegnące obok siebie',eksperyment:'dymiąca probówka',wynik:'tablica na stadionie'
+};
+const stages=[
+ ['Para przedmiotów','Wyobraź sobie jedną czynność, która łączy oba słowa. Po ukryciu zobaczysz pierwsze słowo. Przypomnij sobie drugie.','Kot otwiera parasol. Co otwiera kot?'],
+ ['Trzy przedmioty','Połącz trzy rzeczy w krótką scenę. Od pierwszego słowa przejdź w myślach do dwóch kolejnych.','Z gitary leje się kawa na rower.'],
+ ['Pięć przedmiotów','Połącz sąsiednie słowa. Koniec jednej czynności ma rozpoczynać następną.','Pies popycha piłkę. Piłka przewraca kubek, z którego wypada klucz i rozbija lustro.'],
+ ['Od obrazu do pojęcia','Połącz pojęcie z podanym obrazem. Powiedz termin na głos. Po ukryciu zobaczysz sam opis obrazu.','Pękające kajdany przypominają mi słowo „wolność”.'],
+ ['Przedmiot i pojęcia','Użyj przedmiotu jako początku sceny. Dwa pojęcia zamień na obrazy. Na końcu przypomnij sobie nazwy pojęć.','Rower rozrywa kajdany i przewraca domino. Po słowie „rower” przywołaj „wolność” i „przyczynowość”.'],
+ ['Trzy abstrakcje','Każde pojęcie zamień na obraz. Połącz obrazy jednym ruchem. Spróbuj wrócić od sceny do oryginalnych słów.','Marionetka zapala żarówkę i zakłada ciężki plecak. Kolejno wracają determinizm, świadomość i odpowiedzialność.'],
+ ['Długa lista pojęć','Podziel listę na pary. Połącz pary w historię. Po ukryciu odtwórz całą listę bez wskazówki.','Najpierw połącz wolność i powinność. Wyobraź sobie, że pękające kajdany uderzają w dzwonek wzywający Cię do działania.']
+];
+function assocRows(){
+ return db.hist.filter(h=>h.i===0).flatMap(h=>(Array.isArray(h.attempts)?h.attempts:[]).filter(r=>r&&Number.isInteger(r.stage)&&stages[r.stage]&&Number.isInteger(r.value)&&r.value>=0&&r.value<=100).map(r=>({...r,day:h.d})));
+}
+function suggestedStage(s){
+ const rows=assocRows().concat(s?.attempts||[]).filter(r=>r?.stage>=0&&r.stage<6&&!r.retest);
+ const last=rows.at(-1)?.stage??0;
+ return Math.min(5,last+Number(rows.length>=3&&rows.slice(-3).every(r=>r.stage===last&&r.value>=80)));
+}
+function dueLink(s){
+ const rows=assocRows().concat(s?.attempts||[]);
+ const seen=new Set(rows.filter(r=>r?.retest).map(r=>r.retest));
+ return rows.find(r=>r?.day&&r.day<today()&&r.key&&!seen.has(r.key)&&r.cue&&typeof r.cue==='string'&&Array.isArray(r.answers)&&r.answers.length&&r.answers.every(w=>typeof w==='string'));
+}
+function linkPrep(s){
+ const k=s.stage,review=dueLink(s);
+ return box(`<label class="choose">Etap skojarzeń<select onchange="db.session.stage=+this.value;save();render(false)">${options(stages.map(([label],i)=>[i,(i<6?i+1+'. ':'Dodatkowo · ')+label]),k)}</select></label>
+ <div class="coach"><p><b>Na początek</b> · ${stages[k][1]}</p><p><b>Przykład</b> · ${stages[k][2]}</p>
+ <details><summary>Jak mierzyć postępy?</summary><p>Porównuj czas i trafność na tym samym etapie. Najpierw staraj się odzyskać właściwe słowo. Potem próbuj tworzyć równie skuteczne skojarzenia szybciej.</p><p>Po trzech kolejnych pierwszych odpowiedziach po co najmniej 80% zaproponujemy następny etap. Zawsze możesz wybrać inny. Długa lista to dodatkowe wyzwanie.</p></details></div>
+ ${review?'<div class="sample stack"><b>Powtórka z '+date(review.day)+'</b><p>Sprawdź, co przywoła sama wskazówka.</p>'+button('Powtórz skojarzenie','revealLink(true)','secondary','repeat')+'</div>':''}
+ ${go('Pokaż słowa','revealLink(false)')}<small>Zegar ruszy po odsłonięciu słów. Masz czas na przeczytanie instrukcji.</small>`+button('Dlaczego to działa?','guideView(2)','bare','book'));
+}
+function revealLink(review){
+ const s=db.session;
+ if(!s||s.phase!=='prep')return;
+ const prev=review&&dueLink(s);
+ if(prev){
+  Object.assign(s,{stage:prev.stage,retest:prev.key,cue:prev.cue,list:prev.answers.slice(),days:Math.round((Date.parse(today())-Date.parse(prev.day))/86400000),phase:'write'});
+ }else{
+  const k=s.stage, names=Object.keys(symbols).filter(w=>!terms[db.cat]||terms[db.cat].includes(w));
+  const recent=assocRows().concat(s.attempts).filter(r=>r?.cue).slice(-24);
+  const used=new Set(recent.map(r=>r.cue));
+  const priority=w=>used.has(w)?recent.map(r=>r.cue).lastIndexOf(w)+1:0;
+  let concrete=shuffle(objects).sort((a,b)=>priority(a)-priority(b));
+  let concepts=shuffle(names).sort((a,b)=>priority(k===3?symbols[a]:a)-priority(k===3?symbols[b]:b));
+  if(k===3){s.cue=symbols[concepts[0]];s.list=concepts.slice(0,1)}
+  else if(k===6){s.list=shuffle(set(terms[db.cat]||terms.flat())).slice(0,[8,12,16][s.lev])}
+  else{
+   const chain=k<3?concrete.slice(0,[2,3,5][k]):k===4?[concrete[0],...concepts.slice(0,2)]:concepts.slice(0,3);
+   s.cue=chain.shift();s.list=chain;
+  }
+  s.phase='read';s.encodeMs=0;
+ }
+ s.target=s.list.join(' ');save();resume();
+}
+function linkRead(s){
+ const seq=s.cue?[s.cue,...s.list]:s.list;
+ const chips=seq.map((w,j)=>'<span class="tag">'+(s.cue&&!j?'':'<small>'+(s.cue?j:j+1)+'</small> ')+esc(w)+'</span>').join('<span aria-hidden="true">→</span>');
+ const prompts=seq.filter(w=>Object.hasOwn(symbols,w)).map(w=>esc(w)+' · '+esc(symbols[w])).join('<br>');
+ return '<p class="eyebrow">'+(s.retry?'Poprawka · '+s.initial+'% · ':'')+stages[s.stage][0]+'</p><div class="words chain">'+chips+'</div><p>'+stages[s.stage][1]+'</p>'+
+ (s.stage<3?'<details class="coach"><summary>Brakuje Ci pomysłu?</summary><p>Co może zrobić „'+esc(seq[0])+'” z kolejnym przedmiotem? Wyobraź sobie, że go podrzuca, rozgniata albo połyka. Wystarczy jeden ruch.</p></details>':'')+
+ (s.stage>=4&&prompts?'<details class="coach"><summary>Pomysły na obrazy</summary><p>'+prompts+'</p></details>':'')+
+ go('Mam skojarzenie · ukryj','hideLink()')+(s.retry?'<small>Poprawka nie zmieni pierwszego wyniku ani czasu.</small>':'<small>Pomiar trwa od odsłonięcia do ukrycia. Przycisk „Jak ćwiczyć?” zatrzymuje zegar.</small>');
+}
+function hideLink(){
+ const s=db.session;
+ if(s.phase!=='read')return;
+ pause();s.phase='write';save();resume();
+}
+function linkQuestion(s){
+ const label=s.stage===3?'Jakie pojęcie oznaczał ten obraz?':s.list.length===1?'Jakie słowo było drugie?':s.cue?'Wpisz dalszy ciąg w kolejności':'Wpisz całą listę w kolejności';
+ return (s.retest&&!s.retry?'<p class="eyebrow">Powtórka · '+afterDays(s.days)+'</p>':'')+(s.cue?'<p class="info">Wskazówka</p>'+read(s.cue):'')+
+ field(0,label,s.cue?'Pomiń wskazówkę. Wpisz tylko brakujące słowa.':'Oddziel słowa spacją.',s.list.length>3?4:2);
+}
+const seconds=ms=>(ms/1000).toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+' s';
+const afterDays=d=>d===1?'po 1 dniu':'po '+d+' dniach';
+function linkScore(s){
+ const info=s.retest?('Powtórka · '+afterDays(s.days)+' · wcześniej '+(assocRows().find(r=>r.key===s.retest)?.value??'—')+'%'):(s.retry?'Pierwsza próba · ':'')+'Czas tworzenia skojarzenia · '+(s.overTime?'ponad limit bloku':seconds(s.encodeMs));
+ return '<div class="coach"><b>'+info+'</b><p>'+(s.cue?esc(s.cue)+' → ':'')+esc(s.list.join(' → '))+'</p><p>'+(s.retry?'Pierwszy wynik · '+s.initial+'%. Do średniej wchodzi pierwsza odpowiedź. ':s.retest?'Spróbuj odtworzyć tę scenę jeszcze raz. ':'')+(s.result===100?'Zachowaj tę prostotę przy kolejnym zadaniu.':s.stage===3?'Wypowiedz nazwę pojęcia, wyobrażając sobie ten obraz.':'Dodaj jeden wyraźny ruch między tym, co pamiętasz, a brakującym słowem.')+'</p></div>';
+}
+function linkProgress(){
+ const rows=assocRows(), fresh=rows.filter(r=>!r.retest),later=rows.filter(r=>r.retest);
+ const groups=set(fresh.map(r=>r.stage+'-'+(r.answers?.length||0)+'-'+r.mode));
+ let text=groups.reverse().map(key=>{
+  const sample=fresh.filter(r=>r.stage+'-'+(r.answers?.length||0)+'-'+r.mode===key).slice(-5), last=sample.at(-1);
+  return '<div class="trend"><b>'+stages[last.stage][0]+'</b> · '+(last.mode==='oral'?'ustnie':last.mode==='written'?'pisemnie':'bez odpowiedzi')+(last.stage===6?' · '+(last.answers?.length||0)+' słów':'')+'<p>'+sample.map(r=>(Number.isFinite(r.ms)?seconds(r.ms):'bez czasu')+' / '+r.value+'%').join(' → ')+'</p></div>';
+ }).join('');
+ const pending=dueLink();
+ return box('<h3>Skojarzenia · czas i trafność</h3><p class="info">Do pięciu ostatnich pierwszych prób w każdej grupie. Krótszy czas przy zachowanej trafności oznacza, że sprawniej tworzysz skojarzenia.</p>'+(text||'<p>Zacznij od pary przedmiotów. Tutaj zobaczysz czas od odsłonięcia słów do ich ukrycia oraz wynik z pamięci.</p>')+
+ '<h3>Po przerwie</h3>'+(later.slice(-5).reverse().map(r=>'<p>'+stages[r.stage][0]+' · '+afterDays(Number(r.days))+' · '+(rows.find(o=>o.key===r.retest)?.value??'—')+'% → '+r.value+'%</p>').join('')||'<p class="info">Od następnego dnia możesz wrócić do skojarzeń w pierwszym bloku. Zobaczysz tylko wskazówkę.</p>')+(pending?button('Otwórz trening skojarzeń','start(0)','secondary','repeat'):''));
+}
+
 const coaching=[
  {
-  skill:'Ćwiczysz łączenie pojęć w ciąg. Jedno słowo ma Ci podpowiadać następne.',
-  first:'Połącz pierwszą parę w zdanie. Po ukryciu wpisz tylko pojęcia, w kolejności z listy. Na start wystarczy jedna para.',
-  progress:'Śledź osobno liczbę pojęć i ich kolejność. Jeśli nadal pamiętasz cztery słowa, ale teraz wszystkie cztery padają w dobrym porządku, to też postęp.',
+  skill:'Ćwiczysz łączenie słów. Krótka scena ma sprawić, że pierwsze słowo przywoła następne.',
+  first:'Zacznij od pary przedmiotów. Wyobraź sobie jeden ruch łączący obie rzeczy. Po ukryciu wpisz drugie słowo.',
+  progress:'Porównuj czas od odsłonięcia słów do ich ukrycia oraz trafność na tym samym etapie. Od następnego dnia sprawdź też, czy wskazówka nadal działa.',
   next:'Połącz ostatnie zapamiętane słowo z następnym. Spróbuj odtworzyć tę parę bez patrzenia.'
  },{
   skill:'Ćwiczysz odtwarzanie sensu zdania. Ważne jest, kto co twierdzi i pod jakim warunkiem.',
@@ -221,15 +320,16 @@ function recordAttempt(s,v){
   return;
  }
  s.scores.push(v);
- s.attempts.push({value:v,level:s.lev,mode:answerMode(s),review:s.i===5&&s.isDue,days:s.days,partial:!!s.partial});
+ const link=s.stage==null?{}:{stage:s.stage,answers:s.list.slice(),cue:s.cue,key:s.retest?undefined:Date.now()+'-'+s.attempts.length,retest:s.retest,ms:s.overTime||s.retest?null:s.encodeMs};
+ s.attempts.push({...link,value:v,level:s.lev,mode:answerMode(s),review:s.i===5&&s.isDue,days:s.days,partial:!!s.partial});
 }
 function firstResults(hist){
  const rows=types.map((t,i)=>{
   const all=hist.filter(h=>h.i===i).flatMap(h=>Array.isArray(h.attempts)?h.attempts:[]).filter(r=>r&&Number.isInteger(r.value)&&r.value>=0&&r.value<=100&&[0,1,2].includes(r.level));
   if(!all.length)return '';
-  const last=all.at(-1),method=[0,2].includes(i)?all.findLast(r=>r.level===last.level&&r.mode!=='skip')?.mode:null;
-  const group=all.filter(r=>r.level===last.level&&(!method||r.mode===method||r.mode==='skip')&&(i!==5||r.review===last.review&&r.partial===last.partial&&r.days===last.days));
-  const recent=group.slice(-6),info=[levels[last.level],method?(method==='oral'?'ustnie':'pisemnie'):'',i===5?last.review?(last.partial?'fragment':'cały tekst')+(Number.isInteger(last.days)?' · '+(last.days===0?'tego samego dnia':last.days===1?'po 1 dniu':'po '+last.days+' dniach'):' · z tytułu'):'tuż po lekturze':''].filter(Boolean).join(' · ');
+  const last=all.at(-1),comparable=r=>r.level===last.level&&(i!==0||r.stage===last.stage&&!!r.retest===!!last.retest&&r.days===last.days),method=[0,2].includes(i)?all.findLast(r=>comparable(r)&&r.mode!=='skip')?.mode:null;
+  const group=all.filter(r=>comparable(r)&&(!method||r.mode===method||r.mode==='skip')&&(i!==5||r.review===last.review&&r.partial===last.partial&&r.days===last.days));
+  const recent=group.slice(-6),info=[i===0&&Number.isInteger(last.stage)&&stages[last.stage]?stages[last.stage][0]+(last.retest?' · powtórka':''):levels[last.level],method?(method==='oral'?'ustnie':'pisemnie'):'',i===5?last.review?(last.partial?'fragment':'cały tekst')+(Number.isInteger(last.days)?' · '+(last.days===0?'tego samego dnia':last.days===1?'po 1 dniu':'po '+last.days+' dniach'):' · z tytułu'):'tuż po lekturze':''].filter(Boolean).join(' · ');
   const fixed=group.findLast(r=>Number.isInteger(r.corrected));
   const correction=fixed?'<p class="sub">Ostatnia poprawka · '+fixed.corrected+'% (pierwsza odpowiedź '+fixed.value+'%'+(fixed.correctedMode!==fixed.mode?', inna forma odpowiedzi':'')+')</p>':'';
   return `<div class="trend"><div class="bar"><b>${t}</b><b class="good">${last.value}%</b></div><small>${info}</small><p>${recent.length===1?'Punkt wyjścia':recent.map(r=>r.value+'%').join(' → ')}</p>${correction}</div>`;
@@ -239,15 +339,17 @@ function firstResults(hist){
 
 function exercise(){
 let s=db.session,i=s.i,t=one(s.id),a=s.a,p=s.phase;
-let lead='<div class="bar">'+button('Wróć do planu',"nav('home')",'back',active===null?'back':'pause')+'<span class="time row">'+ic('clock')+'<span id="time">'+format(s.left)+'</span></span></div><div class="progress">'+types.map((_,j)=>'<i class="'+(j===i?'cur':done(today()).includes(j)?'past':'')+'"></i>').join('')+'</div><div><p class="eyebrow">'+(s.order.length>1?'Sesja · ':'')+levels[s.lev]+' · '+({read:'Zapamiętaj',write:'Odtwórz',keys:'Skróć',expand:'Rozwiń',check:'Porównaj',score:'Wynik'})[p]+'</p><h1 class="stage" style="margin-top:7px">'+types[i]+'</h1></div>';
+let lead='<div class="bar">'+button('Wróć do planu',"nav('home')",'back',active===null?'back':'pause')+'<span class="time row">'+ic('clock')+'<span id="time">'+format(s.left)+'</span></span></div><div class="progress">'+types.map((_,j)=>'<i class="'+(j===i?'cur':done(today()).includes(j)?'past':'')+'"></i>').join('')+'</div><div><p class="eyebrow">'+(s.order.length>1?'Sesja · ':'')+(s.stage!=null?(s.stage<6?'Etap '+(s.stage+1)+' z 6':'Długa lista'):levels[s.lev])+' · '+({prep:'Wybierz etap',read:'Zapamiętaj',write:'Odtwórz',keys:'Skróć',expand:'Rozwiń',check:'Porównaj',score:'Wynik'})[p]+'</p><h1 class="stage" style="margin-top:7px">'+types[i]+'</h1></div>';
 let name=i?'<div><p class="eyebrow">'+topics[t.cat]+'</p><h3 style="margin-top:5px">'+esc(t.title)+'</h3></div>':'';
 let body='';
-if(p==='read'){
+if(p==='prep')body=linkPrep(s);
+else if(p==='read'&&s.stage!=null)body=linkRead(s);
+else if(p==='read'){
 body=name+(!s.retry?'<p class="info">'+(i===0?'Przejrzyj listę w swoim tempie.':i===4?'Po ukryciu streścisz tekst, wybierzesz trzy hasła i rozwiniesz je z pamięci.':'Możesz przeczytać tekst kilka razy. Po ukryciu odtwórz tyle, ile pamiętasz.')+'</p>':'')+(i===0?'<div class="words">'+s.list.map((w,j)=>'<span class="tag"><small>'+(j+1)+'</small> '+w+'</span>').join('')+'</div>':read(s.target))+go('Ukryj i odtwórz',"phase('write')")
 }else if(p==='write'||p==='keys'||p==='expand'){
 body=name;
-if(!s.retry&&i!==5&&p==='write')body+='<p class="info">'+['Wpisz nawet jedną parę. Zachowaj kolejność i pomiń luki.','Zacznij od najważniejszej myśli. Możesz użyć własnych słów.','Wpisz nawet krótki fragment, który pamiętasz dokładnie.','Możesz zacząć od wniosku i uzupełnić tylko te pola, które pamiętasz.','Wystarczy jedno zdanie. Jeśli pamiętasz więcej, spróbuj napisać 3–5 zdań.'][i]+'</p>';
-if(i===0)body+=field(0,'Ile z '+s.list.length+' pojęć pamiętasz?','Oddzielaj słowa spacją lub przecinkiem.',4);
+if(!s.retry&&i!==5&&s.stage==null&&p==='write')body+='<p class="info">'+['Wpisz nawet jedną parę. Zachowaj kolejność i pomiń luki.','Zacznij od najważniejszej myśli. Możesz użyć własnych słów.','Wpisz nawet krótki fragment, który pamiętasz dokładnie.','Możesz zacząć od wniosku i uzupełnić tylko te pola, które pamiętasz.','Wystarczy jedno zdanie. Jeśli pamiętasz więcej, spróbuj napisać 3–5 zdań.'][i]+'</p>';
+if(s.stage!=null)body+=linkQuestion(s);else if(i===0)body+=field(0,'Ile z '+s.list.length+' pojęć pamiętasz?','Oddzielaj słowa spacją lub przecinkiem.',4);
 if(i===1)body+=field(0,'Odtwórz sens i budowę zdania','Zachowaj powiązania między częściami wypowiedzi.',5);
 if(i===2)body+=field(0,'Zapisz fragment słowo w słowo','Wielkość liter i interpunkcja nie wpływają na wynik.',5);
 if(i===3)body+=[1,2,3,4,...(s.lev>0?[5]:[])].map(j=>field(j,labels[j],j===4?'Możesz zaproponować własny zarzut.':'',2)).join('');
@@ -264,12 +366,12 @@ body='<div class="bar"><h2 class="good">'+s.result+'%</h2><span class="pill">'+(
 if(s.auto){let z=compare(s);body+='<p>'+z.detail+'</p><small>Wzorzec · pominięte lub przestawione słowa są wyróżnione.</small><div class="quote read">'+z.ref+'</div><small>Twoja odpowiedź · wyróżniono nadmiarowe lub przestawione słowa.</small><div class="read wraplong">'+(z.user||'—')+'</div>'+(i===2?'<small>Oryginalna pisownia</small>'+read(s.target):'')}
 else if(s.skip)body+=read(s.target);
 else body+='<p>Odtworzone elementy · '+s.checks.filter(Boolean).length+' z '+criteria(s).length+'</p>';
-body+=scoreTip(s);
+body+=s.stage!=null?linkScore(s):scoreTip(s);
 if(!s.skip&&!s.auto&&s.result<100){const missing=criteria(s).find((_,j)=>!s.checks[j]);if(missing)body+='<p><b>Do przećwiczenia</b> · '+esc(missing[0])+'</p>'}
 if(s.scores.length>1)body+='<p class="info">Średnia pierwszych odpowiedzi w bloku · '+avg(s.scores)+'%</p>';
 body+='<div class="actions">'+go(s.order.length>1?'Następne ćwiczenie':'Zapisz i zakończ','complete()')+button('Popraw ten sam materiał','retrySame()','secondary','repeat')+(s.left>0?button('Kolejne zadanie · '+format(s.left),'again()','bare'):'')+'</div>'
 }
-return lead+'<div class="bar"><span class="sub">Blok '+(i+1)+' z 6</span>'+button('Jak ćwiczyć?','openHelp()','how','book')+'</div>'+(!s.left&&p!=='score'?'<div class="notice">Czas minął. Dokończ próbę i zapisz wynik.</div>':'')+(p==='read'||i===5&&s.isDue&&!s.retry&&p==='write'?coach(s):'')+box(body)
+return lead+'<div class="bar"><span class="sub">Blok '+(i+1)+' z 6</span>'+button('Jak ćwiczyć?','openHelp()','how','book')+'</div>'+(!s.left&&p!=='score'?'<div class="notice">Czas minął. Dokończ próbę i zapisz wynik.</div>':'')+(p==='read'&&s.stage==null||i===5&&s.isDue&&!s.retry&&p==='write'?coach(s):'')+(p==='prep'?body:box(body))
 }
 function evaluateAnswer(){let s=db.session,a=s.a;
 if(s.phase==='keys'){if(!a[1]?.trim()||a[2]?.split(',').filter(x=>x.trim()).length!==3){toast('Dodaj jedno zdanie i trzy hasła oddzielone przecinkami.');return}return phase('expand')}
@@ -293,7 +395,7 @@ let a=words(s.target),b=words(s.a[0]||'').slice(0,500),x=a.map(norm),y=b.map(nor
 for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)D[i][j]=x[i-1]===y[j-1]?D[i-1][j-1]+1:Math.max(D[i-1][j],D[i][j-1]);
 let i=m,j=n;while(i&&j){if(x[i-1]===y[j-1]){A.add(--i);B.add(--j)}else if(D[i-1][j]>=D[i][j-1])i--;else j--}
 let hit=set(x).filter(w=>y.includes(w)).length,c=A.size,paint=(a,z)=>a.map((w,i)=>z.has(i)?esc(w):'<span class="miss">'+esc(w)+'</span>').join(' ');
-return {ref:paint(a,A),user:paint(b,B),detail:(s.i===0?'Przywołane pojęcia · '+hit+' z '+m+'. ':'')+'Słowa we właściwej kolejności · '+c+' z '+m+'. Podstawą obliczeń jest liczba słów w dłuższej wersji.',score:Math.round(100*(s.i===0?(hit+c)/2:c)/Math.max(m,n,1))}
+return {ref:paint(a,A),user:paint(b,B),detail:(s.i===0?'Przywołane słowa · '+hit+' z '+m+'. ':'')+'Słowa we właściwej kolejności · '+c+' z '+m+'. Podstawą obliczeń jest liczba słów w dłuższej wersji.',score:Math.round(100*(s.i===0?(hit+c)/2:c)/Math.max(m,n,1))}
 }
 function mark(){let s=db.session;score(Math.round(100*s.checks.filter(Boolean).length/criteria(s).length))}
 function score(v){let s=db.session;pause();s.result=v;recordAttempt(s,v);s.phase='score';save();render()}
@@ -308,22 +410,22 @@ db.queue.push({id:s.id,step,last:today(),when:today([1,3,7,14,30][step]),fragmen
 function again(){let s=db.session;queue(s);init(s.order,undefined,s)}
 let just;
 function complete(){let s=db.session;queue(s);just={d:today(),i:s.i,id:s.id,score:avg(s.scores),sec:Math.round((300000-s.left)/1000),rounds:s.scores.length,attempts:s.attempts||[]};db.hist.push(just);db.session=null;save();if(s.order.length>1)init(s.order.slice(1));else nav('finish')}
-function finish(){let d=done(today());return title(d.length===6?'Trening ukończony':'Ćwiczenie zapisane',date(today(),true))+box('<h3>'+types[just.i]+' · '+just.score+'%</h3><p class="info">Wynik bloku to średnia pierwszych odpowiedzi. Poprawki możesz sprawdzić w zakładce „Postępy”.</p><p>Dziś ukończono '+d.length+' z 6 ćwiczeń. '+(db.queue.length?'Powtórki czekają w ostatnim bloku kolejnych sesji.':'')+'</p><div class="actions">'+(d.length<6?go('Kontynuuj plan','start(-1)'):go('Zobacz postępy',"nav('stats')"))+button('Wróć do planu',"nav('home')")+'</div>')}
+function finish(){let d=done(today());return title(d.length===6?'Trening ukończony':'Ćwiczenie zapisane',date(today(),true))+box('<h3>'+types[just.i]+' · '+just.score+'%</h3><p class="info">Wynik bloku to średnia pierwszych odpowiedzi. Poprawki możesz sprawdzić w zakładce „Postępy”.</p><p>Dziś ukończono '+d.length+' z 6 ćwiczeń. '+(just.i===0&&just.attempts.some(r=>r.cue&&!r.retest)?'Od jutra wróć do pierwszego bloku i wybierz „Powtórz skojarzenie”. ':db.queue.length?'Powtórki czekają w ostatnim bloku kolejnych sesji.':'')+'</p><div class="actions">'+(d.length<6?go('Kontynuuj plan','start(-1)'):go('Zobacz postępy',"nav('stats')"))+button('Wróć do planu',"nav('home')")+'</div>')}
 function stats(){let days=fullDays(),hist=db.hist,week=Array.from({length:7},(_,i)=>today(i-6)),sum=a=>a.reduce((n,h)=>n+h.sec,0);
-return title('Twoje postępy','Wyniki z tej przeglądarki')+'<div class="stats">'+[[days.length,'Pełne dni'],[Math.round(sum(hist)/60),'Minuty'],[hist.length?avg(hist.map(h=>h.score))+'%':'—','Średnia']].map(([n,t])=>'<div><div class="serif num">'+n+'</div><small>'+t+'</small></div>').join('')+'</div>'+firstResults(hist)+box('<h3>Ostatnie 7 dni</h3><div class="week">'+week.map(d=>'<div class="day '+(d===today()?'now ':'')+(days.includes(d)?'full':'')+'">'+new Date(d+'T12:00:00').toLocaleDateString('pl-PL',{weekday:'short'})+'<b>'+done(d).length+'/6</b></div>').join('')+'</div><small>Pełny dzień oznacza zaliczenie wszystkich sześciu rodzajów ćwiczeń.</small>')+box('<div class="bar"><h3>Powtórki na dziś · '+due().length+'</h3>'+button('Powtarzaj','start(5)','bare','repeat')+'</div><p class="sub">Nowy tekst wraca jutro. Liczy się wynik przed poprawką. Za wynik co najmniej 80% w zaplanowanej powtórce odstęp rośnie do 3, 7, 14 i 30 dni. Słabszy wynik skraca go do jednego dnia.</p>'+db.queue.slice().sort((a,b)=>a.when.localeCompare(b.when)).slice(0,6).map(q=>'<div class="bar"><span>'+esc(one(q.id)?.title)+'</span><small>'+date(q.when)+'</small></div>').join(''))+box('<h3>Średnie ze wszystkich bloków</h3>'+types.map((t,i)=>{let a=hist.filter(h=>h.i===i),v=avg(a.map(h=>h.score));return '<div><div class="bar"><span>'+t+'</span><b>'+(a.length?v+'%':'—')+'</b></div><div class="meter"><div style="width:'+v+'%"></div></div></div>'}).join('')+'<small>Średnie łączą samoocenę i porównania słów. Opisują wyniki ćwiczeń, nie mierzą ogólnej pojemności pamięci.</small>')+box('<h3>Ostatnie ćwiczenia</h3>'+(hist.slice(-20).reverse().map(h=>'<div class="bar"><div>'+types[h.i]+'<p class="sub">'+date(h.d)+' · '+format(h.sec*1000)+'</p></div><b>'+h.score+'%</b></div>').join('')||'<p class="sub">Po pierwszej sesji zobaczysz tu swoje wyniki.</p>'))}
+return title('Twoje postępy','Wyniki z tej przeglądarki')+'<div class="stats">'+[[days.length,'Pełne dni'],[Math.round(sum(hist)/60),'Minuty'],[hist.length?avg(hist.map(h=>h.score))+'%':'—','Średnia']].map(([n,t])=>'<div><div class="serif num">'+n+'</div><small>'+t+'</small></div>').join('')+'</div>'+linkProgress()+firstResults(hist)+box('<h3>Ostatnie 7 dni</h3><div class="week">'+week.map(d=>'<div class="day '+(d===today()?'now ':'')+(days.includes(d)?'full':'')+'">'+new Date(d+'T12:00:00').toLocaleDateString('pl-PL',{weekday:'short'})+'<b>'+done(d).length+'/6</b></div>').join('')+'</div><small>Pełny dzień oznacza zaliczenie wszystkich sześciu rodzajów ćwiczeń.</small>')+box('<div class="bar"><h3>Powtórki na dziś · '+due().length+'</h3>'+button('Powtarzaj','start(5)','bare','repeat')+'</div><p class="sub">Nowy tekst wraca jutro. Liczy się wynik przed poprawką. Za wynik co najmniej 80% w zaplanowanej powtórce odstęp rośnie do 3, 7, 14 i 30 dni. Słabszy wynik skraca go do jednego dnia.</p>'+db.queue.slice().sort((a,b)=>a.when.localeCompare(b.when)).slice(0,6).map(q=>'<div class="bar"><span>'+esc(one(q.id)?.title)+'</span><small>'+date(q.when)+'</small></div>').join(''))+box('<h3>Średnie ze wszystkich bloków</h3>'+types.map((t,i)=>{let a=hist.filter(h=>h.i===i),v=avg(a.map(h=>h.score));return '<div><div class="bar"><span>'+t+'</span><b>'+(a.length?v+'%':'—')+'</b></div><div class="meter"><div style="width:'+v+'%"></div></div></div>'}).join('')+'<small>Średnie łączą samoocenę i porównania słów. Opisują wyniki ćwiczeń, nie mierzą ogólnej pojemności pamięci.</small>')+box('<h3>Ostatnie ćwiczenia</h3>'+(hist.slice(-20).reverse().map(h=>'<div class="bar"><div>'+types[h.i]+'<p class="sub">'+date(h.d)+' · '+format(h.sec*1000)+'</p></div><b>'+h.score+'%</b></div>').join('')||'<p class="sub">Po pierwszej sesji zobaczysz tu swoje wyniki.</p>'))}
 // Dane używane w poradniku i w pomocy podczas ćwiczeń.
 const lessons=[
 {
- goal:'Przypomnij sobie pojęcia oraz kolejność, w jakiej się pojawiły.',
+ goal:'Spróbuj kilku krótkich scen. W trakcie nauki możesz korzystać z przykładów.',
  steps:[
- ['1 min','Przeczytaj listę od lewej do prawej. Podziel ją w myślach na grupy po dwa lub trzy słowa.'],
- ['1 min','Połącz kolejne pojęcia krótkim zdaniem. Jeśli trudno o skojarzenie, wyobraź sobie każdy termin jako przedmiot w znanym pokoju.'],
- ['2 min','Wybierz „Ukryj i odtwórz”. Wpisz pojęcia w pierwotnej formie, oddzielając je spacją lub przecinkiem. Jeśli utkniesz, przejdź do następnej pary.'],
- ['1 min','Sprawdź, czy pamiętasz same słowa, czy również ich kolejność. Powiedz jeszcze raz najtrudniejszą parę.']
+ ['1 min','Wybierz etap „Para przedmiotów” i naciśnij „Pokaż słowa”. Wyobraź sobie, jak jeden przedmiot porusza drugi.'],
+ ['1 min','Kiedy widzisz scenę, wybierz „Mam skojarzenie · ukryj”. Przeczytaj wskazówkę i wpisz tylko brakujące słowo.'],
+ ['2 min','Po sprawdzeniu popraw tę samą parę lub wybierz kolejne zadanie. Stopniowo przechodź od przedmiotów do pojęć.'],
+ ['1 min','Zapisz blok. W „Postępach” porównaj czas i trafność. Następnego dnia wróć do skojarzeń i wybierz powtórkę.']
  ],
- task:'Wolność, wybór, odpowiedzialność, sankcja. Ułóż z tych słów jedno zdanie, potem odtwórz listę bez patrzenia.',
- solution:'„Wolność pozwala na wybór, wybór rodzi odpowiedzialność, a z nią może wiązać się sankcja”. W polu odpowiedzi wpisz tylko „wolność wybór odpowiedzialność sankcja”.',
- judge:'W pisemnej próbie połowa oceny zależy od liczby przypomnianych pojęć, druga od zachowania ich kolejności. Podstawą obliczeń jest liczba słów w dłuższej wersji. Ustnie zaznaczaj tylko słowa na właściwych miejscach.',
+ task:'Kot, parasol. Wymyśl jeden ruch, który je łączy. Co przywołuje słowo „kot”?',
+ solution:'Kot otwiera parasol. Gdy widzisz „kot”, wpisz „parasol”. Przy trzech słowach wpisz dwa brakujące w tej samej kolejności.',
+ judge:'Wskazówka jest poza punktacją. W odpowiedzi pisemnej połowa oceny zależy od liczby przypomnianych słów, druga od zachowania ich kolejności. Wynik odnosimy do długości dłuższej wersji. Ustnie zaznaczaj tylko słowa na właściwych miejscach. W dodatkowym wyzwaniu odtwarzasz całą listę.',
  trap:'Łatwo zapamiętać historyjkę i zamienić termin na synonim. Jeśli na liście była „powinność”, odtwórz ją dokładnie, nawet gdy w opowieści łatwiej użyć słowa „obowiązek”.'
 },
 {
@@ -392,10 +494,32 @@ const lessons=[
  trap:'Po odsłonięciu wzorca łatwo pomyśleć „przecież to wiedziałem”. Punkt przyznaj wyłącznie za to, co zdążyłeś napisać lub powiedzieć przed sprawdzeniem.'
 }];
 const theory=[
+['Jak szybko połączyć dwa słowa?',`<p>Wyobraź sobie kota i parasol. Najpierw postaw je obok siebie. Potem zobacz, jak kot łapą otwiera parasol. W drugiej scenie wystarczy przypomnieć sobie ruch łapy, żeby pojawiło się pytanie „Co kot otworzył?”. Odpowiedź prowadzi do drugiego słowa.</p>
+<p>W eksperymencie Gordona Bowera uczestnicy lepiej przywoływali drugie słowo z pary, kiedy wyobrażali sobie wspólne działanie obu przedmiotów. Oddzielne obrazy dawały w tym badaniu podobne wyniki jak powtarzanie słów. [6]</p>
+<p><b>Spróbuj teraz.</b> Przeczytaj „gitara, kawa, rower”. Wybierz jeden ruch. Z gitary wylewa się kawa na siodełko roweru. Odwróć wzrok i dokończ „Z gitary wylewa się…”. Jeżeli widzisz kubek, ale gubisz słowo „kawa”, dodaj zapach albo wypowiedz „kawa” w chwili tworzenia obrazu.</p>
+<p>Wystarczy prosta scena, którą łatwo przywołasz. Możesz wykorzystać absurd lub humor. Jeśli słabo widzisz obrazy w wyobraźni, powiedz krótkie zdanie z wyraźnym czasownikiem. Dopiero gdy trafiasz w słowo, spróbuj skrócić czas.</p>`],
+['Co łatwiej zapamiętać, konkret czy abstrakcję?',`<p>„Rower” nazywa przedmiot, którego można dotknąć. „Wolność” nazywa pojęcie, które można zilustrować na wiele sposobów. W badaniach nad odtwarzaniem list uczestnicy często przypominają sobie więcej słów konkretnych. To <b>efekt konkretności</b>. Jego wielkość zależy między innymi od strategii uczenia się i kontekstu. Trafność odtworzenia i czas nauki to dwie różne miary. [7]</p>
+<p><b>Znajomość słowa też ma znaczenie.</b> „Wolność” może być dla Ciebie codziennym słowem, a konkretny „sekstant” może wymagać sprawdzenia w słowniku. Gdy pojęcie jest już dobrze znane, czasem wystarczy przypomnieć sobie bliski przykład.</p>
+<p>Według teorii podwójnego kodowania Allana Paivio możemy posługiwać się powiązanymi reprezentacjami słownymi i niewerbalnymi. Gdy mówisz „gitara” i wyobrażasz sobie drganie struny, tworzysz dwie możliwe drogi do tego samego wspomnienia. To jedno z wyjaśnień przewagi konkretów. [8]</p>
+<p><b>Sprawdź u siebie.</b> Porównaj po kilka pisemnych prób z trzema przedmiotami i trzema abstrakcjami. W obu zadaniach pierwsze słowo zostaje na ekranie. Zobacz, jak długo oglądasz materiał i ile słów wraca. Powtórz porównanie innego dnia na nowych przykładach.</p>`],
+['Jak zamienić pojęcie w obraz i wrócić do znaczenia?',`<p>Wybierz po jednym wyraźnym obrazie dla trudnych słów. Używaj go konsekwentnie. Gdy ten sam obraz przywołuje kilka terminów, dodaj szczegół odróżniający je od siebie.</p>
+<p>Wyobraź sobie marionetkę, która zapala żarówkę i zarzuca na plecy ciężki plecak. Powiedz po kolei „determinizm, świadomość, odpowiedzialność”. Potem sprawdź, czy potrafisz odzyskać słowa, zaczynając od samej marionetki.</p>
+<details class="sample"><summary>Słownik obrazów do ćwiczeń (${Object.keys(symbols).length})</summary><dl class="symbols">${Object.entries(symbols).sort(([a],[b])=>a.localeCompare(b,'pl')).map(([word,hint])=>'<dt>'+word+'</dt><dd>'+hint+'</dd>').join('')}</dl></details>
+<p><b>Sprawdź znaczenie.</b> Marionetka może błędnie zasugerować, że determinizm wymaga kogoś, kto pociąga za sznurki. W typowym ujęciu determinizmu przyczynowego wcześniejszy stan świata wraz z prawami przyrody wyznacza dalszy bieg zdarzeń. Obraz pomaga odzyskać termin. Teraz wyjaśnij go własnymi słowami i wskaż, w którym miejscu porównanie zawodzi. [9]</p>`],
+['Od dwóch słów do argumentu i akapitu',`<p>W pierwszym bloku możesz wybrać dowolny z sześciu etapów. Po trzech kolejnych pierwszych wynikach po co najmniej 80% aplikacja proponuje następny etap. To ustawienie treningowe. Na każdym etapie możesz zostać dłużej.</p>
+<ol class="steps">${stages.slice(0,6).map(([title,desc],i)=>'<li><b>'+(i+1)+'</b><span><strong>'+title+'</strong><br>'+desc+'</span></li>').join('')}
+<li><b>7</b><span><strong>Struktura argumentu</strong><br>Przejdź do czwartego bloku. Przypisz przesłankom po jednym obrazie. Powiedz, jak każda z nich wspiera wniosek.</span></li>
+<li><b>8</b><span><strong>Tekst naukowy</strong><br>W piątym bloku wybierz trzy hasła z akapitu, np. metodę, wynik i ograniczenie. Rozwiń je w pełne zdania. Sprawdź sens i zastrzeżenia w oryginale.</span></li></ol>
+<p><b>Przykład.</b> Badanie dotyczyło tylko aktywnych czytelników. Wyobraź sobie otwartą książkę i puste krzesło. Książka przypomina o badanych, krzesło o nieobecnych. Odtwórz ograniczenie wyniku. Czy znasz opinię osób, które zrezygnowały z lektury?</p>`],
+['Jak mierzyć szybkość i trwałość skojarzenia?',`<p><b>Czas tworzenia.</b> Zegar mierzy czas od odsłonięcia słów do ich ukrycia. Obejmuje czytanie i zastanawianie się. Pisanie odpowiedzi, pomoc i pauzy są poza pomiarem. Jeśli skończy się czas bloku, aplikacja nie poda niepełnego czasu jako wyniku.</p>
+<p><b>Trafność.</b> W parze odtwarzasz jedno brakujące słowo, więc pojedyncza próba daje zwykle 0% albo 100%. Patrz na kilka prób. W dłuższych ciągach liczy się też kolejność. Porównuj ten sam etap i sposób odpowiedzi.</p>
+<p><b>Po przerwie.</b> Zapisz blok. Od kolejnego dnia w „Skojarzeniach” wybierz „Powtórz skojarzenie”. Zobaczysz jedynie pierwsze słowo lub opis obrazu. Każde zadanie ze wskazówką ma jedną taką powtórkę. Długie listy ćwiczysz bez podpowiedzi i bez tej powtórki.</p>
+<p><b>Jak czytać wyniki?</b> Jeśli wcześniej potrzebowałeś 12 sekund, a teraz 8 i nadal pamiętasz oba brakujące słowa, tworzysz skojarzenia sprawniej. Jeżeli po dniu nic nie wraca, poświęć więcej czasu na połączenie obrazów. Liczby w przykładzie są ilustracją, tempo dobierasz sam.</p>`],
+
 ['Dlaczego znajomy tekst tak łatwo zapomnieć?',`<p>Przy ponownej lekturze widzisz kolejność słów, układ akapitów i przykłady. Mogą one wywołać silne poczucie znajomości. Gdy zaczynasz mówić bez książki, większość tych wskazówek znika. Wtedy musisz samodzielnie wydobyć informację z pamięci.</p><p>W badaniach nad tekstami osoby, które kilka razy czytały materiał, wypadały dobrze po krótkiej przerwie. Przy sprawdzianie po kilku dniach przewagę uzyskiwały osoby, które wcześniej próbowały odtworzyć treść z pamięci. [1]</p><p><b>Wypróbuj.</b> Po jednym akapicie odwróć wzrok i dokończ zdanie „Gdybym miał wyjaśnić ten akapit studentowi, zacząłbym od…”. Potem sprawdź, co pominąłeś.</p>`],
 ['Jak zapamiętać rozbudowane zdanie?',`<p>Pamięć robocza pozwala przez chwilę utrzymać w umyśle wcześniejszą część zdania i połączyć ją z kolejną. Gdy zdanie zawiera kilka wtrąceń, łatwo zgubić podmiot albo warunek. Grupowanie słów według funkcji pomaga śledzić główny sens wypowiedzi.</p><p>Weź fikcyjną regułę „Komisja, jeżeli otrzyma uzasadniony wniosek, może przedłużyć termin o tydzień”. Zacznij od „Komisja może przedłużyć termin”. Następnie przywróć warunek i okres. Na koniec sprawdź, czy uprawnienie nie zmieniło się w Twojej wersji w obowiązek.</p><p><b>Wypróbuj.</b> Przeczytaj to zdanie ponownie. Ukryj je i odpowiedz na cztery pytania. Kto działa? Co może zrobić? Pod jakim warunkiem? Na jak długo?</p>`],
 ['Jak powstają użyteczne skojarzenia?',`<p>Podczas uczenia się możesz powiązać nową informację z tym, co już wiesz. Takie rozwijanie znaczenia nazywa się elaboracją. Pomaga w nim pytanie „dlaczego?”, własny przykład i porównanie z podobnym pojęciem. [2]</p><p>Rozważ różnicę między warunkiem koniecznym a wystarczającym. Jeśli do wejścia do archiwum potrzebujesz dokumentu i rezerwacji, sam dokument jest wymagany, ale nie wystarczy do wejścia. Przykład daje Ci sposób sprawdzenia definicji.</p><p><b>Wypróbuj.</b> Do każdej definicji wymyśl przypadek, w którym ją zastosujesz, i drugi, podobny, w którym jeden szczegół zmienia wynik.</p>`],
-['Dlaczego wracać do materiału po przerwie?',`<p>Gdy przed chwilą czytałeś zdanie, możesz je płynnie powtórzyć i jednocześnie przecenić swoją szansę na przypomnienie go za tydzień. Rozłożenie prób w czasie daje kolejne okazje do samodzielnego przypomnienia oraz poprawienia błędu. [2, 3]</p><p>W Memorii pierwsza powtórka tekstu przypada następnego dnia. Po udanych zaplanowanych powtórkach odstępy wynoszą kolejno 3, 7, 14 i 30 dni. Próg wynosi 80%. Słabsza odpowiedź przywraca odstęp jednego dnia. Listy pojęć są losowane oddzielnie.</p><p><b>Ważne.</b> To praktyczne ustawienia aplikacji. Badania wspierają rozkładanie nauki w czasie, ale nie wyznaczają idealnej sekwencji dla każdej osoby i każdego tekstu.</p>`],
+['Dlaczego wracać do materiału po przerwie?',`<p>Gdy przed chwilą czytałeś zdanie, możesz je płynnie powtórzyć i jednocześnie przecenić swoją szansę na przypomnienie go za tydzień. Rozłożenie prób w czasie daje kolejne okazje do samodzielnego przypomnienia oraz poprawienia błędu. [2, 3]</p><p>W Memorii pierwsza powtórka tekstu przypada następnego dnia. Po udanych zaplanowanych powtórkach odstępy wynoszą kolejno 3, 7, 14 i 30 dni. Próg wynosi 80%. Słabsza odpowiedź przywraca odstęp jednego dnia. Skojarzenia mają własne powtórki w pierwszym bloku.</p><p><b>Ważne.</b> To praktyczne ustawienia aplikacji. Badania wspierają rozkładanie nauki w czasie, ale nie wyznaczają idealnej sekwencji dla każdej osoby i każdego tekstu.</p>`],
 ['Jak wykorzystać błąd podczas nauki?',`<p>Najpierw zachowaj swoją pierwotną odpowiedź. Ustal, czy zabrakło faktu, czy zmieniła się relacja między faktami. Potem przywołaj poprawną wersję bez podglądania.</p><p>„Każdy autor ma prawo do odpowiedzi” i „Każdy autor ma obowiązek odpowiedzieć” brzmią podobnie. W takiej sytuacji zaznacz w myślach dokładnie miejsce zmiany. Zapytaj, czy według obu zdań autor może milczeć.</p><p><b>Wypróbuj.</b> Zamień błąd w krótkie pytanie na jutro. Jeśli pomyliłeś przesłankę z wnioskiem, zapytaj „Które zdanie autor uzasadnia za pomocą pozostałych?”.</p>`],
 ['Czy ćwiczenia pomagają przy nowych tekstach?',`<p>Transfer oznacza wykorzystanie tego, czego się nauczyłeś, w innym zadaniu. Po lekturze eseju możesz odtworzyć jego argument, a następnie spróbować zastosować tę samą zasadę w nieznanym przypadku. Powodzenie drugiej próby zależy między innymi od rodzaju wcześniejszych pytań. [4, 5]</p><p>Wynik za listę pojęć opisuje konkretne zadanie. Z jego wzrostu nie da się wywnioskować, ile zapamiętasz z nowej monografii. Dlatego warto ćwiczyć na tekstach podobnych do tych, z którymi pracujesz.</p><p><b>Raz w tygodniu.</b> Weź nowy fragment o podobnej długości i trudności. Przeznacz tyle samo czasu na lekturę. Po dobie, przed ponownym czytaniem, odtwórz tezę, dwie racje, przykład i zastrzeżenie. Przyznaj po jednym punkcie za każdy trafnie odtworzony element. Zapisuj osobno wynik na pięć i porównuj kolejne tygodnie.</p>`]
 ];
@@ -404,7 +528,11 @@ const sources=[
 ['Weinstein, Madan i Sumeracki (2018)','Przegląd sześciu strategii uczenia się','https://doi.org/10.1186/s41235-017-0087-y'],
 ['Rawson i Dunlosky (2011)','Powtarzanie do poprawnego odtworzenia','21707204'],
 ['Karpicke i Blunt (2011)','Rozumienie tekstów naukowych i wnioskowanie','21252317'],
-['Pan i Rickard (2018)','Metaanaliza transferu po ćwiczeniach przypominania','29733621']
+['Pan i Rickard (2018)','Metaanaliza transferu po ćwiczeniach przypominania','29733621'],
+['Bower (1970)','Wspólna scena i zapamiętywanie par słów','https://doi.org/10.1016/S0022-5371(70)80096-2'],
+['Schwanenflugel, Akin i Luh (1992)','Konkretność, kontekst i odtwarzanie słów','1549068'],
+['Paivio (2011)','Teoria podwójnego kodowania','https://doi.org/10.1111/j.1551-6709.2010.01146.x'],
+['Stanford Encyclopedia of Philosophy','Determinizm przyczynowy','https://plato.stanford.edu/entries/determinism-causal/']
 ];
 function lesson(i){
  const l=lessons[i],c=coaching[i];
@@ -423,7 +551,7 @@ function guide(){
  let s=db.session;
  const top=title('Jak ćwiczyć?','Przewodnik po treningu pamięci')+'<div class="segments">'+['Plan dnia','Ćwiczenia','Teoria'].map((t,i)=>'<button aria-pressed="'+(guidePart===i)+'" onclick="guideView('+i+')">'+t+'</button>').join('')+'</div>';
  if(guidePart===1)return top+'<p class="sub">Otwórz ćwiczenie, aby zobaczyć podział czasu, przykład i sposób oceny. Na czytanie poradnika masz dowolnie dużo czasu.</p>'+lessons.map((_,i)=>`<details class="chapter"><summary><span class="tile" style="background:${colors[i]}">${ic(tiles[i],24)}</span><span>${types[i]}</span></summary><div class="stack">${lesson(i)}${s?button('Wznów swoją sesję','resume()'):button('Przećwicz teraz','start('+i+')','secondary','play')}</div></details>`).join('');
- if(guidePart===2)return top+'<p class="info">Sprawdź, co dzieje się między lekturą a samodzielnym odtworzeniem tekstu. Każda część kończy się wskazówką do pracy z materiałem.</p>'+theory.map(([q,a],i)=>`<details class="chapter" ${i===0?'open':''}><summary>${q}</summary><div class="stack">${a}</div></details>`).join('')+box('<h3>Badania i dalsza lektura</h3><small>Opisy po polsku wskazują temat każdej publikacji. Linki prowadzą do oryginałów lub abstraktów.</small>'+sources.map(([author,topic,url],i)=>`<a class="source" target="_blank" rel="noopener noreferrer" href="${url.startsWith('http')?url:'https://pubmed.ncbi.nlm.nih.gov/'+url+'/'}">[${i+1}] ${author} ↗<br><small>${topic}</small></a>`).join(''));
+ if(guidePart===2)return top+'<p class="info">Zacznij od jednej sceny. Dalej znajdziesz słownik obrazów, drogę od pary słów do akapitu i sposób interpretacji wyników.</p>'+button(s?'Wznów trening':'Ćwicz skojarzenia',s?'resume()':'start(0)','main','play')+theory.map(([q,a],i)=>`<details class="chapter" ${i===0?'open':''}><summary>${q}</summary><div class="stack">${a}</div></details>`).join('')+box('<h3>Badania i dalsza lektura</h3><small>Opisy po polsku wskazują temat każdej publikacji. Linki prowadzą do oryginałów lub abstraktów.</small>'+sources.map(([author,topic,url],i)=>`<a class="source" target="_blank" rel="noopener noreferrer" href="${url.startsWith('http')?url:'https://pubmed.ncbi.nlm.nih.gov/'+url+'/'}">[${i+1}] ${author} ↗<br><small>${topic}</small></a>`).join(''));
  return top+
  `<section class="panel stack intro"><p class="eyebrow">6 ćwiczeń po 5 minut</p><h2>Najpierw spróbuj z pamięci</h2><p>Przeczytaj materiał, ukryj go i spróbuj odpowiedzieć bez zaglądania. Dopiero wtedy porównaj swoją wersję z tekstem. Na koniec powiedz poprawnie fragment, który sprawił Ci trudność.</p><div class="actions">${go(s?'Wznów trening':'Rozpocznij trening',s?'resume()':'start(-1)')}${button('Zobacz instrukcje','guideView(1)')}</div></section>`+
  box(`<h3>Po jednym czytaniu pamiętam niewiele. Co robić?</h3><p>Spróbuj odtworzyć jedną myśl. Możesz przeczytać trudny fragment kilka razy. Najważniejsza jest chwila, w której ukrywasz tekst i próbujesz coś powiedzieć samodzielnie.</p><p>Załóżmy, że z tekstu o statku pamiętasz tylko wymianę desek. Zapisz to. Po porównaniu zauważasz, że z dawnych desek powstał drugi statek. Wybierz „Popraw ten sam materiał”, ukryj tekst i spróbuj połączyć oba fakty. Jutro sprawdź, czy umiesz jeszcze powiedzieć, skąd bierze się problem tożsamości statku.</p><p>Wynik 1 z 4 oznacza jedno spełnione kryterium. To punkt wyjścia. Przy poprawce spróbuj dołożyć jeden element. W kolejnych dniach sprawdzaj, ile udaje Ci się odtworzyć przed sprawdzeniem odpowiedzi.</p>`)+
@@ -432,7 +560,7 @@ function guide(){
  <p><b>Gdy skończysz wcześniej.</b> Wybierz „Kolejne zadanie”, żeby wykorzystać pozostały czas na nowy materiał. Możesz też przejść dalej. Po upływie pięciu minut dokończ odpowiedź i zapisz wynik. Łączny czas zależy od Twojego tempa.</p>
  <p><b>Po sesji.</b> Otwórz „Postępy” i sprawdź terminy powtórek. Jutro spróbuj przywołać wczorajszy materiał przed ponowną lekturą. Jeśli zalega kilka tekstów, wykonaj kilka prób w ostatnim bloku.</p>`)+
  box(`<h3>Jak dobierać materiał?</h3><p><b>Prawo.</b> W „Materiałach” dodaj krótki przepis z tytułem zawierającym numer artykułu. Zacznij od „Słowo w słowo”. Potem osobno odtwórz adresata, warunek, skutek i wyjątek.</p><p><b>Filozofia.</b> Wybierz „Strukturę argumentu”. Spróbuj podać najlepszą rację za stanowiskiem autora, nawet jeśli się z nim nie zgadzasz. Dopiero potem sformułuj własny zarzut.</p><p><b>Artykuł naukowy.</b> W „Kompresji tekstu” wybierz akapit o metodzie i wynikach. Jako wskazówki wykorzystaj badaną grupę, wynik oraz ograniczenie. Sprawdź, czy w rekonstrukcji nie dopowiedziałeś związku przyczynowego.</p>`)+
- box(`<h3>Jak odczytywać wyniki?</h3><p>W próbach pisemnych „Pojęcia abstrakcyjne” i „Słowo w słowo” aplikacja porównuje słowa automatycznie. W pozostałych zadaniach zaznaczasz spełnione kryteria. Jeżeli odpowiedź przyszła Ci do głowy dopiero po odsłonięciu wzorca, pomiń ten punkt.</p><p>Wynik bloku to średnia pierwszych odpowiedzi na poszczególne zadania. W „Postępach” ostatnia poprawka jest pokazana oddzielnie. Przy ćwiczeniu z tytułu odstęp liczymy w dniach kalendarzowych od ostatniej zapisanej pracy z materiałem. Porównuj podobne próby po podobnym czasie. Jeżeli wielokrotnie gubisz warunki lub przeczenia, wybierz krótszy fragment i wróć do niego następnego dnia.</p>`)+button('Poznaj teorię uczenia się','guideView(2)','secondary','book')
+ box(`<h3>Jak odczytywać wyniki?</h3><p>W próbach pisemnych „Skojarzenia” i „Słowo w słowo” aplikacja porównuje słowa automatycznie. W pozostałych zadaniach zaznaczasz spełnione kryteria. Jeżeli odpowiedź przyszła Ci do głowy dopiero po odsłonięciu wzorca, pomiń ten punkt.</p><p>Wynik bloku to średnia pierwszych odpowiedzi na poszczególne zadania. W „Postępach” ostatnia poprawka jest pokazana oddzielnie. Przy ćwiczeniu z tytułu odstęp liczymy w dniach kalendarzowych od ostatniej zapisanej pracy z materiałem. Porównuj podobne próby po podobnym czasie. Jeżeli wielokrotnie gubisz warunki lub przeczenia, wybierz krótszy fragment i wróć do niego następnego dnia.</p>`)+button('Poznaj teorię uczenia się','guideView(2)','secondary','book')
 }
 let helpRunning=false;
 function openHelp(){
