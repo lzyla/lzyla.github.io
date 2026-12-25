@@ -14,6 +14,7 @@
 .stack>*{min-width:0}.trend,.coach,.narrow h3{overflow-wrap:anywhere}
 @media(max-width:710px){.coach{padding:13px 15px}.trend .bar{align-items:baseline}}
 .chain{align-items:center;color:var(--g);gap:8px}.chain .tag{font-size:19px;overflow-wrap:anywhere}.chain .tag:first-child{background:var(--g);color:white}.choose select{display:block;width:100%}.symbols{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);gap:9px;overflow-wrap:anywhere;font-size:15px}.symbols dt{font-weight:600}.symbols dd{margin:0}.steps span{min-width:0}.steps strong{font-weight:650}
+.pairBox{padding:7px 16px}.pairBox summary{padding:11px 0;overflow-wrap:anywhere;line-height:1.45}.pairBox summary:focus-visible{outline:3px solid #d99032;outline-offset:3px}.pairBox .pairHint p{font:20px/1.45 Georgia,serif;padding:2px 0 12px;color:#143c33}.pairBox details .pairHint{margin:0;border-top:1px solid #c3dace}.pairBox .pairHint[open]{padding-top:0;border-top:0}.pairBox details .pairHint[open]{border-top:1px solid #c3dace}
 </style></head>
 <body><header><div class="wrap"><div class="bar" id="header"></div></div></header><div class="wrap"><div id="warning"></div><main id="app"></main></div>
 <dialog id="help" aria-labelledby="helpTitle"></dialog>
@@ -215,12 +216,259 @@ function revealLink(review){
  }
  s.target=s.list.join(' ');save();resume();
 }
+// Polish accusative for the second image and an action specific to the first one.
+const sceneParts=new Map(`
+gitara|gitarę|Napinasz strunę gitary jak procę i wystrzeliwujesz
+kawa|filiżankę gorącej kawy|Łyżeczką wyławiasz z kawy
+rower|rower|Rower pędzi z górki i wiezie na bagażniku
+kot|kota|Kot łapą zrzuca z parapetu
+pies|psa|Pies wykopuje z piasku
+parasol|parasol|Otwierasz parasol i wyrzucasz w powietrze
+jabłko|czerwone jabłko|Rozgryzasz jabłko i zamiast pestek znajdujesz
+łódka|papierową łódkę|Łódka kołysze się na fali i wyrzuca za burtę
+poduszka|puchową poduszkę|Rozpruwasz poduszkę i wśród piór znajdujesz
+but|wielki but|Wytrząsasz z buta
+ser|ser z dziurami|Przez dziurę w serze dostrzegasz
+klucz|złoty klucz|Przekręcasz klucz i ze skrytki wyjmujesz
+piłka|piłkę|Piłka odbija się od ziemi i podrzuca
+świeca|płonącą świecę|Świeca kapie woskiem prosto na
+kubek|niebieski kubek|Odwracasz kubek i przykrywasz nim
+telefon|dzwoniący telefon|Przesuwasz palcem po ekranie telefonu i wyciągasz z niego
+fotel|miękki fotel|Fotel rozkłada się i katapultuje
+książka|grubą książkę|Otwierasz książkę i między kartkami znajdujesz
+pociąg|pędzący pociąg|Pociąg gwiżdże i wciąga do wagonu
+okulary|okrągłe okulary|Zakładasz okulary i wszędzie widzisz
+zegar|tykający zegar|Wskazówka zegara ciągnie po tarczy
+marchewka|marchewkę|Ciągniesz za marchewkę i razem z nią wyrywasz z ziemi
+bęben|bęben|Uderzasz w bęben i wybijasz wysoko w górę
+banan|banana|Obierasz banana i pod skórką znajdujesz
+krzesło|drewniane krzesło|Krzesło rusza na czterech nogach i goni
+mydło|śliskie mydło|Pocierasz mydło i w największej bańce widzisz
+czajnik|gwiżdżący czajnik|Czajnik gwiżdże i strumieniem pary unosi
+lampa|lampę|Zapalasz lampę i na suficie widzisz
+butelka|zieloną butelkę|Wyjmujesz korek i z butelki wyciągasz
+koc|wełniany koc|Rozwijasz koc i w środku znajdujesz
+kurtka|żółtą kurtkę|Z kieszeni kurtki wyciągasz
+plecak|plecak|Odpinasz plecak i wyjmujesz z niego
+talerz|porcelanowy talerz|Talerz wiruje jak karuzela i wozi
+łyżka|srebrną łyżkę|Łyżką wyławiasz z zupy
+chleb|bochenek chleba|Kroisz chleb i w środku odkrywasz
+walizka|walizkę na kółkach|Zamykasz walizkę, a ona wypluwa
+piła|zębatą piłę|Piła przecina pień i w środku odsłania
+pianino|pianino|Naciskasz klawisz pianina i podrzucasz nim
+mikrofon|mikrofon|Mikrofon działa jak odkurzacz i wciąga
+stół|dębowy stół|Stół przechyla blat i zsuwa na dywan
+balon|czerwony balon|Balon unosi wysoko nad dachy
+garnek|wielki garnek|Podnosisz pokrywkę garnka i w kłębach pary widzisz
+gruszka|soczystą gruszkę|Rozcinasz gruszkę i zamiast pestek widzisz
+nożyczki|nożyczki|Nożyczki rozcinają papier i odsłaniają
+młotek|młotek|Uderzasz młotkiem w deskę i wybijasz w powietrze
+samochód|samochód|Otwierasz maskę samochodu i zamiast silnika widzisz
+kanapa|kanapę|Między poduszkami kanapy wyczuwasz
+lustro|lustro|W lustrze zamiast swojej twarzy widzisz
+czapka|wełnianą czapkę|Zdejmujesz czapkę i na głowie odkrywasz
+doniczka|glinianą doniczkę|Podlewasz ziemię w doniczce i wśród liści odkrywasz
+wolność|pękające kajdany|Kajdany pękają i uwalniają|Kajdany pękają. Rozkładasz ręce i czujesz wolność.
+determinizm|marionetkę na sznurkach|Marionetka zaplątuje w sznurki|Każde pociągnięcie sznurka wyznacza ruch marionetki. Przypomnij sobie determinizm.
+świadomość|rozbłyskującą żarówkę|Żarówka rozbłyska i oświetla|Zapala się żarówka i nagle odzyskujesz świadomość.
+autonomia|kierownicę|Skręcasz kierownicą i omijasz|Przejmujesz kierownicę. Sam wybierasz drogę i czujesz autonomię.
+poznanie|lupę nad liściem|Przez lupę na liściu dostrzegasz|Lupa odsłania żyłki liścia. Każdy nowy szczegół to mały krok w poznaniu.
+prawda|czyste lustro|Przecierasz lustro i zamiast siebie widzisz|Ścierasz kurz z lustra i mówisz „Teraz widzę prawdę”.
+przyczynowość|przewracające się domino|Ostatnia kostka domina popycha|Popychasz jedną kostkę domina i uruchamiasz cały łańcuch. Tak zapamiętujesz przyczynowość.
+tożsamość|odcisk palca|Pod odciskiem palca odkrywasz|Czytnik rozpoznaje odcisk palca i potwierdza twoją tożsamość.
+sceptycyzm|uniesioną brew|Unosisz brew i podejrzliwie oglądasz|Na słowa „To pewne!” unosisz brew. Ten gest przypomina ci sceptycyzm.
+moralność|kompas w dłoni|Kompas w dłoni wskazuje|Igła kompasu obraca się ku słowu „dobro”. Ten kierunek przypomina ci moralność.
+sprawiedliwość|wagę z dwiema szalami|Na szali wagi kładziesz|Wyrównujesz szale wagi i pytasz, czy to już sprawiedliwość.
+władza|koronę|Pod złotą koroną ukrywasz|Zakładasz koronę i przejmujesz władzę.
+nieskończoność|schody bez końca|Na każdym stopniu schodów bez końca mijasz|Wspinasz się po schodach, a przed tobą wciąż wyrastają kolejne. Idziesz w nieskończoność.
+czas|klepsydrę|Odwracasz klepsydrę i w piasku zauważasz|Ostatnie ziarenko spada w klepsydrze. Czas minął.
+odpowiedzialność|ciężki plecak|Z ciężkiego plecaka wyciągasz|Bierzesz na siebie ciężki plecak. Jego ciężar przypomina ci odpowiedzialność.
+norma|linijkę|Linijką mierzysz|Przykładasz linijkę do deski i sprawdzasz, czy długość mieści się w normie.
+przepis|kartkę z paragrafem|W kartkę z paragrafem zawijasz|Rozwijasz kartkę z paragrafem i czytasz pierwszy przepis.
+obowiązek|dzwoniący budzik|Budzik dzwoni tak głośno, że podrzuca|Budzik dzwoni o świcie. Wstajesz, bo czeka na ciebie obowiązek.
+zakaz|czerwony szlaban|Czerwony szlaban zatrzymuje|Czerwony szlaban opada i widzisz słowo „zakaz”.
+wyjątek|jedyną otwartą furtkę|Przez jedyną otwartą furtkę wciągasz|Wszystkie furtki są zamknięte z jednym wyjątkiem. Wchodzisz przez otwartą.
+sankcja|czerwoną kartkę|Podnosisz czerwoną kartkę i za nią widzisz|Sędzia pokazuje czerwoną kartkę. Słyszysz z trybun słowo „sankcja”.
+równość|dwie równie wysokie wieże|Między dwiema wieżami tej samej wysokości zawieszasz|Dwie wieże mają dokładnie tę samą wysokość. Rysujesz między nimi znak równości.
+dowód|ślad buta|W głębokim śladzie buta znajdujesz|Fotografujesz ślad buta i dołączasz zdjęcie jako dowód.
+jawność|otwartą kurtynę|Rozsuwasz kurtynę i odsłaniasz|Kurtyna się otwiera. Wszystko wychodzi na jaw. Przywołaj słowo „jawność”.
+model|makietę miasta|Na środku makiety miasta stawiasz|Podnosisz całe miasto jedną ręką. To tylko model.
+algorytm|przepis na ciasto|Na odwrocie przepisu na ciasto rysujesz|Wykonujesz przepis na ciasto krok po kroku. Wyobraź sobie, że czytasz algorytm.
+nadzór|oko nad ekranem|Wielkie oko nad ekranem śledzi|Oko nad ekranem czuwa nad pracą maszyny. Kojarzysz je z nadzorem.
+ryzyko|cienki lód|Przez cienki lód dostrzegasz|Lód trzeszczy pod butem. Czujesz ryzyko.
+korekta|gumkę do mazania|Gumką do mazania ścierasz z rysunku|Gumką wymazujesz literówkę. Pierwsza korekta gotowa.
+predykcja|mapę z prognozą pogody|Na mapie z prognozą pogody zamiast chmur widzisz|Prognoza pokazuje jutrzejszy deszcz. Nazywasz tę zapowiedź predykcją.
+kontrola|rękę na hamulcu|Ręka na hamulcu w ostatniej chwili zatrzymuje|Zaciskasz dłoń na hamulcu i wraca kontrola nad rowerem.
+automatyzacja|ramię robota|Ramię robota podnosi|Ramię robota przejmuje pakowanie paczek. Kojarzysz ten ruch z automatyzacją.
+klasyfikacja|szuflady z etykietami|Otwierasz szufladę z etykietą i znajdujesz|Rozdzielasz przedmioty do opisanych szuflad. Każdy ruch to kolejny krok klasyfikacji.
+hipoteza|znak zapytania|Na haczyk znaku zapytania łapiesz|Nad pomysłem wisi znak zapytania. Mówisz „To na razie hipoteza”.
+obserwacja|lornetkę|Przez lornetkę widzisz|Przykładasz lornetkę do oczu i zaczynasz obserwację.
+pomiar|taśmę mierniczą|Taśmą mierniczą oplatasz|Rozwijasz taśmę mierniczą i zapisujesz pierwszy pomiar.
+próba|łyżkę zupy|W łyżce zupy dostrzegasz|Z całego garnka nabierasz jedną łyżkę zupy. To twoja próba.
+zmienna|pokrętło|Obracasz pokrętło i z radia wyciągasz|Obracasz pokrętło i liczba się zmienia. Nazwij ją zmienną.
+zależność|dwa zazębione koła|Dwa zazębione koła obracają|Poruszasz jednym kołem i drugie też się obraca. Dostrzegasz zależność.
+korelacja|dwie linie na wykresie|Między dwiema liniami wykresu rysujesz|Dwie linie na wykresie razem rosną i opadają. Ten wspólny ruch przypomina ci korelację.
+eksperyment|dymiącą probówkę|W dymiącej probówce dostrzegasz|Z probówki unosi się fioletowy dym. Eksperyment trwa.
+wynik|tablicę na stadionie|Na tablicy stadionu zamiast cyfr widzisz|Na tablicy stadionu zapala się ostatnia cyfra. Znasz już wynik.
+doświadczenie|stary dziennik podróży|W dzienniku podróży znajdujesz
+substancja|bryłę wosku|Z bryły wosku lepisz
+powinność|dzwonek wzywający do działania|Dzwonek wzywa cię do działania. Chwytasz
+intencjonalność|strzałkę skierowaną na cel|Czubek strzałki wskazuje
+rozum|mózg z trybikami|Wśród trybików mózgu dostrzegasz
+transcendencja|drabinę sięgającą nad chmury|Wspinasz się po drabinie nad chmury i widzisz
+istnienie|pulsujący punkt światła|Pulsujący punkt światła oświetla
+percepcja|otwarte oko|Otwierasz oko i widzisz
+wola|zaciśniętą pięść|Rozwierasz pięść i wypuszczasz
+byt|kamienny blok|Z kamiennego bloku wykuwasz
+sąd|sędziowski młotek|Młotkiem sędziego wskazujesz
+konieczność|jedyny most nad przepaścią|Na jedynym moście nad przepaścią mijasz
+możliwość|uchylone drzwi|Przez uchylone drzwi widzisz
+obiektywność|obiektyw aparatu|Przez obiektyw aparatu oglądasz
+empatia|parę cudzych butów|Wkładasz cudze buty i widzisz
+przekonanie|kotwicę|Wyciągasz kotwicę i razem z nią wyławiasz
+abstrakcja|szkic z kilku kresek|Kilku kreskami szkicujesz
+fenomen|tęczę|Pod łukiem tęczy znajdujesz
+intuicja|błyskawicę|Błyskawica na chwilę oświetla
+cnota|złoty medal|Na złotym medalu grawerujesz
+istota|pestkę owocu|Rozłupujesz pestkę i znajdujesz
+paradoks|trójkąt niemożliwy|W niemożliwy trójkąt wpisujesz
+godność|wyprostowaną sylwetkę|Wyprostowana sylwetka rzuca cień na
+reguła|szablon|Przez szablon malujesz
+uprawnienie|przepustkę|Pokazujesz przepustkę i odbierasz
+wykładnia|okulary tłumacza|Przez okulary tłumacza widzisz
+kompetencja|urzędową pieczęć|Urzędową pieczęcią oznaczasz
+legitymizacja|urnę wyborczą|Z urny wyborczej wyciągasz
+legalność|zielony stempel|Zielonym stemplem znakujesz
+domniemanie|ołówkowy szkic|W szkicu ołówkiem rozpoznajesz
+przesłanka|filar mostu|Na filarze mostu stawiasz
+proporcjonalność|cyrkiel|Cyrklem otaczasz
+analogia|kalkę|Przez kalkę odrysowujesz
+bezstronność|opaskę na oczach|Zdejmujesz opaskę z oczu i zauważasz
+słuszność|szalę z sercem|Na szali obok serca kładziesz
+uzasadnienie|zwój z argumentami|Rozwijasz zwój z argumentami i odkrywasz
+swoboda|latawiec|Latawiec unosi nad ziemię
+decyzja|rozwidlenie dróg|Na rozwidleniu dróg dostrzegasz
+dozwolenie|zielone światło|Zielone światło zalewa
+podmiotowość|imienną plakietkę|Na imiennej plakietce rysujesz
+bezprawność|zerwaną plombę|Za zerwaną plombą odkrywasz
+ważność|datownik|Datownikiem stemplujesz
+hierarchia|piramidę|Na szczycie piramidy ustawiasz
+procedura|listę kroków|Na końcu listy kroków dopisujesz
+skutek|kręgi na wodzie|Wśród kręgów na wodzie dostrzegasz
+uprzedzenie|przyciemnione okulary|Przez przyciemnione okulary oglądasz
+stronniczość|przechyloną wagę|Z przechylonej wagi zdejmujesz
+optymalizacja|skrót przez las|Na skrócie przez las omijasz
+rekomendacja|uniesiony kciuk|Uniesionym kciukiem wskazujesz
+przejrzystość|szklaną szybę|Przez szklaną szybę oglądasz
+wyjaśnialność|przezroczystą maszynę|W przezroczystej maszynie widzisz
+interwencja|czerwony przycisk|Wciskasz czerwony przycisk i zatrzymujesz
+sprawczość|dźwignię|Dźwignią podnosisz
+wnioskowanie|most z książek|Przez most z książek przenosisz
+ocena|pięć gwiazdek|Między pięcioma gwiazdkami dostrzegasz
+walidacja|zielony haczyk|Zielonym haczykiem zaznaczasz
+ekspozycja|reflektor|Reflektor wydobywa z mroku
+selekcja|sito|W sicie znajdujesz
+reprezentacja|portret|Na portrecie zamiast twarzy widzisz
+odporność|tarczę|Tarczą osłaniasz
+generalizacja|szeroki pędzel|Szerokim pędzlem malujesz
+dostępność|podjazd|Po podjeździe wtaczasz
+pomyłka|zamienione etykiety|Pod zamienionymi etykietami odkrywasz
+jakość|złoty znak jakości|Złotym znakiem jakości ozdabiasz
+audyt|segregator z rachunkami|Z segregatora z rachunkami wyjmujesz
+dokładność|suwmiarkę|Suwmiarką mierzysz
+operacjonalizacja|formularz z miarką|Na formularzu obok miarki rysujesz
+rozkład|wykres słupkowy|Między słupkami wykresu ukrywasz
+średnia|wyrównane stosy monet|Na wyrównanych stosach monet kładziesz
+mediana|środkowe krzesło w rzędzie|Na środkowym krześle w rzędzie dostrzegasz
+estymacja|szacunkowy kosztorys|Na odwrocie kosztorysu rysujesz
+wariancja|rozsypane punkty|Wśród rozsypanych punktów rozpoznajesz
+niepewność|gęstą mgłę|W gęstej mgle dostrzegasz
+falsyfikacja|czarnego łabędzia|Czarny łabędź wyławia z jeziora
+trafność|środek tarczy|W sam środek tarczy wklejasz
+rzetelność|zawsze zgodne zegarki|Między dwoma zgodnymi zegarkami kładziesz
+powtarzalność|stempel z tym samym wzorem|Stemplem raz za razem odbijasz na papierze
+różnica|jedną czerwoną skarpetkę|Z czerwonej skarpetki wyciągasz
+wskaźnik|wskazówkę licznika|Wskazówka licznika popycha
+błąd|czerwony krzyżyk|Czerwonym krzyżykiem oznaczasz
+prawdopodobieństwo|kostkę do gry|Rzucasz kostką i zamiast oczek widzisz
+teoria|mapę nieba|Na mapie nieba odnajdujesz
+metoda|skrzynkę z narzędziami|Ze skrzynki z narzędziami wyciągasz
+mechanizm|sprężynę zegarka|Sprężyna zegarka wyrzuca wysoko
+dobór|szczypce|Szczypcami ostrożnie podnosisz
+populacja|tłum na placu|Ponad tłumem na placu widzisz
+tendencyjność|krzywe zwierciadło|W krzywym zwierciadle dostrzegasz
+`.trim().split('\n').map(line=>{
+ const [word,image,action,single]=line.split('|');
+ return [word,{image,action,single}];
+}));
+const specialScenes=new Map([
+ ['kot pies','Kot gra na wąsach jak na gitarze, a pies wyje do melodii.'],
+ ['pies kot','Pies szczeka, a z jego budy odpowiada mu kot.'],
+ ['gitara kot','Gitara zaczyna mruczeć. Z pudła wygląda kot.'],
+ ['gitara pies','Gitara zaczyna szczekać. Ze środka wyskakuje pies.'],
+ ['kot kawa','Kot zanurza wąsy w kawie. Gdy kicha, na stole zostaje kawowy kleks.'],
+ ['kawa kot','Para nad kawą zwija się w kota, który przeciąga się i mruczy.'],
+ ['kawa pies','Na pianie kawy pojawia się pies i macha ogonem z mleka.'],
+ ['pies kawa','Pies merda ogonem tak mocno, że miesza nim kawę.'],
+ ['nożyczki pies','Nożyczki wycinają z papieru psa, który natychmiast szczeka.'],
+ ['nożyczki kot','Nożyczki wycinają z papieru kota, który nagle miauczy.'],
+ ['piłka kot','Piłka znika pod kanapą, a po chwili wytacza ją łapą kot.'],
+ ['piłka pies','Piłka odbija się od ziemi i wpada prosto w łapy psa.'],
+ ['plecak kot','Plecak mruczy. Otwierasz go i wygląda z niego kot.'],
+ ['rower pies','Rower jedzie sam, aż dostrzegasz psa kręcącego pedałami.'],
+ ['rower kawa','Kręcisz pedałami roweru, a z kierownicy leci świeża kawa.'],
+ ['rower gitara','Szprychy roweru grają jak struny gitary.'],
+ ['gitara rower','Gitara dostaje dwa koła i zmienia się w rower.'],
+ ['kubek kawa','Kubek podskakuje i kawa tryska z niego jak z fontanny.'],
+ ['kawa kubek','Fala kawy zalewa stół i porywa niebieski kubek.'],
+ ['czajnik kawa','Zamiast gwizdać, czajnik woła „Kawa!” i sam napełnia filiżankę.'],
+ ['książka kawa','Otwierasz książkę, a z jej stron wysypują się ziarna kawy.'],
+ ['parasol kot','Rozkładasz parasol, a pod nim na drutach kołysze się kot.'],
+ ['parasol pies','Otwierasz parasol i słyszysz szczekanie. Na czubku siedzi pies.'],
+ ['młotek kot','Młotek stuka w rytm kroków kota. Kot staje i młotek milknie.'],
+ ['młotek pies','Młotek stuka trzy razy, a pies odpowiada trzema szczeknięciami.'],
+ ['wolność determinizm','Kajdany pękają, ale do nadgarstków wciąż biegną sznurki marionetki.'],
+ ['przyczynowość korelacja','Każda upadająca kostka domina rysuje kawałek dwóch równoległych linii na wykresie.'],
+ ['korelacja przyczynowość','Dwie linie na wykresie biegną obok siebie. Jedna skręca i przewraca pierwszą kostkę domina.'],
+ ['prawda poznanie','Na czystym lustrze leży liść. Przykładasz do niego lupę.'],
+ ['autonomia odpowiedzialność','Skręcasz kierownicą i czujesz, jak na ramiona spada ciężki plecak.'],
+ ['gitara kawa','Szarpiesz struny gitary, a z pudła wprost do filiżanki płynie gorąca kawa.'],
+ ['kawa rower','Wylewasz kawę na siodełko roweru. Teraz cały rower pachnie kawą.'],
+ ['kot parasol','Kot naciska łapą guzik i parasol otwiera się z trzaskiem.'],
+ ['rower wolność','Rower rusza z miejsca i zrywa kajdany na kołach.'],
+ ['determinizm świadomość','Marionetka ciągnie za sznurek i zapala żarówkę.'],
+ ['świadomość odpowiedzialność','Żarówka rozbłyska w środku ciężkiego plecaka.'],
+ ['plecak odpowiedzialność','Wkładasz zwykły plecak, a on nagle robi się ciężki jak ołów.'],
+ ['lustro prawda','Przecierasz zaparowane lustro i po chwili jest idealnie czyste.']
+]);
+function pairScene(a,b,single=false){
+ const first=sceneParts.get(a),second=sceneParts.get(b);
+ if(single&&second?.single)return second.single;
+ const custom=specialScenes.get(a+' '+b);
+ if(custom)return custom;
+ if(first&&second)return first.action+' '+second.image+'.';
+ return 'Wyobraź sobie napis „'+a+'”. Potrząsasz nim, a litery układają się w słowo „'+b+'”.';
+}
+function noteScene(panel){
+ const s=db.session;
+ if(!panel.open||!panel.isConnected||s?.phase!=='read'||s.stage==null||s.retry||s.hint)return;
+ s.hint=true;save();
+}
+function pairHints(seq,s){
+ const onePair=seq.length===2;
+ const examples=seq.slice(1).map((b,j)=>{
+  const a=seq[j],label=onePair?'Pokaż przykładowe skojarzenie':esc(a)+' → '+esc(b);
+  return '<details class="pairHint" ontoggle="noteScene(this)"><summary>'+label+'</summary><p>'+esc(pairScene(a,b,s.stage===3))+'</p></details>';
+ }).join('');
+ return '<div class="coach pairBox">'+(onePair?examples:'<details><summary>Przykładowe skojarzenia dla par</summary>'+examples+'</details>')+'</div>';
+}
+
 function linkRead(s){
  const seq=s.cue?[s.cue,...s.list]:s.list;
  const chips=seq.map((w,j)=>'<span class="tag">'+(s.cue&&!j?'':'<small>'+(s.cue?j:j+1)+'</small> ')+esc(w)+'</span>').join('<span aria-hidden="true">→</span>');
  const prompts=seq.filter(w=>Object.hasOwn(symbols,w)).map(w=>esc(w)+' · '+esc(symbols[w])).join('<br>');
  return '<p class="eyebrow">'+(s.retry?'Poprawka · '+s.initial+'% · ':'')+stages[s.stage][0]+'</p><div class="words chain">'+chips+'</div><p>'+stages[s.stage][1]+'</p>'+
- (s.stage<3?'<details class="coach"><summary>Brakuje Ci pomysłu?</summary><p>Co może zrobić „'+esc(seq[0])+'” z kolejnym przedmiotem? Wyobraź sobie, że go podrzuca, rozgniata albo połyka. Wystarczy jeden ruch.</p></details>':'')+
+ pairHints(seq,s)+
  (s.stage>=4&&prompts?'<details class="coach"><summary>Pomysły na obrazy</summary><p>'+prompts+'</p></details>':'')+
  go('Mam skojarzenie · ukryj','hideLink()')+(s.retry?'<small>Poprawka nie zmieni pierwszego wyniku ani czasu.</small>':'<small>Pomiar trwa od odsłonięcia do ukrycia. Przycisk „Jak ćwiczyć?” zatrzymuje zegar.</small>');
 }
@@ -238,17 +486,17 @@ const seconds=ms=>(ms/1000).toLocaleString('pl-PL',{minimumFractionDigits:1,maxi
 const afterDays=d=>d===1?'po 1 dniu':'po '+d+' dniach';
 function linkScore(s){
  const info=s.retest?('Powtórka · '+afterDays(s.days)+' · wcześniej '+(assocRows().find(r=>r.key===s.retest)?.value??'—')+'%'):(s.retry?'Pierwsza próba · ':'')+'Czas tworzenia skojarzenia · '+(s.overTime?'ponad limit bloku':seconds(s.encodeMs));
- return '<div class="coach"><b>'+info+'</b><p>'+(s.cue?esc(s.cue)+' → ':'')+esc(s.list.join(' → '))+'</p><p>'+(s.retry?'Pierwszy wynik · '+s.initial+'%. Do średniej wchodzi pierwsza odpowiedź. ':s.retest?'Spróbuj odtworzyć tę scenę jeszcze raz. ':'')+(s.result===100?'Zachowaj tę prostotę przy kolejnym zadaniu.':s.stage===3?'Wypowiedz nazwę pojęcia, wyobrażając sobie ten obraz.':'Dodaj jeden wyraźny ruch między tym, co pamiętasz, a brakującym słowem.')+'</p></div>';
+ return '<div class="coach"><b>'+info+'</b>'+(s.hint?'<p class="info">Pierwsza próba z przykładem · czas obejmuje czytanie podpowiedzi.</p>':'')+'<p>'+(s.cue?esc(s.cue)+' → ':'')+esc(s.list.join(' → '))+'</p><p>'+(s.retry?'Pierwszy wynik · '+s.initial+'%. Do średniej wchodzi pierwsza odpowiedź. ':s.retest?'Spróbuj odtworzyć tę scenę jeszcze raz. ':'')+(s.result===100?'Zachowaj tę prostotę przy kolejnym zadaniu.':s.stage===3?'Wypowiedz nazwę pojęcia, wyobrażając sobie ten obraz.':'Dodaj jeden wyraźny ruch między tym, co pamiętasz, a brakującym słowem.')+'</p></div>';
 }
 function linkProgress(){
  const rows=assocRows(), fresh=rows.filter(r=>!r.retest),later=rows.filter(r=>r.retest);
  const groups=set(fresh.map(r=>r.stage+'-'+(r.answers?.length||0)+'-'+r.mode));
  let text=groups.reverse().map(key=>{
   const sample=fresh.filter(r=>r.stage+'-'+(r.answers?.length||0)+'-'+r.mode===key).slice(-5), last=sample.at(-1);
-  return '<div class="trend"><b>'+stages[last.stage][0]+'</b> · '+(last.mode==='oral'?'ustnie':last.mode==='written'?'pisemnie':'bez odpowiedzi')+(last.stage===6?' · '+(last.answers?.length||0)+' słów':'')+'<p>'+sample.map(r=>(Number.isFinite(r.ms)?seconds(r.ms):'bez czasu')+' / '+r.value+'%').join(' → ')+'</p></div>';
+  return '<div class="trend"><b>'+stages[last.stage][0]+'</b> · '+(last.mode==='oral'?'ustnie':last.mode==='written'?'pisemnie':'bez odpowiedzi')+(last.stage===6?' · '+(last.answers?.length||0)+' słów':'')+'<p>'+sample.map(r=>(Number.isFinite(r.ms)?seconds(r.ms):'bez czasu')+' / '+r.value+'%'+(r.hint?' (z przykładem)':'')).join(' → ')+'</p></div>';
  }).join('');
  const pending=dueLink();
- return box('<h3>Skojarzenia · czas i trafność</h3><p class="info">Do pięciu ostatnich pierwszych prób w każdej grupie. Krótszy czas przy zachowanej trafności oznacza, że sprawniej tworzysz skojarzenia.</p>'+(text||'<p>Zacznij od pary przedmiotów. Tutaj zobaczysz czas od odsłonięcia słów do ich ukrycia oraz wynik z pamięci.</p>')+
+ return box('<h3>Skojarzenia · czas i trafność</h3><p class="info">Do pięciu ostatnich pierwszych prób w każdej grupie. Próby z otwartym przykładem oznaczamy osobno. Porównuj czas przy podobnej trafności i takim samym zakresie pomocy.</p>'+(text||'<p>Zacznij od pary przedmiotów. Tutaj zobaczysz czas od odsłonięcia słów do ich ukrycia oraz wynik z pamięci.</p>')+
  '<h3>Po przerwie</h3>'+(later.slice(-5).reverse().map(r=>'<p>'+stages[r.stage][0]+' · '+afterDays(Number(r.days))+' · '+(rows.find(o=>o.key===r.retest)?.value??'—')+'% → '+r.value+'%</p>').join('')||'<p class="info">Od następnego dnia możesz wrócić do skojarzeń w pierwszym bloku. Zobaczysz tylko wskazówkę.</p>')+(pending?button('Otwórz trening skojarzeń','start(0)','secondary','repeat'):''));
 }
 
@@ -320,7 +568,7 @@ function recordAttempt(s,v){
   return;
  }
  s.scores.push(v);
- const link=s.stage==null?{}:{stage:s.stage,answers:s.list.slice(),cue:s.cue,key:s.retest?undefined:Date.now()+'-'+s.attempts.length,retest:s.retest,ms:s.overTime||s.retest?null:s.encodeMs};
+ const link=s.stage==null?{}:{stage:s.stage,hint:!!s.hint,answers:s.list.slice(),cue:s.cue,key:s.retest?undefined:Date.now()+'-'+s.attempts.length,retest:s.retest,ms:s.overTime||s.retest?null:s.encodeMs};
  s.attempts.push({...link,value:v,level:s.lev,mode:answerMode(s),review:s.i===5&&s.isDue,days:s.days,partial:!!s.partial});
 }
 function firstResults(hist){
@@ -418,7 +666,7 @@ const lessons=[
 {
  goal:'Spróbuj kilku krótkich scen. W trakcie nauki możesz korzystać z przykładów.',
  steps:[
- ['1 min','Wybierz etap „Para przedmiotów” i naciśnij „Pokaż słowa”. Wyobraź sobie, jak jeden przedmiot porusza drugi.'],
+ ['1 min','Wybierz etap „Para przedmiotów” i naciśnij „Pokaż słowa”. Wyobraź sobie, jak jeden przedmiot porusza drugi. Gdy brakuje Ci pomysłu, wybierz „Pokaż przykładowe skojarzenie”.'],
  ['1 min','Kiedy widzisz scenę, wybierz „Mam skojarzenie · ukryj”. Przeczytaj wskazówkę i wpisz tylko brakujące słowo.'],
  ['2 min','Po sprawdzeniu popraw tę samą parę lub wybierz kolejne zadanie. Stopniowo przechodź od przedmiotów do pojęć.'],
  ['1 min','Zapisz blok. W „Postępach” porównaj czas i trafność. Następnego dnia wróć do skojarzeń i wybierz powtórkę.']
@@ -497,7 +745,7 @@ const theory=[
 ['Jak szybko połączyć dwa słowa?',`<p>Wyobraź sobie kota i parasol. Najpierw postaw je obok siebie. Potem zobacz, jak kot łapą otwiera parasol. W drugiej scenie wystarczy przypomnieć sobie ruch łapy, żeby pojawiło się pytanie „Co kot otworzył?”. Odpowiedź prowadzi do drugiego słowa.</p>
 <p>W eksperymencie Gordona Bowera uczestnicy lepiej przywoływali drugie słowo z pary, kiedy wyobrażali sobie wspólne działanie obu przedmiotów. Oddzielne obrazy dawały w tym badaniu podobne wyniki jak powtarzanie słów. [6]</p>
 <p><b>Spróbuj teraz.</b> Przeczytaj „gitara, kawa, rower”. Wybierz jeden ruch. Z gitary wylewa się kawa na siodełko roweru. Odwróć wzrok i dokończ „Z gitary wylewa się…”. Jeżeli widzisz kubek, ale gubisz słowo „kawa”, dodaj zapach albo wypowiedz „kawa” w chwili tworzenia obrazu.</p>
-<p>Wystarczy prosta scena, którą łatwo przywołasz. Możesz wykorzystać absurd lub humor. Jeśli słabo widzisz obrazy w wyobraźni, powiedz krótkie zdanie z wyraźnym czasownikiem. Dopiero gdy trafiasz w słowo, spróbuj skrócić czas.</p>`],
+<p>Wystarczy prosta scena, którą łatwo przywołasz. Jeśli utkniesz, przed ukryciem słów wybierz „Pokaż przykładowe skojarzenie”. W dłuższym ciągu otwórz „Przykładowe skojarzenia dla par” i wybierz tylko tę parę, która sprawia Ci trudność. Możesz wykorzystać absurd lub humor. Jeśli słabo widzisz obrazy w wyobraźni, powiedz krótkie zdanie z wyraźnym czasownikiem. Dopiero gdy trafiasz w słowo, spróbuj skrócić czas.</p>`],
 ['Co łatwiej zapamiętać, konkret czy abstrakcję?',`<p>„Rower” nazywa przedmiot, którego można dotknąć. „Wolność” nazywa pojęcie, które można zilustrować na wiele sposobów. W badaniach nad odtwarzaniem list uczestnicy często przypominają sobie więcej słów konkretnych. To <b>efekt konkretności</b>. Jego wielkość zależy między innymi od strategii uczenia się i kontekstu. Trafność odtworzenia i czas nauki to dwie różne miary. [7]</p>
 <p><b>Znajomość słowa też ma znaczenie.</b> „Wolność” może być dla Ciebie codziennym słowem, a konkretny „sekstant” może wymagać sprawdzenia w słowniku. Gdy pojęcie jest już dobrze znane, czasem wystarczy przypomnieć sobie bliski przykład.</p>
 <p>Według teorii podwójnego kodowania Allana Paivio możemy posługiwać się powiązanymi reprezentacjami słownymi i niewerbalnymi. Gdy mówisz „gitara” i wyobrażasz sobie drganie struny, tworzysz dwie możliwe drogi do tego samego wspomnienia. To jedno z wyjaśnień przewagi konkretów. [8]</p>
@@ -511,7 +759,7 @@ const theory=[
 <li><b>7</b><span><strong>Struktura argumentu</strong><br>Przejdź do czwartego bloku. Przypisz przesłankom po jednym obrazie. Powiedz, jak każda z nich wspiera wniosek.</span></li>
 <li><b>8</b><span><strong>Tekst naukowy</strong><br>W piątym bloku wybierz trzy hasła z akapitu, np. metodę, wynik i ograniczenie. Rozwiń je w pełne zdania. Sprawdź sens i zastrzeżenia w oryginale.</span></li></ol>
 <p><b>Przykład.</b> Badanie dotyczyło tylko aktywnych czytelników. Wyobraź sobie otwartą książkę i puste krzesło. Książka przypomina o badanych, krzesło o nieobecnych. Odtwórz ograniczenie wyniku. Czy znasz opinię osób, które zrezygnowały z lektury?</p>`],
-['Jak mierzyć szybkość i trwałość skojarzenia?',`<p><b>Czas tworzenia.</b> Zegar mierzy czas od odsłonięcia słów do ich ukrycia. Obejmuje czytanie i zastanawianie się. Pisanie odpowiedzi, pomoc i pauzy są poza pomiarem. Jeśli skończy się czas bloku, aplikacja nie poda niepełnego czasu jako wyniku.</p>
+['Jak mierzyć szybkość i trwałość skojarzenia?',`<p><b>Czas tworzenia.</b> Zegar mierzy czas od odsłonięcia słów do ich ukrycia. Obejmuje czytanie i zastanawianie się. Czas obejmuje przeglądanie przykładowych skojarzeń. Pisanie odpowiedzi, okno „Jak ćwiczyć?” i pauzy są poza pomiarem. Jeśli skończy się czas bloku, aplikacja nie poda niepełnego czasu jako wyniku.</p>
 <p><b>Trafność.</b> W parze odtwarzasz jedno brakujące słowo, więc pojedyncza próba daje zwykle 0% albo 100%. Patrz na kilka prób. W dłuższych ciągach liczy się też kolejność. Porównuj ten sam etap i sposób odpowiedzi.</p>
 <p><b>Po przerwie.</b> Zapisz blok. Od kolejnego dnia w „Skojarzeniach” wybierz „Powtórz skojarzenie”. Zobaczysz jedynie pierwsze słowo lub opis obrazu. Każde zadanie ze wskazówką ma jedną taką powtórkę. Długie listy ćwiczysz bez podpowiedzi i bez tej powtórki.</p>
 <p><b>Jak czytać wyniki?</b> Jeśli wcześniej potrzebowałeś 12 sekund, a teraz 8 i nadal pamiętasz oba brakujące słowa, tworzysz skojarzenia sprawniej. Jeżeli po dniu nic nie wraca, poświęć więcej czasu na połączenie obrazów. Liczby w przykładzie są ilustracją, tempo dobierasz sam.</p>`],
