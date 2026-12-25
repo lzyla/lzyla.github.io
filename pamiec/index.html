@@ -4,8 +4,13 @@
 @media(max-width:870px){.hero{padding:32px}.art{right:-4%;width:46%}.card{padding:15px;gap:12px}.tail span{display:none}.wrap{padding:0 20px}.tile{width:46px;height:46px;border-radius:14px}nav button{padding:10px}.card h3{font-size:16px}.card .sub{font-size:13px}}
 @media(max-width:710px){.wrap{padding:0 16px}header .bar{flex-wrap:wrap;height:auto;padding:10px 0 9px;gap:6px}.brand{font-size:28px}.brand svg{width:33px}nav{order:3;width:100%;gap:3px}nav button{flex:1;min-height:40px;padding:8px 4px;gap:6px;font-size:14px}main{padding-top:18px}.grid{grid-template-columns:1fr;gap:10px}.hero{padding:24px 21px;border-radius:20px}.hero h1{font-size:39px;max-width:59%;margin:16px 0;line-height:1.01}.hero .meta{gap:7px 12px;font-size:13px}.hero .meta svg{width:16px}.art{right:-6%;width:56%;top:11%;height:54%}.hero .actions{margin-top:21px}.hero .main{width:100%}.hero .bare{width:100%;min-height:32px;padding:2px}.section{margin:25px 0 15px}h2{font-size:28px}.card{min-height:85px}.eyebrow{font-size:11px}.section .sub{font-size:13px}.panel{padding:18px}.read{font-size:20px}.quote{padding:15px}.stage{font-size:31px}.stats>div{padding:12px}.stats small{font-size:12px}.num{font-size:30px}.stack{gap:14px}.row{gap:10px}.narrow .actions>button{flex:auto}.bar{gap:8px}.pill{font-size:12px}.end{flex-wrap:wrap}.end small{font-size:12px}.day{font-size:12px}.tail{gap:2px}.shelf .card{padding:14px}}
 @media(max-width:380px){nav button svg{display:none}.hero h1{font-size:34px}.hero .meta{gap:8px}.hero{padding:20px 16px}.card{padding:12px;gap:10px}.hero .meta span:last-child svg{display:none}.tile{width:39px;height:43px}.tile svg{width:24px}.card .tail svg{width:16px}}
+.guideIcon{margin-left:4px}.segments{display:flex;gap:4px;padding:4px;background:#e6ece7;border-radius:14px}.segments button{flex:1;padding:11px 1px;color:#465953;font-size:15px;font-weight:600;min-height:44px;border-radius:11px}.segments button[aria-pressed=true]{background:white;color:#175a4e;box-shadow:0 1px 5px #142b2412}.intro{background:#dcece3;border:0}.chapter{background:white;border:1px solid var(--line);border-radius:16px;min-width:0}.chapter>summary{padding:18px 20px;gap:13px;font-size:17px;font-weight:600;display:flex;align-items:center;list-style:none;line-height:1.35}.chapter>summary::-webkit-details-marker{display:none}.chapter>summary:after{content:'+';color:var(--g);margin-left:auto;font-size:24px;font-weight:400}.chapter[open]>summary:after{content:'−'}.chapter>.stack{padding:0 20px 22px}.chapter .tile{height:42px;width:42px;border-radius:12px}.lesson h3{margin-bottom:6px}.steps{padding:0;margin:0;list-style:none}.steps li{display:flex;gap:15px;align-items:baseline;border-top:1px solid var(--line);padding:13px 0}.steps li:last-child{padding-bottom:0}.steps b{flex:none;color:var(--g);font-size:14px}.sample{background:#f1f5ee;padding:18px;border-radius:14px;gap:9px}.sample p+p{font:20px/1.45 Georgia,serif}.sample summary{color:var(--g);font-weight:600;padding:7px 0}.sample details p{padding:8px 0}.source{color:var(--g);text-decoration:underline;text-underline-offset:3px}.source small{color:#34554d}.how{font-size:15px;font-weight:600;color:var(--g);min-height:44px;padding:5px 13px;border:1px solid #c7dacf;border-radius:12px;background:white}summary{cursor:pointer}dialog{border:none;border-radius:20px;color:inherit;width:min(640px,95vw);max-height:88dvh;padding:0;overscroll-behavior:contain;--line:#dde4df}dialog::backdrop{background:#0b241e80}body:has(dialog[open]){overflow:hidden}.helpHead{position:sticky;top:0;padding:8px 20px;background:white;border-bottom:1px solid var(--line)}.helpHead button{font-size:27px;width:44px;height:44px}.helpBody{padding:20px 24px 24px}.hero .how{background:none;border:none;padding:6px 12px}.how:hover{background:#ecf5f0}.hero .how:hover{background:#ffffff80}
+@media(max-width:900px){nav button{padding:10px 8px;gap:6px;font-size:14px}nav button svg{display:none}}
+@media(max-width:710px){nav{gap:0}nav button{padding:8px 1px;flex:auto;font-size:14px}.hero .how{width:100%;min-height:36px}.hero .actions{gap:5px}.helpBody{padding:17px}.chapter>summary{font-size:16px;padding:15px;gap:9px}.chapter>.stack{padding:0 15px 18px}.how{font-size:14px;gap:6px}.steps li{gap:11px}.intro h2{font-size:27px}.segments button{font-size:14px}}
+@media(max-width:365px){nav button{font-size:12px}.how{padding:6px 9px}.narrow .bar h1{font-size:26px}}
 </style></head>
 <body><header><div class="wrap"><div class="bar" id="header"></div></div></header><div class="wrap"><div id="warning"></div><main id="app"></main></div>
+<dialog id="help" aria-labelledby="helpTitle"></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -81,13 +86,17 @@ let page='home',filter=-1,selId,active=null;
 const button=(txt,fn,c='secondary',ico='')=>'<button class="'+c+'" onclick="'+fn+'">'+(ico?ic(ico):'')+txt+'</button>',go=(t,f)=>button(t+ic('arrow'),f,'main'),back=(t="Wróć",f="nav('home')")=>button(t,f,'back','back'),box=t=>'<section class="panel stack">'+t+'</section>',title=(t,s='')=>'<div class="stack"><h1 class="stage">'+t+'</h1>'+(s?'<p class="info">'+s+'</p>':'')+'</div>',options=(a,v)=>a.map(([n,t])=>'<option value="'+n+'" '+(n===v?'selected':'')+'>'+t+'</option>').join('');
 function nav(p){pause();page=p;render()}
 function render(top=true){
+const nextHash=page==='guide'?guideHashes[guidePart]:'';
+if(location.hash!==nextHash && (nextHash||guideHashes.includes(location.hash))){
+ try{history.replaceState(null,'',location.pathname+location.search+nextHash)}catch{}
+}
 let s=db.session;
-$('header').innerHTML='<button class="brand" onclick="nav(\'home\')">'+logo+'Memoria</button><nav>'+['Trening','Materiały','Postępy'].map((t,i)=>{let p=['home','lib','stats'][i];return button(t,"nav('"+p+"')",page===p||i===0&&page==='run'||i===1&&['detail','add'].includes(page)?'on':'',['home','book','chart'][i])}).join('')+'</nav><button aria-label="Ustawienia" class="tool" onclick="nav(\'settings\')">'+ic('gear',23)+'</button>';
-$('app').innerHTML=page==='home'?home():'<div class="narrow stack">'+({lib:library,stats:stats,settings:settings,run:exercise,detail:detail,add:add,finish:finish}[page]())+'</div>';if(top)window.scrollTo(0,0);if(page==='run')tick();
+$('header').innerHTML='<button class="brand" onclick="nav(\'home\')">'+logo+'Memoria</button><nav>'+['Trening','Materiały','Postępy','Poradnik'].map((t,i)=>{let p=['home','lib','stats','guide'][i];return button(t,"nav('"+p+"')",page===p||i===0&&page==='run'||i===1&&['detail','add'].includes(page)?'on':'',['home','book','chart','star'][i])}).join('')+'</nav><button aria-label="Ustawienia" class="tool" onclick="nav(\'settings\')">'+ic('gear',23)+'</button>';
+$('app').innerHTML=page==='home'?home():'<div class="narrow stack">'+({guide,lib:library,stats:stats,settings:settings,run:exercise,detail:detail,add:add,finish:finish}[page]())+'</div>';if(top)window.scrollTo(0,0);if(page==='run')tick();
 }
 function home(){
 const d=done(today()),s=db.session,all=d.length===6;
-return '<section class="hero">'+art()+'<p class="eyebrow">'+date(today(),true)+'</p><h1>'+(s?'Wróć do treningu':all?'Trening ukończony':'Codzienny trening')+'</h1><div class="meta"><span>'+ic('clock',18)+(s?format(s.left):'30 min')+'</span><span>'+ic('layers',18)+(s?types[s.i]:'6 ćwiczeń')+'</span>'+(!s?'<span>'+ic('chart',18)+levels[level()]+'</span>':'')+'</div><div class="actions">'+go(s?'Wznów trening':all?'Trenuj ponownie':'Rozpocznij trening',s?'resume()':'start(-1)')+(s?button('Zakończ próbę','discard()','bare'):'')+'</div></section><div class="section bar"><h2>Plan sesji</h2><span class="sub">'+d.length+' z 6 ukończonych</span></div><div class="grid">'+types.map((t,i)=>'<button class="card" onclick="start('+i+')"><span class="tile" style="background:'+colors[i]+'">'+ic(tiles[i],27)+'</span><span><h3>'+t+'</h3><span class="sub">'+(s?.i===i?'W toku · '+format(s.left):i===5&&due().length?'Na dziś · '+due().length+' do powtórki':desc[i])+'</span></span><span class="tail">'+(d.includes(i)?'<b class="done">'+ic('ok')+'</b>':'<span>5 min</span>')+ic('right',18)+'</span></button>').join('')+'</div><div class="end bar"><small>Zakres · '+(topics[db.cat]||'Wszystkie dziedziny')+'</small>'+button('Dodaj własny tekst',"nav('add')",'bare','plus')+'</div>'
+return '<section class="hero">'+art()+'<p class="eyebrow">'+date(today(),true)+'</p><h1>'+(s?'Wróć do treningu':all?'Trening ukończony':'Codzienny trening')+'</h1><div class="meta"><span>'+ic('clock',18)+(s?format(s.left):'30 min')+'</span><span>'+ic('layers',18)+(s?types[s.i]:'6 ćwiczeń')+'</span>'+(!s?'<span>'+ic('chart',18)+levels[level()]+'</span>':'')+'</div><div class="actions">'+go(s?'Wznów trening':all?'Trenuj ponownie':'Rozpocznij trening',s?'resume()':'start(-1)')+(s?button('Zakończ próbę','discard()','bare'):button('Jak ćwiczyć?','guideView()','how','book'))+'</div></section><div class="section bar"><h2>Plan sesji</h2><span class="sub">'+d.length+' z 6 ukończonych</span></div><div class="grid">'+types.map((t,i)=>'<button class="card" onclick="start('+i+')"><span class="tile" style="background:'+colors[i]+'">'+ic(tiles[i],27)+'</span><span><h3>'+t+'</h3><span class="sub">'+(s?.i===i?'W toku · '+format(s.left):i===5&&due().length?'Na dziś · '+due().length+' do powtórki':desc[i])+'</span></span><span class="tail">'+(d.includes(i)?'<b class="done">'+ic('ok')+'</b>':'<span>5 min</span>')+ic('right',18)+'</span></button>').join('')+'</div><div class="end bar"><small>Zakres · '+(topics[db.cat]||'Wszystkie dziedziny')+'</small>'+button('Dodaj własny tekst',"nav('add')",'bare','plus')+'</div>'
 }
 function discard(){if(confirm('Porzucić bieżącą próbę? Ukończone ćwiczenia pozostaną w historii.')){pause();db.session=null;save();nav('home')}}
 function settings(){
@@ -160,7 +169,7 @@ else body+='<p>Odtworzone elementy · '+s.checks.filter(Boolean).length+' z '+cr
 if(s.scores.length>1)body+='<p class="info">Średnia w tym bloku · '+avg(s.scores)+'%</p>';
 body+='<div class="actions">'+go(s.order.length>1?'Następne ćwiczenie':'Zapisz i zakończ','complete()')+(s.left>0?button('Kolejna próba · '+format(s.left),'again()'):'')+'</div>'
 }
-return lead+(!s.left&&p!=='score'?'<div class="notice">Czas minął. Dokończ próbę i zapisz wynik.</div>':'')+box(body)
+return lead+'<div class="bar"><span class="sub">Blok '+(i+1)+' z 6</span>'+button('Jak ćwiczyć?','openHelp()','how','book')+'</div>'+(!s.left&&p!=='score'?'<div class="notice">Czas minął. Dokończ próbę i zapisz wynik.</div>':'')+box(body)
 }
 function evaluateAnswer(){let s=db.session,a=s.a;
 if(s.phase==='keys'){if(!a[1]?.trim()||a[2]?.split(',').filter(x=>x.trim()).length!==3){toast('Dodaj jedno zdanie i trzy hasła oddzielone przecinkami.');return}return phase('expand')}
@@ -201,5 +210,144 @@ function complete(){let s=db.session;queue(s);just={d:today(),i:s.i,id:s.id,scor
 function finish(){let d=done(today());return title(d.length===6?'Trening ukończony':'Ćwiczenie zapisane',date(today(),true))+box('<h3>'+types[just.i]+' · '+just.score+'%</h3><p>Dziś ukończono '+d.length+' z 6 ćwiczeń. '+(db.queue.length?'Powtórki czekają w ostatnim bloku kolejnych sesji.':'')+'</p><div class="actions">'+(d.length<6?go('Kontynuuj plan','start(-1)'):go('Zobacz postępy',"nav('stats')"))+button('Wróć do planu',"nav('home')")+'</div>')}
 function stats(){let days=fullDays(),hist=db.hist,week=Array.from({length:7},(_,i)=>today(i-6)),sum=a=>a.reduce((n,h)=>n+h.sec,0);
 return title('Twoje postępy','Wyniki z tej przeglądarki')+'<div class="stats">'+[[days.length,'Pełne dni'],[Math.round(sum(hist)/60),'Minuty'],[hist.length?avg(hist.map(h=>h.score))+'%':'—','Średnia']].map(([n,t])=>'<div><div class="serif num">'+n+'</div><small>'+t+'</small></div>').join('')+'</div>'+box('<h3>Ostatnie 7 dni</h3><div class="week">'+week.map(d=>'<div class="day '+(d===today()?'now ':'')+(days.includes(d)?'full':'')+'">'+new Date(d+'T12:00:00').toLocaleDateString('pl-PL',{weekday:'short'})+'<b>'+done(d).length+'/6</b></div>').join('')+'</div><small>Pełny dzień oznacza zaliczenie wszystkich sześciu rodzajów ćwiczeń.</small>')+box('<div class="bar"><h3>Powtórki na dziś · '+due().length+'</h3>'+button('Powtarzaj','start(5)','bare','repeat')+'</div><p class="sub">Po pierwszej próbie tekst wraca jutro. Za wynik co najmniej 80% w zaplanowanej powtórce odstęp rośnie do 3, 7, 14 i 30 dni. Słabszy wynik skraca go do jednego dnia.</p>'+db.queue.slice().sort((a,b)=>a.when.localeCompare(b.when)).slice(0,6).map(q=>'<div class="bar"><span>'+esc(one(q.id)?.title)+'</span><small>'+date(q.when)+'</small></div>').join(''))+box('<h3>Wyniki według ćwiczeń</h3>'+types.map((t,i)=>{let a=hist.filter(h=>h.i===i),v=avg(a.map(h=>h.score));return '<div><div class="bar"><span>'+t+'</span><b>'+(a.length?v+'%':'—')+'</b></div><div class="meter"><div style="width:'+v+'%"></div></div></div>'}).join('')+'<small>Średnie łączą samoocenę i porównania słów. Opisują wyniki ćwiczeń, nie mierzą ogólnej pojemności pamięci.</small>')+box('<h3>Ostatnie ćwiczenia</h3>'+(hist.slice(-20).reverse().map(h=>'<div class="bar"><div>'+types[h.i]+'<p class="sub">'+date(h.d)+' · '+format(h.sec*1000)+'</p></div><b>'+h.score+'%</b></div>').join('')||'<p class="sub">Po pierwszej sesji zobaczysz tu swoje wyniki.</p>'))}
-render();
+// Dane używane w poradniku i w pomocy podczas ćwiczeń.
+const lessons=[
+{
+ goal:'Przypomnij sobie pojęcia oraz kolejność, w jakiej się pojawiły.',
+ steps:[
+ ['1 min','Przeczytaj listę od lewej do prawej. Podziel ją w myślach na grupy po dwa lub trzy słowa.'],
+ ['1 min','Połącz kolejne pojęcia krótkim zdaniem. Jeśli trudno o skojarzenie, wyobraź sobie każdy termin jako przedmiot w znanym pokoju.'],
+ ['2 min','Wybierz „Ukryj i odtwórz”. Wpisz pojęcia w pierwotnej formie, oddzielając je spacją lub przecinkiem. Jeśli utkniesz, przejdź do następnej pary.'],
+ ['1 min','Sprawdź, czy pamiętasz same słowa, czy również ich kolejność. Powiedz jeszcze raz najtrudniejszą parę.']
+ ],
+ task:'Wolność, wybór, odpowiedzialność, sankcja. Ułóż z tych słów jedno zdanie, potem odtwórz listę bez patrzenia.',
+ solution:'„Wolność pozwala na wybór, wybór rodzi odpowiedzialność, a z nią może wiązać się sankcja”. W polu odpowiedzi wpisz tylko „wolność wybór odpowiedzialność sankcja”.',
+ judge:'W pisemnej próbie połowa oceny zależy od liczby przypomnianych pojęć, druga od zachowania ich kolejności. Dodatkowe słowa obniżają wynik. Ustnie zaznaczaj tylko słowa na właściwych miejscach.',
+ trap:'Łatwo zapamiętać historyjkę i zamienić termin na synonim. Jeśli na liście była „powinność”, odtwórz ją dokładnie, nawet gdy w opowieści łatwiej użyć słowa „obowiązek”.'
+},
+{
+ goal:'Zachowaj tok zdania, zwłaszcza warunek, zakres twierdzenia i przeczenia.',
+ steps:[
+ ['1 min','Przeczytaj fragment raz w zwykłym tempie. Zadaj sobie pytanie, kto co twierdzi i pod jakim warunkiem.'],
+ ['1 min','Znajdź w myślach granice części zdania. Zapamiętaj słowa, które je łączą, np. „chociaż”, „jeżeli”, „chyba że”.'],
+ ['2 min','Ukryj tekst. Najpierw odtwórz główne twierdzenie, potem dołącz zależne od niego części. Wpisz całe zdanie lub wypowiedz je na głos.'],
+ ['1 min','Porównaj konstrukcję z oryginałem. Spróbuj podać sytuację, w której Twoje zdanie i oryginał miałyby różne znaczenie.']
+ ],
+ task:'„Chociaż model prawidłowo przewidział decyzję komisji, nie ustalił, jakie racje skłoniły ją do wyboru”. Co musi pozostać w rekonstrukcji?',
+ solution:'„Choć model trafnie przewidział decyzję komisji, nie ustalił jej motywów”. Pozostała relacja między trafnym przewidywaniem a brakiem wyjaśnienia. Zdanie „Model nie rozumie decyzji” gubi informację o trafności prognozy.',
+ judge:'Osobno oceń myśl przewodnią, relacje, precyzję i budowę zdania. Na wyższych poziomach oceń też użyte pojęcia. Przyznaj punkt za zachowany sens nawet wtedy, gdy zmieniłeś szyk. Składnię oceń oddzielnie.',
+ trap:'„Tylko jeżeli” wprowadza warunek konieczny. Usunięcie słowa „tylko” może odwrócić kierunek zależności.'
+},
+{
+ goal:'Odtwórz dokładne brzmienie definicji, tezy lub przepisu.',
+ steps:[
+ ['1 min','Przeczytaj zdanie na głos. Zrób krótkie pauzy między grupami wyrazów, które tworzą jedną myśl.'],
+ ['1 min','Połącz pierwsze dwie grupy i dołącz następną. Zwróć uwagę na krótkie wyrazy, zwłaszcza „nie”, „i”, „lub” oraz „tylko”.'],
+ ['2 min','Ukryj tekst i zapisz go bez podpowiedzi. Jeśli chcesz mówić, wypowiedz cały fragment przed wybraniem odpowiedzi ustnej.'],
+ ['1 min','Porównaj oba brzmienia. Odtwórz ponownie błędny fragment razem ze słowami bezpośrednio przed nim i po nim.']
+ ],
+ task:'Przykład z fikcyjnego regulaminu. „Czytelnik może wynieść egzemplarz tylko za zgodą dyżurnego”. Co zmienia pominięcie jednego słowa?',
+ solution:'Bez „tylko” znika wyraźne wskazanie, że zgoda jest konieczna. W podanym ośmiowyrazowym zdaniu pominięcie jednego słowa daje po zaokrągleniu 88%, choć błąd dotyczy sedna reguły.',
+ judge:'Wpisany tekst jest oceniany według najdłuższego ciągu zgodnych słów z zachowaniem kolejności. Liczba dopasowań jest dzielona przez długość dłuższej wersji. Wielkość liter i interpunkcja nie wpływają na wynik. Ustnie oceniasz krótkie grupy słów.',
+ trap:'Wysoki procent może ukryć istotną pomyłkę. Przy przepisach sprawdź każde przeczenie, spójnik i znak interpunkcyjny w oryginale.'
+},
+{
+ goal:'Oddziel to, co autor chce wykazać, od racji, które za tym podaje.',
+ steps:[
+ ['1 min','Po lekturze dokończ w myślach zdanie „Autor próbuje mnie przekonać, że…”. To kandydat na wniosek.'],
+ ['1 min','Znajdź dwie racje. Jedna może być ogólną zasadą, druga opisem konkretnej sytuacji. Sprawdź, czy obie wspierają wniosek.'],
+ ['2 min','Ukryj tekst. Wpisz przesłanki i wniosek w osobnych polach. Odtwórz zarzut lub sformułuj własny. Na wyższym poziomie dodaj odpowiedź albo dalsze pytanie.'],
+ ['1 min','Sprawdź, czy zarzut rzeczywiście osłabia przesłankę lub przejście do wniosku. Powtórz tok rozumowania własnymi słowami.']
+ ],
+ task:'„Każda decyzja wymagająca uzasadnienia musi wskazywać racje. Ten werdykt wymaga uzasadnienia. Powinien więc wskazywać racje”. Wskaż role zdań i możliwy zarzut.',
+ solution:'Pierwsza przesłanka podaje zasadę. Druga zalicza werdykt do odpowiedniej kategorii. Wniosek mówi, że trzeba podać racje tego werdyktu. Zarzut może dotyczyć drugiej przesłanki. Skąd wiemy, że właśnie ten werdykt wymaga uzasadnienia?',
+ judge:'Oceniaj treść każdej przesłanki osobno. Kolejność dwóch równorzędnych racji może się zmienić. Przy własnym tekście korzystaj z ogólnych kryteriów. Aplikacja nie rozstrzyga logicznej poprawności argumentu.',
+ trap:'Przykład ilustrujący twierdzenie łatwo pomylić z dowodem. Spróbuj usunąć przykład i ustalić, czy autor stracił w ten sposób jedyną rację za swoim wnioskiem.'
+},
+{
+ goal:'Skróć tekst tak, by z kilku haseł dało się odbudować jego sens i szczegóły.',
+ steps:[
+ ['1 min','Przeczytaj tekst w całości. Odszukaj problem, mechanizm i najważniejsze zastrzeżenie.'],
+ ['1 min','Ukryj tekst. Zapisz streszczenie w trzech do pięciu zdaniach. Każde zdanie powinno wnosić inną informację.'],
+ ['1 min','Skróć streszczenie do jednej myśli. Wybierz trzy hasła, które przywołują różne części wywodu. Oddziel je przecinkami.'],
+ ['2 min','Wybierz „Zostaw tylko hasła”. Rozwiń je w pełną wypowiedź, potem porównaj ją z oryginałem.']
+ ],
+ task:'Dwa modele uzyskały po 90% trafności. Pierwszy popełniał błędy tylko w jednej grupie. Drugi rozłożył je równomiernie. Jakich haseł użyć?',
+ solution:'Jedno zdanie mogłoby brzmieć „Jednakowa trafność może skrywać nierówny rozkład błędów”. Hasła „90%, jedna grupa, równomiernie” pozwalają odzyskać liczbę i oba warianty. Przy rozwijaniu dopowiedz, co wynika z porównania.',
+ judge:'Oceniaj końcową rekonstrukcję. Sprawdź, czy zachowała fakty i uzasadnienie wniosku. Zaznacz tylko te elementy, które rzeczywiście pojawiły się w odpowiedzi.',
+ trap:'Trzy bardzo ogólne hasła, takie jak „badanie, wyniki, wniosek”, pasują do prawie każdego artykułu. Dodaj do nich konkret, który odróżnia ten tekst od pozostałych.'
+},
+{
+ goal:'Sprawdź, co potrafisz odzyskać z pamięci po przerwie, gdy widzisz jedynie tytuł.',
+ steps:[
+ ['1 min','Przeczytaj tytuł. Daj sobie chwilę bez podglądania materiałów. Spróbuj przywołać przykład, który towarzyszył głównej myśli.'],
+ ['2 min','Odtwórz ćwiczone zdanie albo opisz tezę, racje i zastrzeżenie dłuższego tekstu. Zaznacz w odpowiedzi miejsca, których nie jesteś pewien.'],
+ ['1 min','Porównaj odpowiedź z wzorcem. Rozróżnij to, co pamiętałeś, od tego, co wydało Ci się znajome dopiero po odsłonięciu.'],
+ ['1 min','Zasłoń wzorzec dłonią i powiedz jeszcze raz pominiętą myśl. Jeżeli pozostał czas, przejdź do kolejnej próby.']
+ ],
+ task:'Wczoraj czytałeś o bibliotece, w której wyjątkowe wypożyczenie wymagało zgody i zielonej etykiety. Dzisiaj pamiętasz jedynie zgodę. Jak się ocenić?',
+ solution:'Zanotuj, że pamiętałeś zgodę. Nie zaliczaj pełnego warunku. Po porównaniu powiedz z pamięci „Zgoda dyżurnego i zielona etykieta muszą wystąpić łącznie”.',
+ judge:'Powtórka obejmuje ćwiczony fragment lub pełny tekst. Gdy nie ma jeszcze zaplanowanych powtórek, możesz dostać materiał z wcześniejszego bloku. Przy pierwszym samodzielnym uruchomieniu możesz najpierw zobaczyć tekst do nauki.',
+ trap:'Po odsłonięciu wzorca łatwo pomyśleć „przecież to wiedziałem”. Punkt przyznaj wyłącznie za to, co zdążyłeś napisać lub powiedzieć przed sprawdzeniem.'
+}];
+const theory=[
+['Dlaczego znajomy tekst tak łatwo zapomnieć?',`<p>Przy ponownej lekturze widzisz kolejność słów, układ akapitów i przykłady. Mogą one wywołać silne poczucie znajomości. Gdy zaczynasz mówić bez książki, większość tych wskazówek znika. Wtedy musisz samodzielnie wydobyć informację z pamięci.</p><p>W badaniach nad tekstami osoby, które kilka razy czytały materiał, wypadały dobrze po krótkiej przerwie. Przy sprawdzianie po kilku dniach przewagę uzyskiwały osoby, które wcześniej próbowały odtworzyć treść z pamięci. [1]</p><p><b>Wypróbuj.</b> Po jednym akapicie odwróć wzrok i dokończ zdanie „Gdybym miał wyjaśnić ten akapit studentowi, zacząłbym od…”. Potem sprawdź, co pominąłeś.</p>`],
+['Jak zapamiętać rozbudowane zdanie?',`<p>Pamięć robocza pozwala przez chwilę utrzymać w umyśle wcześniejszą część zdania i połączyć ją z kolejną. Gdy zdanie zawiera kilka wtrąceń, łatwo zgubić podmiot albo warunek. Grupowanie słów według funkcji pomaga śledzić główny sens wypowiedzi.</p><p>Weź fikcyjną regułę „Komisja, jeżeli otrzyma uzasadniony wniosek, może przedłużyć termin o tydzień”. Zacznij od „Komisja może przedłużyć termin”. Następnie przywróć warunek i okres. Na koniec sprawdź, czy uprawnienie nie zmieniło się w Twojej wersji w obowiązek.</p><p><b>Wypróbuj.</b> Przeczytaj to zdanie ponownie. Ukryj je i odpowiedz na cztery pytania. Kto działa? Co może zrobić? Pod jakim warunkiem? Na jak długo?</p>`],
+['Jak powstają użyteczne skojarzenia?',`<p>Podczas uczenia się możesz powiązać nową informację z tym, co już wiesz. Takie rozwijanie znaczenia nazywa się elaboracją. Pomaga w nim pytanie „dlaczego?”, własny przykład i porównanie z podobnym pojęciem. [2]</p><p>Rozważ różnicę między warunkiem koniecznym a wystarczającym. Jeśli do wejścia do archiwum potrzebujesz dokumentu i rezerwacji, sam dokument jest wymagany, ale nie wystarczy do wejścia. Przykład daje Ci sposób sprawdzenia definicji.</p><p><b>Wypróbuj.</b> Do każdej definicji wymyśl przypadek, w którym ją zastosujesz, i drugi, podobny, w którym jeden szczegół zmienia wynik.</p>`],
+['Dlaczego wracać do materiału po przerwie?',`<p>Gdy przed chwilą czytałeś zdanie, możesz je płynnie powtórzyć i jednocześnie przecenić swoją szansę na przypomnienie go za tydzień. Rozłożenie prób w czasie daje kolejne okazje do samodzielnego przypomnienia oraz poprawienia błędu. [2, 3]</p><p>W Memorii pierwsza powtórka tekstu przypada następnego dnia. Po udanych zaplanowanych powtórkach odstępy wynoszą kolejno 3, 7, 14 i 30 dni. Próg wynosi 80%. Słabsza odpowiedź przywraca odstęp jednego dnia. Listy pojęć są losowane oddzielnie.</p><p><b>Ważne.</b> To praktyczne ustawienia aplikacji. Badania wspierają rozkładanie nauki w czasie, ale nie wyznaczają idealnej sekwencji dla każdej osoby i każdego tekstu.</p>`],
+['Jak wykorzystać błąd podczas nauki?',`<p>Najpierw zachowaj swoją pierwotną odpowiedź. Ustal, czy zabrakło faktu, czy zmieniła się relacja między faktami. Potem przywołaj poprawną wersję bez podglądania.</p><p>„Każdy autor ma prawo do odpowiedzi” i „Każdy autor ma obowiązek odpowiedzieć” brzmią podobnie. W takiej sytuacji zaznacz w myślach dokładnie miejsce zmiany. Zapytaj, czy według obu zdań autor może milczeć.</p><p><b>Wypróbuj.</b> Zamień błąd w krótkie pytanie na jutro. Jeśli pomyliłeś przesłankę z wnioskiem, zapytaj „Które zdanie autor uzasadnia za pomocą pozostałych?”.</p>`],
+['Czy ćwiczenia pomagają przy nowych tekstach?',`<p>Transfer oznacza wykorzystanie tego, czego się nauczyłeś, w innym zadaniu. Po lekturze eseju możesz odtworzyć jego argument, a następnie spróbować zastosować tę samą zasadę w nieznanym przypadku. Powodzenie drugiej próby zależy między innymi od rodzaju wcześniejszych pytań. [4, 5]</p><p>Wynik za listę pojęć opisuje konkretne zadanie. Z jego wzrostu nie da się wywnioskować, ile zapamiętasz z nowej monografii. Dlatego warto ćwiczyć na tekstach podobnych do tych, z którymi pracujesz.</p><p><b>Raz w tygodniu.</b> Weź nowy fragment o podobnej długości i trudności. Przeznacz tyle samo czasu na lekturę. Po dobie, przed ponownym czytaniem, odtwórz tezę, dwie racje, przykład i zastrzeżenie. Przyznaj po jednym punkcie za każdy trafnie odtworzony element. Zapisuj osobno wynik na pięć i porównuj kolejne tygodnie.</p>`]
+];
+const sources=[
+['Roediger i Karpicke (2006)','Próby przypominania a późniejsze pamiętanie tekstu','16507066'],
+['Weinstein, Madan i Sumeracki (2018)','Przegląd sześciu strategii uczenia się','https://doi.org/10.1186/s41235-017-0087-y'],
+['Rawson i Dunlosky (2011)','Powtarzanie do poprawnego odtworzenia','21707204'],
+['Karpicke i Blunt (2011)','Rozumienie tekstów naukowych i wnioskowanie','21252317'],
+['Pan i Rickard (2018)','Metaanaliza transferu po ćwiczeniach przypominania','29733621']
+];
+function lesson(i){
+ const l=lessons[i];
+ return `<div class="lesson stack"><p>${l.goal}</p>
+ <ol class="steps">${l.steps.map(([time,action])=>`<li><b>${time}</b><span>${action}</span></li>`).join('')}</ol>
+ <section class="sample stack"><p class="eyebrow">Spróbuj na przykładzie</p><p>${l.task}</p>
+ <details><summary>Przykładowa odpowiedź</summary><p>${l.solution}</p></details></section>
+ <div><h3>Jak ocenić odpowiedź?</h3><p>${l.judge}</p></div><div><h3>Na co uważać?</h3><p>${l.trap}</p></div></div>`
+}
+let guidePart=0;
+function guideView(n=0){guidePart=n;nav('guide')}
+function guide(){
+ let s=db.session;
+ const top=title('Jak ćwiczyć?','Przewodnik po treningu pamięci')+'<div class="segments">'+['Plan dnia','Ćwiczenia','Teoria'].map((t,i)=>'<button aria-pressed="'+(guidePart===i)+'" onclick="guideView('+i+')">'+t+'</button>').join('')+'</div>';
+ if(guidePart===1)return top+'<p class="sub">Otwórz ćwiczenie, aby zobaczyć podział czasu, przykład i sposób oceny. Na czytanie poradnika masz dowolnie dużo czasu.</p>'+lessons.map((_,i)=>`<details class="chapter"><summary><span class="tile" style="background:${colors[i]}">${ic(tiles[i],24)}</span><span>${types[i]}</span></summary><div class="stack">${lesson(i)}${s?button('Wznów swoją sesję','resume()'):button('Przećwicz teraz','start('+i+')','secondary','play')}</div></details>`).join('');
+ if(guidePart===2)return top+'<p class="info">Sprawdź, co dzieje się między lekturą a samodzielnym odtworzeniem tekstu. Każda część kończy się wskazówką do pracy z materiałem.</p>'+theory.map(([q,a],i)=>`<details class="chapter" ${i===0?'open':''}><summary>${q}</summary><div class="stack">${a}</div></details>`).join('')+box('<h3>Badania i dalsza lektura</h3><small>Opisy po polsku wskazują temat każdej publikacji. Linki prowadzą do oryginałów lub abstraktów.</small>'+sources.map(([author,topic,url],i)=>`<a class="source" target="_blank" rel="noopener noreferrer" href="${url.startsWith('http')?url:'https://pubmed.ncbi.nlm.nih.gov/'+url+'/'}">[${i+1}] ${author} ↗<br><small>${topic}</small></a>`).join(''));
+ return top+
+ `<section class="panel stack intro"><p class="eyebrow">6 ćwiczeń po 5 minut</p><h2>Najpierw spróbuj z pamięci</h2><p>Przeczytaj materiał, ukryj go i spróbuj odpowiedzieć bez zaglądania. Dopiero wtedy porównaj swoją wersję z tekstem. Na koniec powiedz poprawnie fragment, który sprawił Ci trudność.</p><div class="actions">${go(s?'Wznów trening':'Rozpocznij trening',s?'resume()':'start(-1)')}${button('Zobacz instrukcje','guideView(1)')}</div></section>`+
+ box(`<h3>Jak wykorzystać pół godziny?</h3><p><b>Przed sesją.</b> Wycisz powiadomienia i przygotuj kartkę, jeśli wolisz pisać ręcznie. Na początek pozostaw automatyczny poziom. Na stronie „Trening” duży przycisk prowadzi przez plan dnia, a pojedyncza karta uruchamia jeden blok.</p>
+ <p><b>Podczas bloku.</b> Wybierz „Jak ćwiczyć?”, aby przeczytać instrukcję przy zatrzymanym zegarze. Na odpowiedź przeznacz większość czasu. Po wpisaniu tekstu wybierz „Sprawdź odpowiedź”. Jeśli mówisz lub piszesz na kartce, odpowiedz przed otwarciem samooceny. Aplikacja nie nagrywa głosu.</p>
+ <p><b>Gdy skończysz wcześniej.</b> Wybierz „Kolejna próba”, żeby wykorzystać pozostały czas na nowy materiał. Możesz też przejść dalej. Po upływie pięciu minut dokończ odpowiedź i zapisz wynik. Łączny czas zależy od Twojego tempa.</p>
+ <p><b>Po sesji.</b> Otwórz „Postępy” i sprawdź terminy powtórek. Jutro spróbuj przywołać wczorajszy materiał przed ponowną lekturą. Jeśli zalega kilka tekstów, wykonaj kilka prób w ostatnim bloku.</p>`)+
+ box(`<h3>Jak dobierać materiał?</h3><p><b>Prawo.</b> W „Materiałach” dodaj krótki przepis z tytułem zawierającym numer artykułu. Zacznij od „Słowo w słowo”. Potem osobno odtwórz adresata, warunek, skutek i wyjątek.</p><p><b>Filozofia.</b> Wybierz „Strukturę argumentu”. Spróbuj podać najlepszą rację za stanowiskiem autora, nawet jeśli się z nim nie zgadzasz. Dopiero potem sformułuj własny zarzut.</p><p><b>Artykuł naukowy.</b> W „Kompresji tekstu” wybierz akapit o metodzie i wynikach. Jako wskazówki wykorzystaj badaną grupę, wynik oraz ograniczenie. Sprawdź, czy w rekonstrukcji nie dopowiedziałeś związku przyczynowego.</p>`)+
+ box(`<h3>Jak odczytywać wyniki?</h3><p>W próbach pisemnych „Pojęcia abstrakcyjne” i „Słowo w słowo” aplikacja porównuje słowa automatycznie. W pozostałych zadaniach zaznaczasz spełnione kryteria. Jeżeli odpowiedź przyszła Ci do głowy dopiero po odsłonięciu wzorca, pomiń ten punkt.</p><p>Przy kilku próbach wynik bloku jest ich średnią. Porównuj podobne próby po podobnym czasie. Jeżeli wielokrotnie gubisz warunki lub przeczenia, wybierz krótszy fragment i wróć do niego następnego dnia.</p>`)+button('Poznaj teorię uczenia się','guideView(2)','secondary','book')
+}
+let helpRunning=false;
+function openHelp(){
+ const dialog=$('help'),s=db.session;
+ helpRunning=active!==null;
+ pause();
+ dialog.innerHTML=`<div class="helpHead bar"><span class="eyebrow">${helpRunning?'Licznik zatrzymany':'Instrukcja'}</span><button aria-label="Zamknij instrukcję" onclick="$('help').close()">×</button></div><section class="stack helpBody"><h2 id="helpTitle">${types[s.i]}</h2>${lesson(s.i)}${button('Wróć do ćwiczenia',"$('help').close()",'main','back')}</section>`;
+ dialog.showModal();dialog.scrollTop=0
+}
+$('help').addEventListener('close',()=>{
+ if(helpRunning&&page==='run'&&db.session?.left>0&&db.session.phase!=='score'&&!document.hidden)active=Date.now();
+ helpRunning=false
+});
+
+const guideHashes=['#poradnik','#instrukcje','#teoria'];
+function followHash(){
+ const pos=guideHashes.indexOf(location.hash);
+ if(pos>=0){if($('help').open)$('help').close();guideView(pos)}
+ else if(page==='guide')nav('home')
+}
+window.addEventListener('hashchange',followHash);
+if(guideHashes.includes(location.hash))followHash();else render();
 </script></body></html>
