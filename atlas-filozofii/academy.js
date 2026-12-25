@@ -66,7 +66,7 @@ window.AtlasAcademy = (() => {
   function onView(which){
     currentView=which;const page=$('#academyView');if(page)page.hidden=which!=='academy';
     $('.hero').hidden=which!=='academy'||!['lessons',''].includes(location.hash.slice(1));$('#downloads').hidden=which!=='about';
-    document.querySelectorAll('.academy-nav').forEach(n=>n.classList.toggle('active',which==='academy'&&(location.hash.slice(1).split('/')[0]===n.dataset.nav||(n.dataset.nav==='lessons'&&(location.hash.startsWith('#lesson/')||location.hash.startsWith('#course/'))))));
+    document.querySelectorAll('.academy-nav').forEach(n=>n.classList.toggle('active',which==='academy'&&((location.hash.slice(1).split('/')[0]||'lessons')===n.dataset.nav||(n.dataset.nav==='lessons'&&(location.hash.startsWith('#lesson/')||location.hash.startsWith('#course/'))))));
   }
   function startPage(title,kicker,sub=''){
     view('academy');$('#academyView').innerHTML=`<div class="academy-heading"><div class="eyebrow">${esc(kicker)}</div><h2>${esc(title)}</h2>${sub?'<p class="lead">'+esc(sub)+'</p>':''}</div><div id="academyContent"></div>`;
@@ -267,7 +267,7 @@ window.AtlasAcademy = (() => {
       document.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.matches('[data-map-node]')){e.preventDefault();location.hash='map/'+e.target.dataset.mapNode;}});
       window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
       $('#navStudy').addEventListener('click',()=>history.pushState(null,'','#study'));$('#navAbout').addEventListener('click',()=>history.pushState(null,'','#about'));
-      if(!location.hash||location.hash==='#home')history.replaceState(null,'','#lessons');route();
+      route();
       document.querySelectorAll('[data-course-host]').forEach(el=>el.innerHTML=window.AtlasCourse?.relatedLessons(el.dataset.courseHost)||'');document.querySelectorAll('[data-module-course-host]').forEach(el=>el.innerHTML=window.AtlasCourse?.moduleGuide(el.dataset.moduleCourseHost)||'');document.querySelectorAll('[data-biography-host]').forEach(el=>el.innerHTML=biographyCard(el.dataset.biographyHost));document.querySelectorAll('[data-reading-audit-host]').forEach(el=>el.innerHTML=window.AtlasAudit?.card(el.dataset.readingAuditHost)||'');
       for(const [file,id] of [['curriculum','curriculumDocument'],['methodology','methodologyDocument'],['audit','auditDocument']])fetch('documents/'+file+'.md').then(r=>{if(!r.ok)throw Error('Brak dokumentu');return r.text();}).then(t=>{$('#'+id).innerHTML=markdown(t);}).catch(()=>{$('#'+id).textContent='Dokument można pobrać w tomie I w bibliotece.';});
     }catch(err){console.error(err);toast('Nie udało się wczytać akademii. Atlas podstawowy pozostaje dostępny.');}
