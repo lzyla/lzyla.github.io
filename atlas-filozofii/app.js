@@ -88,7 +88,7 @@ const logicEntries={
  ],
  "45": [
   "Koniunkcja łączy dwa zdania i wymaga prawdziwości obu naraz. Zapis p ∧ q czytamy „p i q”.",
-  "Katalog zwraca książki spełniające dwa kryteria. Książka ma być dostępna w czytelni i mieć polskie wydanie. Choćby każdy tytuł miał wydanie polskie, jedna brakująca książka wystarcza, aby odrzucić ją z wyniku wyszukiwania. Każdy warunek sprawdzamy dla tego samego tytułu.",
+  "Katalog zwraca książki spełniające dwa kryteria. Książka ma być dostępna w czytelni i mieć polskie wydanie. Polskie wydanie, którego nie ma w czytelni, odpada już przy sprawdzeniu dostępności. Każdy warunek sprawdzamy dla tego samego tytułu.",
   "W logice klasycznej p ∧ q i q ∧ p są prawdziwe dokładnie w tych samych przypadkach. Potoczne „i” potrafi dodatkowo wskazywać następstwo zdarzeń. „Włożył buty i zawiązał sznurowadła” sugeruje kolejność, której sama koniunkcja nie zapisuje. Jeśli kolejność jest ważna, trzeba ją opisać osobno.",
   "Czy z „Istnieje polskie wydanie i istnieje tanie wydanie” wynika, że jest tanie polskie wydanie?",
   "Nie. Każdy warunek może spełniać inne wydanie. Wniosek wymaga jednego egzemplarza lub wydania o obu cechach.",
@@ -225,7 +225,7 @@ const logicEntries={
  "62": [
   "Relacja pozwala opisać, jak obiekty mają się do siebie. W logice relację dwuargumentową przedstawiamy jako zbiór uporządkowanych par, dla których odpowiednie zdanie jest prawdziwe.",
   "Jeżeli Ala pożyczyła książkę Ewie, w relacji „pożyczyła coś komuś” pojawia się para (Ala, Ewa). Z samej tej informacji nie wynika obecność pary (Ewa, Ala). Kolejność oznacza tu różnicę ról.",
-  "Możemy badać formę relacji niezależnie od jej tematu. „Jest rodzeństwem” jest relacją symetryczną. „Jest wyższy od” jest przechodnia, bo jeśli A przewyższa B, a B przewyższa C, to A przewyższa C. Pokrewne przykłady pozwalają sprawdzić, kiedy wolno przenosić własność z jednej pary na inną.",
+  "Możemy badać formę relacji niezależnie od jej tematu. „Jest rodzeństwem” jest relacją symetryczną. „Jest wyższy od” jest relacją przechodnią, bo jeśli A przewyższa B, a B przewyższa C, to A przewyższa C. Pokrewne przykłady pozwalają sprawdzić, kiedy wolno przenosić własność z jednej pary na inną.",
   "Czy relacja „jest rodzicem” jest przechodnia?",
   "Nie. Rodzic rodzica jest dziadkiem lub babcią. Z dwóch podanych relacji nie wynika relacja rodzicielstwa między skrajnymi osobami.",
   "61,63,147"
@@ -553,7 +553,7 @@ const casebook={
  "95": 91,
  "96": [
   96,
-  "Dlaczego dwie wypowiedzi o niezapalonym zapałczanym patyczku mogą różnić się wiarygodnością?",
+  "Dlaczego dwie wypowiedzi o niepotartej zapałce mogą różnić się wiarygodnością?",
   [
    "Rozważanie niezrealizowanej próby zapalenia wymaga ustalenia, co poza samym potarciem pozostaje bez zmian, na przykład wilgotność.",
    "„Gdyby zapałkę potarto, zapaliłaby się” wymaga oceny scenariusza z potarciem. Sam fakt, że jej nie potarto, nie rozstrzyga tej oceny."
@@ -1545,9 +1545,1293 @@ const casebook={
  "397": 395,
  "398": 395,
  "399": 395,
- "400": 395
+ "400": 395,
+ "401": [
+  401,
+  "Co właściwie badamy, gdy pytamy człowieka o doznanie czerwieni?",
+  [
+   "Zapamiętywanie, rozpoznawanie i wyobrażanie koloru to różne zdolności zaliczane do życia umysłowego.",
+   "Pytanie, czy ktoś jest przytomny, dotyczy innego poziomu opisu niż pytanie, czy zauważył konkretny kolor.",
+   "Interesuje nas, jak to jest widzieć czerwień z perspektywy patrzącej osoby.",
+   "Sprawdzamy, czy informacja o kolorze może kierować wypowiedzią, planowaniem i świadomym wyborem.",
+   "Jakościowy charakter czerwieni można porównywać z doznaniem błękitu. Spór dotyczy tego, czy tak rozumiane jakości wymagają osobnego wyjaśnienia."
+  ]
+ ],
+ "402": 401,
+ "403": 401,
+ "404": 401,
+ "405": 401,
+ "406": [
+  406,
+  "Jak można myśleć o nieistniejącym mieście?",
+  [
+   "Myśl może być skierowana na Atlantydę, choć istnienie jej przedmiotu pozostaje niepotwierdzone.",
+   "Mapa wyobrażonego miasta może pełnić w rozumowaniu funkcję zastępującą sam teren.",
+   "Dwa różne obrazy mogą przedstawiać tę samą sytuację, na przykład port zasłonięty mgłą.",
+   "Można wierzyć, wątpić lub mieć nadzieję, że miasto istnieje. Zmienia się stosunek do tej samej treści.",
+   "Turysta może wiedzieć, że ktoś zabłądził, nie zdając sobie sprawy, że sam jest tą osobą. Rozpoznanie siebie zmienia działanie."
+  ]
+ ],
+ "407": 406,
+ "408": 406,
+ "409": 406,
+ "410": 406,
+ "411": [
+  411,
+  "Czy ból może powodować cofnięcie dłoni?",
+  [
+   "Przyjęcie niematerialnego podmiotu myślenia rodzi pytanie o jego związek z ciałem.",
+   "Można przypisać jednemu organizmowi dwa nieredukowalne rodzaje własności bez postulowania dwóch substancji.",
+   "Jeśli uraz wywołuje przeżycie, a przeżycie powoduje ruch, trzeba wyjaśnić oddziaływanie w obie strony.",
+   "Epifenomenalista może uznać ból za skutek procesów nerwowych. W tym ujęciu ruch ręki wywołują procesy fizyczne, a samo doznanie bólu nie wpływa na ich przebieg."
+  ]
+ ],
+ "412": 411,
+ "413": 411,
+ "414": 411,
+ "415": [
+  415,
+  "Czy człowiek i obca istota mogą doświadczać tego samego rodzaju bólu?",
+  [
+   "Utożsamienie rodzaju bólu z jednym typem procesu mózgowego napotyka problem odmiennie zbudowanych organizmów.",
+   "Każdy konkretny epizod może być zdarzeniem fizycznym, chociaż różnym epizodom nie odpowiada jeden wspólny typ fizyczny.",
+   "Funkcjonalista porównuje role stanów, w tym reakcję na uszkodzenie, wpływ na uwagę i unikanie zagrożenia.",
+   "Ten sam rodzaj funkcji można spełniać za pomocą odmiennych struktur. Pytanie dotyczy tego, jak szeroko sięga taka możliwość."
+  ]
+ ],
+ "416": 415,
+ "417": 415,
+ "418": 415,
+ "419": [
+  419,
+  "Jaką rolę w wyjaśnianiu czynu odgrywa słowo „przekonanie”?",
+  [
+   "Można próbować przełożyć przypisanie przekonania na dyspozycje do określonych zachowań w rozmaitych warunkach.",
+   "Eliminatywista rozważa, czy przyszła teoria naukowa może porzucić część potocznych kategorii mentalnych jako nietrafne.",
+   "U Davidsona jednostkowe zdarzenie mentalne może być fizyczne, choć nie istnieją ścisłe prawa przekładające opisy mentalne na fizyczne."
+  ]
+ ],
+ "420": 419,
+ "421": 419,
+ "422": [
+  422,
+  "Skąd bierze się świadomość złożonego organizmu?",
+  [
+   "Przyjęcie elementarnych aspektów doświadczenia w podstawowych składnikach natury rodzi problem ich połączenia w jedno przeżycie.",
+   "Można postulować podstawowe własności przygotowujące grunt dla świadomości, które same jeszcze nie mają charakteru doświadczenia.",
+   "Emergentysta pyta, czy odpowiedni poziom organizacji materii wprowadza autentycznie nowe własności mentalne."
+  ]
+ ],
+ "423": 422,
+ "424": 422,
+ "425": [
+  425,
+  "Dlaczego uniosłem rękę, gdy chciałem zabrać głos?",
+  [
+   "Jeżeli zdarzenie fizyczne mające przyczynę ma wystarczającą przyczynę fizyczną, pełny opis ruchu powinien dać się zbudować na tym poziomie.",
+   "Trzeba wyjaśnić, jak zamiar wpływa na ruch, jeśli procesy fizyczne już wystarczają do jego zajścia."
+  ]
+ ],
+ "426": 425,
+ "427": [
+  427,
+  "Czego jeszcze nie wiemy po opisaniu wszystkich reakcji organizmu na światło?",
+  [
+   "Pozostaje pytanie, jak przejść od kompletnego opisu mechanizmu do zrozumienia jakości konkretnego doznania.",
+   "Można pytać, dlaczego przetwarzaniu informacji w ogóle towarzyszy jakiekolwiek przeżycie.",
+   "Hipoteza ograniczeń poznawczych człowieka jest mocniejsza od przyznania, że obecnie nie mamy dobrego wyjaśnienia.",
+   "Iluzjonista podważa sposób, w jaki intuicyjnie opisujemy własności doświadczenia. Musi wyjaśnić trwałość tego wrażenia."
+  ]
+ ],
+ "428": 427,
+ "429": 427,
+ "430": 427,
+ "431": [
+  431,
+  "Kiedy dostrzeżony bodziec staje się świadomy?",
+  [
+   "Według teorii wyższego rzędu istotne jest odpowiednie przedstawienie przez podmiot własnego stanu pierwszego rzędu.",
+   "W modelach przestrzeni roboczej kluczowe jest szerokie udostępnienie informacji procesom pamięci, planowania i raportowania."
+  ]
+ ],
+ "432": 431,
+ "433": [
+  433,
+  "Jaką rolę odgrywają ciało i otoczenie podczas orientacji w mieście?",
+  [
+   "Sposób postrzegania schodów zależy od możliwości ruchowych ciała, w tym długości kroku.",
+   "Jeśli stale używany notes pełni rolę pamięci, można pytać, czy stał się częścią samego procesu poznawczego.",
+   "Orientacja może powstawać przez aktywne badanie otoczenia, w którym kolejne ruchy zmieniają dostępne informacje.",
+   "Znaki drogowe ułatwiają decyzje bez konieczności przyjęcia, że są składnikami umysłu kierowcy."
+  ]
+ ],
+ "434": 433,
+ "435": 433,
+ "436": 433,
+ "437": [
+  437,
+  "Jak wyjaśnić rozpoznawanie drapieżnika?",
+  [
+   "Jedna strategia opisuje operacje wykonywane na reprezentacjach według określonych reguł przekształcania.",
+   "W sieci uczącej się rozpoznanie może zależeć od wzorca pobudzeń wielu jednostek i siły ich połączeń.",
+   "Hipoteza języka myśli zakłada składniki reprezentacji, które można ponownie łączyć w nowe złożone treści.",
+   "Funkcja wykształcona w historii organizmu może pomóc odróżnić prawidłowe wykrycie zagrożenia od błędnego alarmu."
+  ]
+ ],
+ "438": 437,
+ "439": 437,
+ "440": 437,
+ "441": [
+  441,
+  "Kto budzi się po utracie pamięci?",
+  [
+   "Przyjęte kryteria bycia osobą decydują o tym, jakie znaczenie nadamy rozumowaniu, samoświadomości i relacjom.",
+   "Można pytać, co jednoczy zmieniające się przeżycia jako należące do jednego „ja”.",
+   "Nawet pozbawione wspomnień doświadczenie bólu ma dla cierpiącego charakter pierwszoosobowy.",
+   "Pytanie, czy ktoś jest tą samą osobą co wcześniej, różni się od pytania, czy nadal ma podobny charakter.",
+   "Łańcuch nakładających się wspomnień, planów i intencji może łączyć odległe etapy życia mimo wielu luk.",
+   "Animalista śledzi dalsze życie tego samego ludzkiego organizmu również po poważnych zmianach psychicznych."
+  ]
+ ],
+ "442": 441,
+ "443": 441,
+ "444": 441,
+ "445": 441,
+ "446": 441,
+ "447": [
+  447,
+  "Co zostaje z poczucia siebie bez opowieści o przeszłości?",
+  [
+   "Utrata wspomnień utrudnia połączenie doświadczeń w biografię wyjaśniającą własne cele.",
+   "Bieżące przeżycie może nadal być dane jako moje, choć nie umiem opowiedzieć historii swojego życia."
+  ]
+ ],
+ "448": 447,
+ "449": [
+  449,
+  "Czy przewidywalna decyzja może być wolna?",
+  [
+   "Postanowienie działania może wymagać wyboru między sprzecznymi pragnieniami i podtrzymania zamiaru.",
+   "Pytamy, czy osoba ma taki rodzaj kontroli nad decyzją, który pozwala przypisać jej autorstwo wyboru.",
+   "Można uznać działanie zgodne z własnymi racjami, bez zewnętrznego przymusu, za wolne także w deterministycznym świecie.",
+   "Inkompatybilista odrzuca współistnienie determinizmu i wolności, ale może opowiedzieć się za prawdziwością któregokolwiek z nich.",
+   "Libertarianin broni istnienia wolności wykluczającej determinizm. Musi pokazać, czym kontrolowany wybór różni się od przypadku.",
+   "Twardy determinista przyjmuje determinizm i na tej podstawie wyklucza wolną wolę w wymagającym jej ujęciu."
+  ]
+ ],
+ "450": 449,
+ "451": 449,
+ "452": 449,
+ "453": 449,
+ "454": 449,
+ "455": [
+  455,
+  "Jak ocenić osobę, która oddała znaleziony portfel?",
+  [
+   "Ocena zasługi wymaga ustalenia wiedzy znalazcy, jego intencji oraz zakresu kontroli nad czynem.",
+   "Jeśli ukryty nadzorca uniemożliwiłby kradzież, czy brak alternatywy odbiera zasługę człowiekowi, który sam zdecydował oddać portfel?",
+   "Trzeba rozróżnić celowe oddanie przedmiotu i przypadkowe pozostawienie go przy właścicielu.",
+   "Znaczenie ma to, czy znalazca działał ze względu na cudzą stratę, czy tylko ze strachu przed obserwatorami.",
+   "Plan odnalezienia właściciela organizuje kolejne kroki, od sprawdzenia wizytówki po wykonanie telefonu.",
+   "Chęć zatrzymania pieniędzy może współistnieć z decyzją o ich zwrocie."
+  ]
+ ],
+ "456": 455,
+ "457": 455,
+ "458": 455,
+ "459": 455,
+ "460": 455,
+ "461": [
+  461,
+  "Dlaczego ktoś łamie własne postanowienie?",
+  [
+   "Przekonanie o wartości ćwiczeń nie zawsze dostarcza wystarczającego impulsu do wstania z fotela.",
+   "Jeśli człowiek świadomie wybiera to, co sam uważa za gorsze w danej sytuacji, powstaje problem słabej woli.",
+   "Osoba może krytycznie przemyśleć zasady wyniesione z domu i świadomie przyjąć je jako własne.",
+   "Gdy jedyną podstawą posłuszeństwa jest groźba kary, źródło nakazu pozostaje wobec woli zewnętrzne.",
+   "Dochowanie wierności własnym przekonaniom wymaga czasem odrzucenia roli, w której otoczenie chciałoby nas widzieć."
+  ]
+ ],
+ "462": 461,
+ "463": 461,
+ "464": 461,
+ "465": 461,
+ "466": [
+  466,
+  "Jak odróżnić unikanie prawdy od mechanicznego zachowania?",
+  [
+   "Wybiórcze dostrzeganie danych może podtrzymywać wygodne przekonanie mimo łatwo dostępnych przesłanek przeciwnych.",
+   "Sartre analizuje między innymi sposób, w jaki ktoś redukuje siebie do narzuconej roli i wypiera własną możliwość wyboru.",
+   "Powtarzalna reakcja na sygnał może utrzymywać się po ustaniu powodu, dla którego pierwotnie jej się nauczono.",
+   "Gniew zwykle kieruje się ku czemuś, co osoba interpretuje jako zniewagę lub krzywdę.",
+   "Poczucie napięcia może pojawić się wcześniej, niż zdołamy nazwać emocję i ustalić jej przedmiot."
+  ]
+ ],
+ "467": 466,
+ "468": 466,
+ "469": 466,
+ "470": 466,
+ "471": [
+  471,
+  "Co znaczy poważnie potraktować doświadczenie drugiego człowieka?",
+  [
+   "Można rozumieć cudzy smutek bez utożsamiania go z własnym przeżyciem ani aprobowania reakcji tej osoby.",
+   "Dopuszczenie rozmówcy do współdecydowania wyraża uznanie jego pozycji jako podmiotu.",
+   "Cudze doświadczenie może wymknąć się moim schematom. Pytanie o Innego dotyczy także granic mojego sposobu rozumienia.",
+   "Wsparcie i dostęp do informacji mogą zwiększyć samodzielność decyzji, choć wymagają pomocy innych."
+  ]
+ ],
+ "472": 471,
+ "473": 471,
+ "474": 471,
+ "475": [
+  475,
+  "Czy orkiestra może być sprawcą działania?",
+  [
+   "Podział ról i koordynacja umożliwiają orkiestrze wykonanie utworu, którego żaden muzyk nie zagra samodzielnie w tej postaci.",
+   "Przypadkowe granie tej samej melodii różni się od zamiaru wykonania jej razem i wzajemnego dostosowania tempa.",
+   "Ustalenie odpowiedzialności zespołu za zerwany koncert wymaga osobnego zbadania roli dyrygenta, muzyków i organizatora."
+  ]
+ ],
+ "476": 475,
+ "477": 475,
+ "478": [
+  478,
+  "Czy zdolność do ponoszenia obowiązków wyznacza granice moralnej ochrony?",
+  [
+   "Poszanowanie człowieka może wykluczać traktowanie jego wartości jako funkcji bieżącej użyteczności.",
+   "Przypisywanie odpowiedzialności wymaga odpowiednich zdolności rozpoznawania racji i kierowania działaniem.",
+   "Niemowlę może doznać krzywdy i mieć moralnie istotne interesy, choć nie potrafi jeszcze odpowiadać za czyny."
+  ]
+ ],
+ "479": 478,
+ "480": 478,
+ "481": [
+  481,
+  "Co sprawia, że życie jest udane?",
+  [
+   "Warto oddzielić to, czego pragniemy dla niego samego, od środków służących innym celom.",
+   "Pytanie o dobro najwyższe dotyczy celu, ze względu na który można porządkować pozostałe dążenia.",
+   "Ocena zadowolenia z całego życia może różnić się od opisu nastroju w danym dniu.",
+   "W ujęciu Arystotelesa ważna jest aktywność zgodna z cnotą oceniana w perspektywie pełnego życia.",
+   "Rozkosz słuchania koncertu może trwać krótko, chociaż wspomnienie wydarzenia zachowuje wartość przez lata.",
+   "Hedonista musi wyjaśnić, dlaczego cenimy osiągnięcie celu również wtedy, gdy identyczną przyjemność dawałoby złudzenie sukcesu."
+  ]
+ ],
+ "482": 481,
+ "483": 481,
+ "484": 481,
+ "485": 481,
+ "486": 481,
+ "487": [
+  487,
+  "Kiedy podjęcie ryzyka świadczy o odwadze?",
+  [
+   "Pojedynczy śmiały gest nie rozstrzyga, czy ktoś potrafi stale trafnie reagować na zagrożenie.",
+   "Nawyk ignorowania ryzyka może ujawniać trwałą skłonność do narażania innych.",
+   "Praktyczne rozeznanie pozwala ustalić, czy w danych warunkach pomoc będzie skuteczna, czy tylko zwiększy niebezpieczeństwo.",
+   "Środek między tchórzostwem a brawurą zależy od sytuacji i możliwości działającego. Nie wyznacza go średnia wielkość ryzyka.",
+   "Ocena obejmuje również motyw, ukształtowanie charakteru i sposób postrzegania potrzeb innych."
+  ]
+ ],
+ "488": 487,
+ "489": 487,
+ "490": 487,
+ "491": 487,
+ "492": [
+  492,
+  "Czy można złamać obietnicę dla korzyści wielu osób?",
+  [
+   "Złożenie obietnicy może samo tworzyć szczególny obowiązek ograniczający dopuszczalne sposoby osiągania dobra.",
+   "Ocena zależy od porównania skutków dostępnych działań. Trzeba określić, które skutki mają wartość i dla kogo.",
+   "W klasycznym ujęciu liczy się łączny bilans dobrostanu wszystkich dotkniętych osób, niezależnie od ich tożsamości.",
+   "Oceniamy następstwa tej konkretnej decyzji, w tym skutki dla zaufania osoby otrzymującej obietnicę.",
+   "Porównujemy konsekwencje powszechnego przyjęcia konkurencyjnych reguł dotrzymywania obietnic i wyjątków."
+  ]
+ ],
+ "493": 492,
+ "494": 492,
+ "495": 492,
+ "496": 492,
+ "497": [
+  497,
+  "Czy spełnienie każdego pragnienia poprawia życie?",
+  [
+   "Trudność stanowią preferencje oparte na błędnej informacji. Można pytać, co wybrałaby osoba lepiej poinformowana.",
+   "Przyjaźń lub wiedza mogą być dobre dla człowieka, nawet jeśli obecnie do nich nie dąży.",
+   "Istotnym kryterium może być rozwijanie wartościowych zdolności, na przykład samodzielnego myślenia i twórczości."
+  ]
+ ],
+ "498": 497,
+ "499": 497,
+ "500": [
+  500,
+  "Dlaczego w Kantowskiej analizie ważny jest powód dotrzymania obietnicy?",
+  [
+   "Można dotrzymać słowa z obawy o reputację. Samo zachowanie zgodne z obowiązkiem nie przesądza motywu.",
+   "Wymóg moralny wiąże niezależnie od tego, czy uczciwość pomaga w osiągnięciu bieżących celów.",
+   "„Jeśli chcesz zachować opinię rzetelnej osoby, dotrzymuj słowa” uzależnia zalecenie od przyjętego celu.",
+   "Analizujemy osobistą zasadę łączącą okoliczności, działanie i cel, na przykład składanie fałszywych obietnic dla uzyskania pożyczki.",
+   "Jeżeli wszyscy mogliby bez zamiaru zwrotu obiecywać spłatę dla uzyskania pieniędzy, podważyliby praktykę, którą chcą wykorzystać.",
+   "Oszukany pożyczkodawca nie może świadomie współdecydować o rzeczywistym celu transakcji. Zostaje użyty wyłącznie jako środek.",
+   "Pytamy, jakie zasady mogłyby wspólnie ustanawiać osoby traktujące siebie wzajemnie jako współprawodawców."
+  ]
+ ],
+ "501": 500,
+ "502": 500,
+ "503": 500,
+ "504": 500,
+ "505": 500,
+ "506": 500,
+ "507": [
+  507,
+  "Jak oceniać czyn wymagający niezwykłego poświęcenia?",
+  [
+   "Jeśli działanie jest godne podziwu, a zaniechanie nie zasługuje na naganę, można je uznać za wykraczające poza obowiązek.",
+   "Zakaz bez wyjątków nie ustępuje nawet wobec bardzo dobrych przewidywanych skutków jego naruszenia.",
+   "Odróżnienie ubocznego skutku przewidzianego od szkody zamierzonej jako środek jest jednym z warunków oceny. Sama intencja nie rozstrzyga całości.",
+   "Żądanie porzucenia wszystkich własnych zobowiązań na rzecz maksymalnej korzyści może naruszać to, co nadaje życiu sprawcy moralną spójność."
+  ]
+ ],
+ "508": 507,
+ "509": 507,
+ "510": 507,
+ "511": [
+  511,
+  "Czy rodzic może najpierw pomóc własnemu dziecku?",
+  [
+   "Równe uwzględnianie porównywalnych interesów wymaga wyjaśnienia, dlaczego relacja z potrzebującym miałaby zmienić ocenę.",
+   "Szczególne zobowiązania rodzicielskie mogą uzasadniać pierwszeństwo dziecka w sytuacjach, w których obcy nie ma takiego obowiązku.",
+   "Pytamy, czy zasada przyznająca pierwszeństwo bliskim mogłaby zostać rozsądnie odrzucona przez osoby ponoszące jej koszty.",
+   "Znaczenie mają realna zależność dziecka, jego konkretna potrzeba i ciągłość relacji opieki."
+  ]
+ ],
+ "512": 511,
+ "513": 511,
+ "514": 511,
+ "515": [
+  515,
+  "Czy ta sama okoliczność zawsze przemawia za tym samym czynem?",
+  [
+   "Znaczenie milczenia zmienia się zależnie od tego, czy rozmówca potrzebuje poufności, czy ostrzeżenia.",
+   "Partykularysta dopuszcza, że cecha będąca racją za działaniem w jednej sytuacji w innej przemawia przeciw niemu.",
+   "Ogólna zasada może porządkować różne przypadki, ale wymaga ustalenia, które podobieństwa są moralnie istotne.",
+   "Moja obietnica daje właśnie mnie szczególny powód do przyjścia, choć inni również mogliby pomóc.",
+   "Poważne cierpienie może dawać każdemu, kto potrafi je zmniejszyć, rację do działania niezależnie od osobistych więzi.",
+   "Jeżeli dotrzymanie obietnicy uniemożliwia ratunek, trzeba ustalić, czy jeden obowiązek przeważa i co pozostaje z drugiego."
+  ]
+ ],
+ "516": 515,
+ "517": 515,
+ "518": 515,
+ "519": 515,
+ "520": 515,
+ "521": [
+  521,
+  "Co robimy, mówiąc „Okrucieństwo jest złe”?",
+  [
+   "Realista utrzymuje, że istnieją prawdziwe sądy moralne, których prawdziwości nie ustanawia sama aprobata wypowiadającej je osoby.",
+   "Odrzucenie realistycznego obrazu moralności pozostawia wiele możliwości, od analizy postaw po krytykę założenia o istnieniu szczególnych faktów.",
+   "Wypowiedź może wyrażać przekonanie podlegające ocenie w kategoriach prawdy i fałszu.",
+   "W centrum analizy można postawić postawę praktyczną, którą wypowiedź wyraża lub do której skłania.",
+   "Emotywista wskazuje na wyrażanie dezaprobaty i możliwość wywoływania podobnej reakcji u rozmówcy.",
+   "Preskryptywista bada, do jakich zaleceń działania mówiący zobowiązuje się również w podobnych przypadkach.",
+   "Teoretyk błędu może uznać, że zwykłe sądy moralne roszczą sobie prawo do opisywania obiektywnych wartości, których w rzeczywistości brak."
+  ]
+ ],
+ "522": 521,
+ "523": 521,
+ "524": 521,
+ "525": 521,
+ "526": 521,
+ "527": 521,
+ "528": [
+  528,
+  "Od czego miałaby zależeć prawdziwość oceny moralnej?",
+  [
+   "Konstruktywista pyta, jakie normy uzyskałyby uzasadnienie w odpowiednio określonej procedurze praktycznego rozumowania.",
+   "Naturalista może identyfikować własność moralną z pewnym rodzajem własności dostępnej badaniu świata naturalnego.",
+   "Nonnaturalista może przyjąć realność dobra, podważając możliwość sprowadzenia go do własności biologicznych lub psychologicznych.",
+   "Ocenę można odnosić do standardów określonej wspólnoty. Sam fakt różnicy obyczajów nie dowodzi jeszcze relatywizmu.",
+   "Ujęcie subiektywistyczne wiąże ocenę z postawą podmiotu. Powstaje pytanie, jak wyjaśnić rzeczywisty spór między dwiema osobami."
+  ]
+ ],
+ "529": 528,
+ "530": 528,
+ "531": 528,
+ "532": 528,
+ "533": [
+  533,
+  "Ktoś uznaje, że powinien pomóc, a mimo to odchodzi. Jak to wyjaśnić?",
+  [
+   "Internalista może przyjąć, że ocena wywołała pewną motywację, lecz przeważył strach. Brak czynu nie dowodzi braku wszelkiej motywacji.",
+   "Eksternalista dopuszcza szczery sąd moralny bez odpowiedniego impulsu, jeśli zabraknie dodatkowej postawy lub pragnienia.",
+   "Cudze niebezpieczeństwo przemawia za udzieleniem pomocy, nawet gdy przechodzień nie zwrócił na nie uwagi.",
+   "Przekonanie, że ktoś już wezwał pomoc, może wyjaśniać odejście, nawet jeśli okazało się fałszywe.",
+   "Przejście od „potrafię pomóc” do „powinienem pomóc” wymaga wskazania podstawy obowiązywania wymagania.",
+   "Spór o istnienie faktów normatywnych dotyczy między innymi tego, co miałoby czynić prawdziwym zdanie o powinności pomocy."
+  ]
+ ],
+ "534": 533,
+ "535": 533,
+ "536": 533,
+ "537": 533,
+ "538": 533,
+ "539": [
+  539,
+  "Czy można kogoś skrzywdzić, choć nigdy się o tym nie dowie?",
+  [
+   "Odpowiedź zależy między innymi od tego, czy dobre życie obejmuje także rzeczywiste relacje i osiągnięcia poza samopoczuciem.",
+   "Przestrzeganie poufności może leżeć w czyimś interesie, chociaż osoba nie sprawdza regularnie, co dzieje się z informacjami.",
+   "Porównanie losu osoby z tym, co stałoby się bez naruszenia zaufania, pozwala wskazać utracone możliwości.",
+   "Brak bólu usuwa jeden rodzaj negatywnego doświadczenia. Pozostaje pytanie o inne możliwe wymiary uszczerbku."
+  ]
+ ],
+ "540": 539,
+ "541": 539,
+ "542": 539,
+ "543": [
+  543,
+  "Jak uszanować wybór osoby, która odrzuca proponowaną pomoc?",
+  [
+   "Dobrowolne przyzwolenie wymaga zrozumienia tego, na co osoba się godzi. Podpis może nie ujawniać nacisku.",
+   "Zastąpienie cudzego wyboru własnym osądem dla dobra tej osoby wymaga uzasadnienia ingerencji w jej samostanowienie.",
+   "Analiza etyczna może ujawnić napięcie między ochroną dobra, unikaniem szkody i poważnym traktowaniem odmowy."
+  ]
+ ],
+ "544": 543,
+ "545": 543,
+ "546": [
+  546,
+  "Co tracimy, gdy zanika mokradło?",
+  [
+   "Pytanie moralne dotyczy tego, wobec kogo lub czego mamy obowiązki ochrony i jak rozłożyć jej koszty.",
+   "Argument może odwoływać się do bezpieczeństwa ludzi, jakości wody i potrzeb przyszłych mieszkańców.",
+   "Wartość ochrony można wiązać z własnym dobrem poszczególnych organizmów, także roślin.",
+   "Ocenie podlega również trwałość całej wspólnoty ekologicznej. Jej interes może kolidować z dobrem pojedynczych zwierząt.",
+   "Zarzut pojawia się, gdy podobne cierpienie uznajemy za mniej ważne wyłącznie dlatego, że cierpi przedstawiciel innego gatunku.",
+   "Przyznanie istocie bezpośredniej doniosłości moralnej oznacza, że jej dobro liczy się również niezależnie od pożytku dla innych."
+  ]
+ ],
+ "547": 546,
+ "548": 546,
+ "549": 546,
+ "550": 546,
+ "551": 546,
+ "552": [
+  552,
+  "Co dziś zawdzięczamy ludziom, którzy będą żyli za sto lat?",
+  [
+   "Oszczędzenie kosztów obecnemu pokoleniu może oznaczać nieodwracalne ograniczenie możliwości przyszłych osób.",
+   "Zagrożenie dla trwałego przetrwania lub potencjału ludzkości wymaga innej skali oceny niż przejściowa, choć bardzo ciężka katastrofa.",
+   "Projektant może mieć powody, by przewidywać sposoby użycia urządzenia także po jego sprzedaży i zakończeniu nadzoru."
+  ]
+ ],
+ "553": 552,
+ "554": 552,
+ "555": [
+  555,
+  "Kto powinien odpowiadać za błędne odrzucenie wniosku przez system AI?",
+  [
+   "Oprócz trafności modelu trzeba ocenić zasadność celu, wybór danych i możliwość naprawienia szkody.",
+   "Wskazanie danych decydujących o wyniku pozwala osobie wychwycić błędny wpis. Sama punktacja nie daje takiej możliwości.",
+   "Dwa systemy o tej samej trafności mogą odmiennie rozkładać błędne odmowy między grupy. Wybór miary wymaga uzasadnienia.",
+   "Pracownik potrzebuje czasu, informacji i rzeczywistej możliwości zmiany wyniku. Sama obecność przycisku zatwierdzania niewiele mówi o jakości kontroli.",
+   "Próbne wdrożenie z udziałem zainteresowanych osób może ujawnić koszty, których konstruktorzy nie przewidzieli podczas projektowania."
+  ]
+ ],
+ "556": 555,
+ "557": 555,
+ "558": 555,
+ "559": 555,
+ "560": [
+  560,
+  "Jak postąpić, gdy dla dwóch potrzebujących wystarczy jedna porcja dobra?",
+  [
+   "Gdy obie racje wydają się wiążące, trzeba rozważyć, czy konflikt ma rozwiązanie i czy po wyborze pozostanie niezrealizowana powinność.",
+   "Bezstronna procedura wymaga uzasadnienia, dlaczego akurat potrzeba, kolejność zgłoszeń lub los mają rozstrzygać.",
+   "Ocenie podlega zasada podziału dostępnych korzyści i obciążeń między różne osoby.",
+   "Jeżeli wcześniejszy błąd pozbawił jedną osobę należnego udziału, może pojawić się odrębne roszczenie o naprawienie uszczerbku.",
+   "Równe szanse w losowaniu i równe zaspokojenie potrzeb to różne cele. Jeden podział nie musi realizować obu."
+  ]
+ ],
+ "561": 560,
+ "562": 560,
+ "563": 560,
+ "564": 560,
+ "565": [
+  565,
+  "Czy pracownik jest wolny, jeśli przełożony może dowolnie zmienić jego grafik, ale tego nie robi?",
+  [
+   "Brak rzeczywistej ingerencji pozostawia pracownikowi przestrzeń działania. Spór dotyczy też znaczenia samej groźby.",
+   "Pytamy, w jakim stopniu pracownik potrafi sam kierować swoim czasem i realizować przyjęte cele.",
+   "Zależność od niekontrolowanego uznania przełożonego może ograniczać wolność nawet przy jego życzliwości."
+  ]
+ ],
+ "566": 565,
+ "567": 565,
+ "568": [
+  568,
+  "Dlaczego ludzie słuchają poleceń władz?",
+  [
+   "Możliwość wyegzekwowania decyzji może opierać się na zasobach i groźbie sankcji, nawet gdy obywatele odrzucają jej uzasadnienie.",
+   "Roszczenie do wydawania wiążących dyrektyw rodzi pytanie, czy sam fakt wydania polecenia daje poddanemu rację do działania.",
+   "Faktyczna akceptacja władzy i uzasadnienie jej prawa do rządzenia mogą się rozchodzić."
+  ]
+ ],
+ "569": 568,
+ "570": 568,
+ "571": [
+  571,
+  "Jak uzasadnić wspólne instytucje mimo konfliktu interesów?",
+  [
+   "Trwałość urzędów, terytorium i reguł sprawowania władzy pozwala odróżnić państwo od chwilowej grupy rządzących.",
+   "Pytamy, komu przysługuje ostateczna kompetencja w danym porządku i jak rozumieć jego niezależność wobec innych.",
+   "Model hipotetycznej zgody bada, na jakie warunki współpracy ludzie mieliby racje przystać. Nie wymaga odkrycia podpisanego dokumentu.",
+   "Wyobrażenie życia bez wspólnej władzy pozwala zbadać, jakie problemy ma rozwiązywać jej ustanowienie.",
+   "Instytucje zaufania i współpracy mogą służyć członkom wspólnoty w sposób niedający się wyrazić prostą sumą prywatnych korzyści."
+  ]
+ ],
+ "572": 571,
+ "573": 571,
+ "574": 571,
+ "575": 571,
+ "576": [
+  576,
+  "Kiedy reguła podziału dochodów może uchodzić za sprawiedliwą?",
+  [
+   "Głosowanie rozstrzyga, która propozycja uzyskała poparcie. Osobną sprawą jest ochrona pozycji przegłosowanej mniejszości.",
+   "Uczestnicy mogą zrewidować pierwotne preferencje po wysłuchaniu racji innych osób i poznaniu skutków propozycji.",
+   "Przy uzasadnianiu podstawowych decyzji szukamy racji dostępnych obywatelom mimo różnic między ich całościowymi światopoglądami.",
+   "Nieznajomość przyszłego miejsca w społeczeństwie utrudnia projektowanie reguły wyłącznie pod własną przewagę.",
+   "U Rawlsa ocenę nierówności wiąże się z największą korzyścią najmniej uprzywilejowanych, przy zachowaniu pierwszeństwa podstawowych wolności i uczciwej równości szans."
+  ]
+ ],
+ "577": 576,
+ "578": 576,
+ "579": 576,
+ "580": 576,
+ "581": [
+  581,
+  "Co znaczy, że ktoś „ma prawo” wejść do sali?",
+  [
+   "Swoboda wejścia i roszczenie, by ktoś otworzył drzwi, nakładają na pozostałe osoby różne wymagania.",
+   "Trzeba uzasadnić, dlaczego dana ochrona przysługuje każdemu człowiekowi niezależnie od członkostwa w organizacji.",
+   "W analizie pozycji jednostki warto ustalić, czego może żądać, od kogo i na jakiej podstawie."
+  ]
+ ],
+ "582": 581,
+ "583": 581,
+ "584": [
+  584,
+  "Jak w teorii prawa rozpoznać obowiązującą normę?",
+  [
+   "Ustalenie przynależności do systemu odróżniamy od tego, czy adresaci faktycznie jej przestrzegają i czy zasługuje na aprobatę.",
+   "Pozytywista szuka ostatecznych podstaw identyfikacji prawa w faktach społecznych. Nie wynika stąd obowiązek moralnego poparcia każdego przepisu.",
+   "Tradycje prawnonaturalne badają związek prawa z rozumem praktycznym i dobrem. Różnie oceniają skutki rażącej niesprawiedliwości.",
+   "U Harta praktyka urzędników przyjmujących wspólne kryteria pozwala ustalić, które źródła mają znaczenie dla identyfikacji prawa."
+  ]
+ ],
+ "585": 584,
+ "586": 584,
+ "587": 584,
+ "588": [
+  588,
+  "Jak ustalić, czy fikcyjny zakaz wjazdu obejmuje elektryczną hulajnogę?",
+  [
+   "Zakaz kieruje zachowaniem osób wchodzących do parku. Adresat musi ustalić, czego wymaga się od niego.",
+   "Inna reguła może wskazać, kto ma kompetencję do zmiany zakazu albo wiążącego rozstrzygnięcia sporu.",
+   "Nowy środek transportu ujawnia graniczny zakres znanego wyrazu „pojazd”, choć samochód jest przypadkiem łatwym.",
+   "Ochrona bezpieczeństwa może przemawiać za określonym odczytaniem zakazu. Trzeba jeszcze rozważyć konkurujące względy.",
+   "Interpretacja powinna uzasadniać wcześniejsze rozstrzygnięcia za pomocą spójnego zestawu zasad również w nowym przypadku.",
+   "Zestawienie brzmienia, celu i miejsca regulacji w systemie pozwala rekonstruować jej treść.",
+   "Wniosek trzeba powiązać z przesłankami dotyczącymi zarówno znaczenia reguły, jak i właściwości hulajnogi.",
+   "Po ustaleniu treści reguły i faktów pozostaje rozstrzygnąć konkretny przypadek i uzasadnić jego konsekwencje."
+  ]
+ ],
+ "589": 588,
+ "590": 588,
+ "591": 588,
+ "592": 588,
+ "593": 588,
+ "594": 588,
+ "595": 588,
+ "596": [
+  596,
+  "Jak badać decyzję sądu wobec osoby publicznie naruszającej regułę w ramach protestu?",
+  [
+   "Podejście formalistyczne podkreśla możliwość wyprowadzania decyzji z określonych źródeł i przesłanek przy ograniczonym zakresie uznania.",
+   "Realistę może interesować, czy przebieg rzeczywistych rozstrzygnięć tłumaczą także praktyki instytucjonalne i społeczne uwarunkowania sędziów.",
+   "Publiczne naruszenie reguły w celu jej zmiany może być motywowane szacunkiem dla głębszych zasad wspólnego porządku.",
+   "Odpłata za wcześniejszy czyn i odstraszanie od przyszłych działań to różne uzasadnienia dolegliwości.",
+   "Nawet organ przekonany o słuszności celu podlega wymaganiom przewidywalności, jawności reguł i ograniczenia arbitralności."
+  ]
+ ],
+ "597": 596,
+ "598": 596,
+ "599": 596,
+ "600": 596,
+ "601": [
+  601,
+  "Jak oceniać hipotezę, że wszystkie kruki są czarne?",
+  [
+   "Ocena odbywa się w praktyce obejmującej wspólne kryteria obserwacji, krytykę i możliwość korekty błędów.",
+   "Przed badaniem warto ustalić sposób rozpoznawania gatunku i granice kategorii koloru.",
+   "Pytanie, co różni teorię naukową od innych typów twierdzeń, jest odrębne od pytania o jej aktualną prawdziwość.",
+   "Wskazanie możliwej obserwacji nieczarnego kruka określa, co mogłoby obalić uogólnienie.",
+   "Skończenie wiele obserwacji czarnych kruków nie ustanawia automatycznie prawdy nieograniczonego twierdzenia ogólnego.",
+   "Dodatni wynik może zwiększać wiarygodność hipotezy. Siła wsparcia zależy od sposobu doboru obserwacji.",
+   "W ujęciu Poppera przetrwanie surowych prób świadczy o dotychczasowym powodzeniu teorii, bez przypisywania jej w ten sposób prawdopodobieństwa prawdy."
+  ]
+ ],
+ "602": 601,
+ "603": 601,
+ "604": 601,
+ "605": 601,
+ "606": 601,
+ "607": 601,
+ "608": [
+  608,
+  "Dlaczego jedna anomalia rzadko kończy historię teorii?",
+  [
+   "Wspólnota dzieli także wzorcowe rozwiązania problemów, sposoby pomiaru i kryteria dobrego wyjaśnienia.",
+   "Początkowo niezgodność może być traktowana jako łamigłówka do rozwiązania za pomocą akceptowanych narzędzi.",
+   "Głębsza przemiana obejmuje zmianę pytań i kryteriów rozwiązań, gdy dotychczasowa praktyka traci zdolność radzenia sobie z trudnościami.",
+   "Jeżeli zmieniają się znaczenia kluczowych terminów, proste zestawienie zdań bywa zawodne. Nadal można badać relacje obu ujęć."
+  ]
+ ],
+ "609": 608,
+ "610": 608,
+ "611": 608,
+ "612": [
+  612,
+  "Czy modyfikacja teorii po nieudanej prognozie jest uczciwa?",
+  [
+   "Lakatos proponuje oceniać kolejne wersje powiązanych teorii w dłuższym rozwoju badań.",
+   "Niektóre podstawowe założenia pozostawia się czasowo poza zasięgiem rewizji, aby rozwijać konsekwencje programu.",
+   "Założenia o przyrządach, warunkach początkowych i dodatkowych czynnikach można zmieniać w odpowiedzi na trudności.",
+   "Szczególne znaczenie ma przewidywanie nowych faktów, z których przynajmniej część uzyskuje następnie potwierdzenie."
+  ]
+ ],
+ "613": 612,
+ "614": 612,
+ "615": 612,
+ "616": [
+  616,
+  "Co przyjmujemy, gdy teoria skutecznie przewiduje zjawiska?",
+  [
+   "Feyerabend kwestionował możliwość podporządkowania historii udanych odkryć jednej bezwyjątkowej regule postępowania.",
+   "Realista może uznać sukces teorii za rację na rzecz przybliżonej prawdziwości także jej twierdzeń o obiektach nieobserwowalnych.",
+   "Instrumentalista koncentruje się na skuteczności narzędzia przewidywania, pozostawiając otwartą naturę postulowanych bytów.",
+   "U van Fraassena akceptacja teorii wymaga wiary w jej adekwatność empiryczną. Można zawiesić sąd o części nieobserwowalnej.",
+   "Zachowanie relacji matematycznych mimo zmiany interpretacji obiektów może przemawiać za szczególnym zaufaniem do struktury."
+  ]
+ ],
+ "617": 616,
+ "618": 616,
+ "619": 616,
+ "620": 616,
+ "621": [
+  621,
+  "Dlaczego ten sam pomiar może wspierać różne wyjaśnienia?",
+  [
+   "Dwie teorie mogą przewidywać identyczne wyniki dostępnych prób. Potrzebny jest pomiar, dla którego prognozy się rozchodzą.",
+   "Interpretacja obrazu z mikroskopu wymaga wcześniejszej wiedzy o aparaturze i badanym zjawisku.",
+   "Nieudana próba dotyczy łącznie teorii i założeń pomocniczych. Wynik nie wskazuje samodzielnie, który składnik poprawić."
+  ]
+ ],
+ "622": 621,
+ "623": 621,
+ "624": [
+  624,
+  "Jakie odpowiedzi można dać na pytanie, dlaczego termostat wyłączył ogrzewanie?",
+  [
+   "Z ogólnej reguły działania i temperatury przekraczającej próg można wyprowadzić opis wyłączenia, jeśli spełniono stosowne warunki.",
+   "Opisujemy czujnik, sterownik i przekaźnik, pokazując, jak ich współdziałanie prowadzi do przerwania obwodu.",
+   "Sprawdzamy, czy obniżenie temperatury przy pozostałych warunkach bez zmian zapobiegłoby wyłączeniu.",
+   "Wskazujemy rolę wyłączenia w utrzymywaniu zadanej temperatury i wyjaśniamy, dlaczego zaprojektowano taki układ."
+  ]
+ ],
+ "625": 624,
+ "626": 624,
+ "627": 624,
+ "628": [
+  628,
+  "Co zyskujemy, upraszczając opis zjawiska?",
+  [
+   "Wyprowadzenie właściwości gazu z zachowania cząsteczek wymaga wskazania powiązań między wielkościami obu opisów.",
+   "Regularność na poziomie całości może zachowywać wartość wyjaśniającą mimo bardzo różnych realizacji mikroskopowych.",
+   "Model gazu pozwala obliczać zależności i sprawdzać, kiedy prognozy odbiegają od pomiarów.",
+   "Założenie, że cząsteczki są punktami, świadomie zniekształca pewną cechę dla uproszczenia rachunku.",
+   "Pomijając kolor pojemnika, można pominąć nieistotny szczegół bez przypisywania mu fikcyjnej wartości."
+  ]
+ ],
+ "629": 628,
+ "630": 628,
+ "631": 628,
+ "632": 628,
+ "633": [
+  633,
+  "Co robi drugi zespół, gdy sprawdza opublikowany wynik?",
+  [
+   "Kontrolowana zmiana jednego czynnika pozwala zbadać jego wpływ przy ograniczeniu konkurencyjnych przyczyn.",
+   "W przyjętej tu terminologii chodzi o ponowne badanie na nowych danych i uzyskanie zgodnego wyniku.",
+   "Ponowne wykonanie analizy na tych samych danych sprawdza, czy da się uzyskać raportowane liczby. Nazwy obu procedur bywają w literaturze zamieniane.",
+   "Wybór problemu i dopuszczalnej skali pomyłki może zależeć od znaczenia skutków dla badanych osób.",
+   "Próg wystarczających dowodów może zależeć od różnicy między kosztami fałszywego alarmu i przeoczenia zjawiska.",
+   "Jawny protokół i niezależna krytyka pozwalają wykrywać wpływ indywidualnych preferencji na wynik."
+  ]
+ ],
+ "634": 633,
+ "635": 633,
+ "636": 633,
+ "637": 633,
+ "638": 633,
+ "639": [
+  639,
+  "Czy psychologię można całkowicie zastąpić neurobiologią?",
+  [
+   "Projekt jedności może polegać na szukaniu wspólnych mechanizmów i łączeniu teorii, nawet bez eliminacji ich słowników.",
+   "To samo zachowanie może mieć różne realizacje biologiczne. Pojęcia celu i przekonania nadal mogą umożliwiać trafne uogólnienia."
+  ]
+ ],
+ "640": 639,
+ "641": [
+  641,
+  "Co widzimy w fotografii górskiej burzy?",
+  [
+   "Może nas zachwycić harmonia linii, rytm szczytów i równowaga światła, choć samo zdarzenie było groźne.",
+   "W bezpiecznej odległości potęga zjawiska może budzić zarazem zachwyt i poczucie niewystarczalności naszej wyobraźni.",
+   "Pytanie o przynależność do sztuki wykracza poza to, czy zdjęcie się podoba. Znaczenie mogą mieć zamiar, praktyka i kontekst prezentacji.",
+   "Plik, wydruk i kolejne odbitki zmuszają do określenia, co w tym przypadku uznajemy za jedno dzieło.",
+   "Widz może stopniowo dostrzegać organizację obrazu, kiedy przestaje oglądać fotografię jedynie jako zapis pogody."
+  ]
+ ],
+ "642": 641,
+ "643": 641,
+ "644": 641,
+ "645": 641,
+ "646": [
+  646,
+  "Dlaczego próbuję przekonać kogoś, że krajobraz jest piękny?",
+  [
+   "U Kanta ocena wyrasta z osobistego upodobania, a zarazem zawiera roszczenie do zgody innych bez dowodu z definicji piękna.",
+   "Zachwyt widokiem można odróżnić od chęci posiadania działki, z której ten widok się rozpościera.",
+   "Ułożenie skał może sprawiać wrażenie doskonale dopasowanego do oglądu, choć nie znamy żadnego celu ich powstania.",
+   "Przy twórczości artystycznej Kant pyta dodatkowo, jak powstaje wzorcowa forma, której nie wyprowadza się z gotowej instrukcji."
+  ]
+ ],
+ "647": 646,
+ "648": 646,
+ "649": 646,
+ "650": [
+  650,
+  "Jak tragedia działa na widza?",
+  [
+   "Przedstawienie działania pozwala rozpoznać ogólniejszą prawidłowość ludzkich wyborów w losach konkretnej postaci.",
+   "Arystoteles wiąże tragedię z litością i trwogą. Znaczenie ich oczyszczenia pozostaje problemem interpretacyjnym.",
+   "Rozpacz może być wyrażona rytmem głosu i gestem, choć grający aktor nie musi sam jej przeżywać.",
+   "Przesunięcie rozpoznania winy na koniec zmienia napięcie nawet przy zachowaniu tego samego ciągu wydarzeń w świecie przedstawionym.",
+   "Pytanie o konflikt lojalności i obowiązku dotyczy tego, co tragedia przedstawia i pozwala przemyśleć."
+  ]
+ ],
+ "651": 650,
+ "652": 650,
+ "653": 650,
+ "654": 650,
+ "655": [
+  655,
+  "Dlaczego zwykły przedmiot w galerii może stać się przedmiotem sporu?",
+  [
+   "Jeżeli wartość leży wyłącznie w relacjach kształtów i barw, odróżnienie dwóch zmysłowo identycznych egzemplarzy staje się trudne.",
+   "Esteta może przypisać doświadczeniu piękna szczególną wartość życiową, niezależną od praktycznego pożytku eksponatu.",
+   "Obrona autonomii oznacza tu przyznanie sztuce własnych kryteriów oceny również wtedy, gdy przedmiot pełnił wcześniej funkcję użytkową.",
+   "Teoria instytucjonalna kieruje uwagę na rolę uczestników świata sztuki, którzy przedstawiają rzecz jako kandydatkę do odbioru artystycznego.",
+   "Podejście historyczne pyta o związek zamiaru twórcy z wcześniejszymi sposobami obcowania z dziełami.",
+   "Kontekst teorii i praktyk artystycznych może pozwolić widzowi rozpoznać w wystawieniu rzeczy komentarz do tradycji muzeum."
+  ]
+ ],
+ "656": 655,
+ "657": 655,
+ "658": 655,
+ "659": 655,
+ "660": 655,
+ "661": [
+  661,
+  "Czy wolno odczytać powieść inaczej, niż zamierzał autor?",
+  [
+   "Intencjonalista przypisuje zamiarom autora rolę w ustalaniu poprawnego znaczenia, ale musi wskazać wiarygodne świadectwa tych zamiarów.",
+   "Antyintencjonalista może odwołać się do publicznego języka utworu i jego organizacji, nawet jeśli prywatne plany autora pozostają nieznane.",
+   "Wyznanie autora o zamierzonym efekcie nie rozstrzyga jeszcze, czy efekt osiągnięto i czy utwór jest udany.",
+   "Zdanie prawdziwe w świecie powieści może być fałszywe jako opis historii rzeczywistej. Czytelnik rozpoznaje odmienny tryb wypowiedzi.",
+   "Czytelnik może rozważyć los bohatera, którego istnienia nigdy nie uznał za rzeczywiste.",
+   "W teorii udawania tekst może wyznaczać, co odbiorca ma sobie wyobrażać w ramach wspólnej gry."
+  ]
+ ],
+ "662": 661,
+ "663": 661,
+ "664": 661,
+ "665": 661,
+ "666": 661,
+ "667": [
+  667,
+  "Co zmienia cyfrowa kopia obrazu?",
+  [
+   "Możemy rozpoznać przedstawione drzewo, choć ekran nie ma kształtu drzewa. Wyjaśnienia wymaga sposób widzenia czegoś w obrazie.",
+   "Trzeba rozróżnić fizyczną powierzchnię, układ widocznych barw i to, co oglądający dzięki nim rozpoznaje.",
+   "Benjamin zwraca uwagę na niepowtarzalne osadzenie dzieła w konkretnym miejscu, czasie i tradycji. Kopia może zmienić ten sposób doświadczenia.",
+   "Możliwość wielokrotnego powielania zmienia warunki dostępu. Detal niedostępny w muzeum można oglądać na ekranie w dużym powiększeniu."
+  ]
+ ],
+ "668": 667,
+ "669": 667,
+ "670": 667,
+ "671": [
+  671,
+  "Czy popularna piosenka musi być artystycznie zachowawcza?",
+  [
+   "Skala odbioru informuje o zasięgu zjawiska. Sama w sobie nie wyznacza sposobu komponowania ani jakości utworu.",
+   "W krytyce Adorna i Horkheimera istotny jest mechanizm standaryzacji produkcji kulturalnej oraz tworzenia pozorów odmienności.",
+   "Zarzut kiczu może dotyczyć gotowego wzoru wzruszenia, który zwalnia odbiorcę z samodzielnej interpretacji.",
+   "Eksperyment może podważać przyzwyczajenia odbiorców, choć po latach zostanie przyswojony przez kulturę popularną.",
+   "Celowo chropowate brzmienie może pełnić ważną funkcję ekspresyjną. Nieprzyjemność odbioru nie przesądza o porażce artystycznej."
+  ]
+ ],
+ "672": 671,
+ "673": 671,
+ "674": 671,
+ "675": 671,
+ "676": [
+  676,
+  "Jak ocenić dwa niemal identycznie brzmiące wykonania?",
+  [
+   "Obie interpretacje mogą oferować równie wartościowe doświadczenie napięcia, barwy i rytmu.",
+   "Pierwsza interpretacja mogła otworzyć nowy sposób wykonywania dzieła, podczas gdy druga powtarzała już uznane odkrycie.",
+   "Jeśli utwór wymaga od widza przyjęcia moralnie odpychającej perspektywy, pojawia się pytanie, czy osłabia to jego artystyczne powodzenie.",
+   "Dwa koncerty są odrębnymi zdarzeniami. Wyjaśnienia wymaga to, dzięki czemu uznajemy je za wykonania tego samego utworu.",
+   "W utworze zależnym od reakcji publiczności odbiorcy mogą współdecydować o rzeczywistym przebiegu wykonania."
+  ]
+ ],
+ "677": 676,
+ "678": 676,
+ "679": 676,
+ "680": 676,
+ "681": [
+  681,
+  "Czego szukają starożytni, pytając o porządek świata?",
+  [
+   "Początek może oznaczać trwałą zasadę, z której rozumiemy wielość zjawisk, nawet bez wskazania pierwszej chwili czasu.",
+   "U różnych autorów termin wiąże się z mową, rozumowaniem lub porządkiem dostępnym rozumowi. Przekład zależy od fragmentu.",
+   "Pytając o naturę rzeczy, można badać właściwy jej sposób powstawania, wzrostu i zmiany.",
+   "Zestawienie obyczaju z naturą pozwala pytać, które reguły zawdzięczają moc ludzkim ustanowieniom."
+  ]
+ ],
+ "682": 681,
+ "683": 681,
+ "684": 681,
+ "685": [
+  685,
+  "Jak różni się trafienie w prawdę od wiedzy?",
+  [
+   "Greckie określenie prawdy można badać zarówno w kontekście prawdziwej wypowiedzi, jak i późniejszych interpretacji odsłaniania się rzeczy.",
+   "W wymagającym ujęciu poznania znaczenie ma uchwycenie racji pozwalających wyjaśnić, dlaczego rzecz ma się właśnie tak.",
+   "Mniemanie może być trafne. Samo powodzenie sądu nie zapewnia jednak jego trwałego uzasadnienia."
+  ]
+ ],
+ "686": 685,
+ "687": 685,
+ "688": [
+  688,
+  "Jak rozpoznajemy równość, skoro żadne dwa patyki nie są idealnie równe?",
+  [
+   "W platońskim rozumowaniu doskonała równość dostarcza miary, względem której dostrzegamy niedoskonałość widzialnych przykładów.",
+   "Uczestnictwo ma wyjaśnić, dzięki czemu wiele przedmiotów nosi to samo określenie. Sama nazwa relacji pozostawia pytanie o jej naturę.",
+   "W „Fedonie” postrzeżenie podobnych rzeczy daje okazję do przypomnienia sobie równości samej. Teza ta ma konsekwencje dla rozumienia duszy."
+  ]
+ ],
+ "689": 688,
+ "690": 688,
+ "691": [
+  691,
+  "Która zdolność pozwala uchwycić ogólną zasadę?",
+  [
+   "W jednym z klasycznych znaczeń intelekt pozwala uchwycić to, co ogólne lub podstawowe dla rozumowania. Zakres terminu zmienia się między autorami.",
+   "Greckie pojęcie duszy może obejmować zasadę życia, odżywiania i ruchu. Przekład ograniczony do świadomego myślenia bywa za wąski."
+  ]
+ ],
+ "692": 691,
+ "693": [
+  693,
+  "Jak filozoficzne szkoły starożytności rozumiały spokój i osąd?",
+  [
+   "Epikurejczycy i sceptycy mogli cenić niewzruszoność, choć inaczej rozumieli drogę do wyciszenia niepokoju.",
+   "Stoicka wolność od namiętności opartych na wadliwych ocenach pozostawia miejsce na rozumną radość i życzliwość.",
+   "Sceptyk może zawiesić rozstrzygnięcie, gdy przeciwstawne racje wydają się równoważne. Samo zawieszenie nie jest zaprzeczeniem tezy.",
+   "Stoicki ideał uchwycenia poznawczego zakłada szczególną wiarygodność przedstawienia. Sceptycy kwestionowali możliwość odróżnienia go od łudząco podobnego błędu."
+  ]
+ ],
+ "694": 693,
+ "695": 693,
+ "696": 693,
+ "697": [
+  697,
+  "Jak pogodzić troskę o siebie z troską o innych w filozofii stoickiej?",
+  [
+   "Rozpoznawanie tego, co własne i bliskie, zaczyna się od stosunku organizmu do samego siebie. Rozwój rozumnego człowieka pozwala objąć troską również innych ludzi. Opiekun reagujący na cudzą krzywdę może rozpoznawać potrzebę drugiej osoby jako powód własnego działania. Trudne pytanie dotyczy przejścia od naturalnego przywiązania do bezstronnego uwzględnienia ludzi spoza najbliższego kręgu."
+  ]
+ ],
+ "698": [
+  698,
+  "Czy odchylenie atomu wystarcza do wyjaśnienia wolności?",
+  [
+   "Minimalne odchylenie atomu ma otwierać możliwość odstępstwa od koniecznego biegu zdarzeń. Sam przypadek nie wyjaśnia jednak odpowiedzialnego wyboru. Wyobraź sobie, że ręka porusza się wskutek losowego zakłócenia. Zniknęła przewidywalność, ale czy wzrosła kontrola działającej osoby? Ten eksperyment oddziela problem konieczności przyrodniczej od problemu sprawstwa."
+  ]
+ ],
+ "699": [
+  699,
+  "Jak Plotyn wyjaśnia pochodzenie wielości z jedności?",
+  [
+   "Obraz promieniowania pozwala pomyśleć zależność skutku od źródła, które nie zużywa się przez udzielanie istnienia. Pierwszeństwo jest tu ontologiczne.",
+   "Jedno ma poprzedzać nawet rozróżnienie myślącego i przedmiotu myśli. Przypisywanie mu zwykłych cech groziłoby ponownym wprowadzeniem złożoności."
+  ]
+ ],
+ "700": 699,
+ "701": [
+  701,
+  "Jak opisać konkretne istniejące drzewo w języku metafizyki średniowiecznej?",
+  [
+   "Byt zależny może mieć daną doskonałość w ograniczony sposób dzięki uczestnictwu w jej źródle.",
+   "W Tomaszowej analizie można zapytać o akt, dzięki któremu istota urzeczywistnia się jako istniejąca.",
+   "Znajomość tego, czym jest dąb, pozwala rozumieć jego definicję bez przesądzania, czy rośnie w danym miejscu.",
+   "U Szkota pytanie o „to oto” drzewo dotyczy tego, co czyni tę jednostkę właśnie nią, ponad wspólną naturą gatunkową.",
+   "Szkot pozwala odróżnić formalne aspekty mające podstawę w rzeczy, choć nie stanowią dwóch samodzielnych rzeczy."
+  ]
+ ],
+ "702": 701,
+ "703": 701,
+ "704": 701,
+ "705": 701,
+ "706": [
+  706,
+  "Dlaczego ten sam wyraz może pełnić różne funkcje w rozumowaniu?",
+  [
+   "Porównaj „Człowiek jest ssakiem” i „«Człowiek» ma osiem liter”. W drugim zdaniu termin zastępuje sam wyraz, co zmienia sposób sprawdzania wypowiedzi.",
+   "Orzekanie istnienia o bytach różnego rodzaju może zachowywać uporządkowane podobieństwo znaczeń bez ich całkowitego utożsamienia."
+  ]
+ ],
+ "707": 706,
+ "708": [
+  708,
+  "Jak w myśli średniowiecznej ujmowano związek rozumu i woli?",
+  [
+   "U Tomasza z Akwinu rozumny porządek kierowania stworzeniem stanowi podstawę dla zrozumienia innych rodzajów prawa.",
+   "W niektórych stanowiskach pierwszeństwo wyboru woli pozwala wyjaśnić, dlaczego działanie nie jest prostym następstwem poznania dobra.",
+   "Intelektualista podkreśla rolę rozpoznania dobra w ukierunkowaniu wyboru. Nie musi z tego wyprowadzać całkowitej bierności woli."
+  ]
+ ],
+ "709": 708,
+ "710": 708,
+ "711": [
+  711,
+  "Co pozostaje pewne podczas radykalnego wątpienia Kartezjusza?",
+  [
+   "Próba zwątpienia w to, że teraz myślę, sama jest aktem myślenia. Moc tego argumentu wiąże się z chwilą jego wykonywania.",
+   "Pytanie o naturę podmiotu myślącego wymaga dalszej analizy tego, co wspólne wątpieniu, chceniu i wyobrażaniu.",
+   "Rozciągłość ma charakteryzować naturę ciała. Z samej pewności własnego myślenia nie wynika jeszcze istnienie świata cielesnego."
+  ]
+ ],
+ "712": 711,
+ "713": 711,
+ "714": [
+  714,
+  "Jak odmiennie Spinoza i Leibniz ujmują aktywność jednostki?",
+  [
+   "U Spinozy dążenie rzeczy do trwania w swoim istnieniu jest wyrazem jej aktualnej istoty. Nie wymaga świadomego planu przetrwania.",
+   "U Leibniza prosta substancja nie ma przestrzennych części. Jej zmiany ujmuje się poprzez następstwo postrzeżeń i wewnętrzne dążenie.",
+   "Zgodność przebiegów zmian w monadach ma wynikać z ustanowionego porządku, bez potrzeby przyjmowania bezpośredniej wymiany między nimi."
+  ]
+ ],
+ "715": 714,
+ "716": 714,
+ "717": [
+  717,
+  "Co według Kanta można poznać, kiedy oglądamy przedmiot?",
+  [
+   "Pytanie transcendentalne dotyczy warunków umożliwiających nam doświadczenie przedmiotu, takich jak formy zmysłowości.",
+   "Próba zastosowania kategorii poznawczych poza granicami możliwego doświadczenia wymaga osobnego krytycznego uzasadnienia.",
+   "Przedmiot dany w doświadczeniu może być empirycznie rzeczywisty. Zjawiska nie należy utożsamiać ze złudzeniem.",
+   "Pytanie o rzecz rozważaną niezależnie od naszego sposobu poznawania wyznacza granicę wniosków, które wolno wyprowadzić z doświadczenia."
+  ]
+ ],
+ "718": 717,
+ "719": 717,
+ "720": 717,
+ "721": [
+  721,
+  "Jak fenomenolog opisze patrzenie na filiżankę?",
+  [
+   "Opis zaczyna się od sposobu, w jaki przedmiot jest dany patrzącemu, z określonego miejsca i pod konkretnym kątem.",
+   "Można zawiesić zwykłe założenie o istnieniu rzeczy, aby prześledzić jej ukazywanie się w świadomości. Nie jest to dowód jej nieistnienia.",
+   "Wyobrażeniowa zmiana koloru, uchwytu i kształtu pomaga zbadać, które cechy są niezbędne dla danego rodzaju doświadczenia.",
+   "Uwaga kieruje się na stronę aktu, na przykład na różnicę między przypominaniem sobie filiżanki a jej spostrzeganiem.",
+   "Badamy przedmiot tak, jak jest domniemany w akcie, wraz ze sposobem jego dania. Interpretacja tego pojęcia jest sporna."
+  ]
+ ],
+ "722": 721,
+ "723": 721,
+ "724": 721,
+ "725": 721,
+ "726": [
+  726,
+  "Dlaczego słyszymy melodię zamiast szeregu odosobnionych dźwięków?",
+  [
+   "Codzienna praktyka śpiewania i słuchania poprzedza naukowe opisy częstotliwości. Stanowi tło sensowności tych pomiarów.",
+   "Aktualna fraza otwiera szereg możliwych dalszych przebiegów. Nie wszystkie muszą być wyraźnie przedstawione słuchaczowi.",
+   "Właśnie miniona nuta pozostaje obecna jako miniona bez konieczności przywoływania osobnego wspomnienia.",
+   "Nadchodząca nuta jest wstępnie oczekiwana. Zaskakujący akord ujawnia to ukierunkowanie nawet bez świadomej prognozy.",
+   "Przez powiązanie kolejnych faz doświadczenia jedna melodia uzyskuje dla słuchacza trwały sens mimo ciągłej zmiany dźwięków."
+  ]
+ ],
+ "727": 726,
+ "728": 726,
+ "729": 726,
+ "730": 726,
+ "731": [
+  731,
+  "Co widać w zwykłym posługiwaniu się młotkiem?",
+  [
+   "Heidegger pyta o byt, dla którego jego własne bycie jest sprawą i który rozumie siebie poprzez możliwości działania.",
+   "Młotek od początku pojawia się w praktyce budowania pośród gwoździ, desek i celów pracy. Relacje te współtworzą sens narzędzia.",
+   "Pytanie, jaki to przedmiot, różni się od pytania, co znaczy być narzędziem i w jaki sposób rzeczy są dla nas dostępne.",
+   "W sprawnym działaniu uwaga skupia się na mocowaniu deski. Narzędzie może pozostawać w tle właśnie dzięki temu, że działa.",
+   "Gdy zaczynamy niezależnie mierzyć ciężar i wymiary młotka, ujmujemy go jako przedmiot o danych własnościach."
+  ]
+ ],
+ "732": 731,
+ "733": 731,
+ "734": 731,
+ "735": 731,
+ "736": [
+  736,
+  "Jaką strukturę ma ludzkie odnoszenie się do przyszłości u Heideggera?",
+  [
+   "Troska łączy wybieganie ku możliwościom, zastaną sytuację i zaangażowanie w codzienne sprawy. Obejmuje także czas, kiedy się nie martwimy.",
+   "Język, epoka i początkowe warunki życia są nam już dane, zanim zaczniemy dokonywać wyborów.",
+   "Rozumiemy siebie w świetle możliwości, którymi możemy się stać. Nie musimy mieć szczegółowego planu kariery.",
+   "Własna śmiertelność wyznacza nieprzekraczalną granicę możliwości i może zmienić sens obecnych wyborów."
+  ]
+ ],
+ "737": 736,
+ "738": 736,
+ "739": 736,
+ "740": [
+  740,
+  "Dlaczego kolejne pokolenia inaczej czytają tę samą książkę?",
+  [
+   "Wykładnia wiąże pytania czytelnika z językiem i całością dzieła. Pewne interpretacje odpadają po konfrontacji ze szczegółami tekstu.",
+   "Historia wcześniejszych odczytań współkształtuje nasze pytania, nawet kiedy próbujemy dotrzeć do utworu bez pośredników.",
+   "Czytelnik zawsze rozpoczyna rozumienie w określonej sytuacji życiowej, której sam w pełni nie wybrał."
+  ]
+ ],
+ "741": 740,
+ "742": 740,
+ "743": [
+  743,
+  "Jak praca może stać się człowiekowi obca?",
+  [
+   "W analizie Marksa rezultat własnej działalności może wystąpić wobec pracownika jako cudza siła, nad którą utracił kontrolę.",
+   "Relacje społeczne przybierają pozór stałych własności rzeczy. Zmienne zasady wymiany mogą wydawać się naturalną koniecznością.",
+   "Wyjaśnienie nierówności wyłącznie osobistą zasługą może przesłaniać warunki, które od początku różnicowały szanse.",
+   "Jeżeli dyskusja ogranicza się do zwiększania wydajności, poza oceną pozostaje pytanie, czy przyjęty cel jest wart realizacji."
+  ]
+ ],
+ "744": 743,
+ "745": 743,
+ "746": 743,
+ "747": [
+  747,
+  "Czy jednomyślne zebranie świadczy o porozumieniu?",
+  [
+   "Habermasowskie odróżnienie orientacji na porozumienie od strategicznego wpływu pozwala zapytać, czy uczestnicy uznali racje, czy tylko ulegli presji.",
+   "Sprawdź, kto mógł zażądać wyjaśnień, podważyć dane i zaproponować alternatywę bez ryzyka odwetu. Te warunki stanowią miarę oceny rzeczywistej dyskusji."
+  ]
+ ],
+ "748": 747,
+ "749": [
+  749,
+  "Dlaczego Derrida wraca do relacji między mową i pismem?",
+  [
+   "Uważna lektura może wykazać, że tekst uprzywilejowujący żywą mowę przypisuje jej cechy uznane wcześniej za wtórne cechy pisma.",
+   "Francuska gra różnicy i odroczenia zwraca uwagę na kształtowanie się sensu przez relacje do innych znaków i dalszych użyć.",
+   "Znaczenie znaku zachowuje odniesienia do innych, nieobecnych w danej chwili elementów. Dzięki różnicom znak w ogóle daje się rozpoznać.",
+   "Pismo przedstawiane jako dodatek do mowy może ją zastąpić podczas nieobecności mówiącego. Ta możliwość ujawnia napięcie w idei samowystarczalnego początku.",
+   "Krytyka dotyczy przywileju nadawanego bezpośredniej obecności sensu i przekonaniu, że można dotrzeć do niego poza grą znaków.",
+   "Podpis musi dać się rozpoznać w nowych okolicznościach. Powtarzalność umożliwia zarazem oderwanie go od pierwotnej sytuacji."
+  ]
+ ],
+ "750": 749,
+ "751": 749,
+ "752": 749,
+ "753": 749,
+ "754": 749,
+ "755": [
+  755,
+  "Co ujawnia historyczne badanie instytucji zdrowia publicznego?",
+  [
+   "Foucault bada reguły wyznaczające, jakie wypowiedzi mogą funkcjonować jako wiedza i kto jest uprawniony do ich formułowania.",
+   "Analiza porównuje warunki porządkowania wiedzy w różnych dziedzinach epoki, wykraczając poza przekonania jednego uczonego.",
+   "Pomiar i regulowanie zjawisk związanych z życiem populacji, takich jak narodziny i umieralność, stają się przedmiotem praktyk władzy.",
+   "Sposób kierowania ludźmi obejmuje też kształtowanie ich zdolności do samodzielnego kierowania własnym postępowaniem."
+  ]
+ ],
+ "756": 755,
+ "757": 755,
+ "758": 755,
+ "759": [
+  759,
+  "Jak powtarzane opisy mogą utrwalać społeczne kategorie?",
+  [
+   "W ujęciu Butler powtarzanie norm i praktyk może współtworzyć efekt trwałej tożsamości. Nie wymaga to świadomego odgrywania wybranej roli.",
+   "Nazwy i podziały utrwalone przez administrację kolonialną mogą nadal organizować sposób opowiadania historii po formalnym uzyskaniu niepodległości."
+  ]
+ ],
+ "760": 759,
+ "761": [
+  761,
+  "Jak różne pojęcia myśli chińskiej porządkują pytanie o dobre działanie?",
+  [
+   "Droga może oznaczać właściwy sposób postępowania lub szerszy porządek przemian. Znaczenie zależy od szkoły i konkretnego tekstu.",
+   "Termin może oznaczać moc lub skuteczność właściwą komuś, kto urzeczywistnia drogę. W kontekstach etycznych przekłada się go także jako cnotę.",
+   "Humanitarność w relacjach ujawnia się w sposobie reagowania na konkretne potrzeby innych ludzi.",
+   "Formy rytuału mogą kształtować dyspozycje człowieka przez powtarzanie gestów szacunku właściwych danej relacji.",
+   "Trafność moralna postępowania może wymagać odrzucenia osobistego zysku, gdy przemawiają przeciw niemu racje związane z sytuacją.",
+   "Mądrość praktyczna pozwala rozpoznać, jak w konkretnym przypadku właściwie okazać troskę lub szacunek.",
+   "Wiarygodność ujawnia się między innymi w zgodności deklaracji z działaniem, dzięki której inni mogą na nas polegać.",
+   "Niebo może stanowić odniesienie dla ładu moralnego lub porządku natury. Sposób rozumienia zależy od autora."
+  ]
+ ],
+ "762": 761,
+ "763": 761,
+ "764": 761,
+ "765": 761,
+ "766": 761,
+ "767": 761,
+ "768": 761,
+ "769": [
+  769,
+  "Jak opisać ogrodnika, który pozwala roślinom rosnąć?",
+  [
+   "Ogrodnik przygotowuje glebę, ale nie ciągnie pędów w górę. Działanie bez wymuszania może wymagać dużej umiejętności.",
+   "Roślina rozwija się zgodnie z własnym przebiegiem wzrostu. Obraz ten przybliża ideę spontaniczności i bycia takim z siebie.",
+   "Tradycyjne opisy przemian poprzez qi operują kategoriami właściwymi dawnym kosmologiom. Utożsamianie terminu ze współczesną jednostką energii byłoby mylące.",
+   "Strona zacieniona i nasłoneczniona zmieniają się w ciągu dnia. Przeciwieństwa można ujmować jako zależne od siebie fazy i relacje."
+  ]
+ ],
+ "770": 769,
+ "771": 769,
+ "772": 769,
+ "773": [
+  773,
+  "Jak oceniać wezwanie do troski o wszystkich?",
+  [
+   "Moista zapyta, czy uprzywilejowanie wyłącznie własnej rodziny lub państwa nie wytwarza krzywd, którym można zapobiec przez szerszą troskę.",
+   "Zanim ocenimy zasadę, trzeba ustalić, jakie działania zaliczamy do „troski” i czy nazwa odpowiada rzeczywistej praktyce."
+  ]
+ ],
+ "774": 773,
+ "775": [
+  775,
+  "Jak odróżnić pojęcia występujące w indyjskich rozważaniach o wyzwoleniu?",
+  [
+   "Zależnie od tradycji słowo może odnosić się do powinności, porządku, nauki albo elementu doświadczenia. Jeden przekład nie obejmie wszystkich użyć.",
+   "Działania i ich następstwa wiążą kolejne etapy egzystencji. Szkoły różnią się w ocenie roli intencji i sposobu trwania skutków.",
+   "Pytanie o powtarzanie narodzin i śmierci dotyczy całego cyklu, z którego poszczególne tradycje szukają drogi wyjścia.",
+   "Poszczególne szkoły inaczej określają przeszkodę w wyzwoleniu i stan po jej ustaniu. Nie każda przyjmuje tę samą koncepcję jaźni.",
+   "Pytanie o najgłębszą jaźń w tekstach upaniszadowych otwiera możliwość odróżnienia jej od zmiennych stanów umysłu.",
+   "W tradycjach wedanty spór dotyczy między innymi relacji ostatecznej rzeczywistości do jaźni i świata. Odpowiedzi niedualistyczne są jedną z możliwości."
+  ]
+ ],
+ "776": 775,
+ "777": 775,
+ "778": 775,
+ "779": 775,
+ "780": 775,
+ "781": [
+  781,
+  "Jak może istnieć osoba, skoro zależy od zmiennych warunków?",
+  [
+   "Buddyjska krytyka trwałego „ja” pozwala pytać o ciągłość procesów bez zakładania niezmiennego właściciela wszystkich doświadczeń.",
+   "W madhjamace brak niezależnej własnej natury daje się pogodzić z funkcjonowaniem rzeczy w relacjach i praktykach.",
+   "To, co pojawia się dzięki warunkom, może ustać wraz z ich zmianą. Zależność dostarcza sposobu rozumienia przemijania.",
+   "Odwołanie do osoby w codziennej rozmowie może być trafne, choć analiza jej ostatecznego statusu nie ujawnia samodzielnego rdzenia.",
+   "Przedmiotem krytyki jest tu własna natura mająca ustanawiać rzecz niezależnie od innych warunków. Nie należy utożsamiać jej z dowolną zwyczajną cechą."
+  ]
+ ],
+ "782": 781,
+ "783": 781,
+ "784": 781,
+ "785": 781,
+ "786": [
+  786,
+  "Jak wyjaśnić przejście od widoku dymu do sądu o ogniu?",
+  [
+   "Indyjskie szkoły spierają się, jakie środki prowadzą do wiarygodnego poznania i czy każde z nich stanowi niezależne źródło.",
+   "Bezpośredniemu spostrzeżeniu dymu można przeciwstawić poznanie tego, co na razie niewidoczne za wzgórzem.",
+   "Przejście od dymu do ognia wymaga rozpoznania odpowiedniej zależności oraz sprawdzenia, czy obserwowany znak jest rzeczywiście dymem.",
+   "Buddyjska teoria wykluczania pozwala zapytać, jak wyrażenie ogólne odróżnia przypadki dymu od tego, co dymem nie jest, bez postulowania realnego uniwersale."
+  ]
+ ],
+ "787": 786,
+ "788": 786,
+ "789": 786,
+ "790": [
+  790,
+  "Jak dżinijskie pojęcia mogą wpłynąć na przebieg sporu?",
+  [
+   "Wieloaspektowość przedmiotu skłania do ustalenia, pod jakim względem rozmówca coś twierdzi. Nie oznacza akceptacji każdego zdania w każdym sensie.",
+   "Zasada niekrzywdzenia może kierować również doborem słów wobec przeciwnika. Jej zakres wykracza daleko poza etykietę dyskusji."
+  ]
+ ],
+ "791": 790,
+ "792": [
+  792,
+  "Jakie drogi uzasadnienia rozwijano w świecie islamu?",
+  [
+   "Tradycja filozoficzna twórczo wykorzystywała dziedzictwo greckie, rozwijając między innymi logikę, metafizykę i naukę o duszy.",
+   "W teologii dialektycznej argumenty racjonalne mogły służyć obronie i precyzowaniu twierdzeń dotyczących Boga i stworzenia.",
+   "W niektórych teoriach inspirowanych Arystotelesem intelekt czynny wyjaśnia przejście od możliwości poznania do aktualnego uchwycenia treści intelektualnej.",
+   "U Suhrawardiego rola bezpośredniej obecności poznawanego dla poznającego pozwala pytać o granice wiedzy uzyskiwanej przez definicje."
+  ]
+ ],
+ "793": 792,
+ "794": 792,
+ "795": 792,
+ "796": [
+  796,
+  "Czy przysłowie o wspólnocie wystarcza do opisania filozofii danego społeczeństwa?",
+  [
+   "W części południowoafrykańskich interpretacji człowieczeństwo rozwija się przez wzajemną troskę i uczestnictwo. Zakres tej zależności pozostaje przedmiotem debaty.",
+   "Trzeba odróżnić wpływ więzi na rozwój człowieka od mocniejszej tezy, że wspólnota współustanawia jego status osoby.",
+   "Przypisywanie jednej zbiorowej filozofii wszystkim członkom społeczności może zatrzeć ich rzeczywiste różnice zdań.",
+   "Projekt Henry’ego Odery Oruki zwracał uwagę na indywidualnych rozmówców, którzy potrafią krytycznie badać i uzasadniać także odziedziczone przekonania.",
+   "Wybór języka publikacji, instytucji i kryteriów uznawania źródeł może utrwalać hierarchię wiedzy mimo ustania formalnej zależności kolonialnej."
+  ]
+ ],
+ "797": 796,
+ "798": 796,
+ "799": 796,
+ "800": 796
 };
-function casebookHTML(n){const [start,q,answers]=Array.isArray(casebook[n])?casebook[n]:casebook[casebook[n]];const related=answers.map((a,i)=>start+i===n?"":prose("**"+records.get("C"+String(start+i).padStart(3,"0")).label+".** "+a)).join("");return `<section class="atlas-question"><h3>${esc(q)}</h3>${prose(answers[n-start])}<details><summary>Jak odpowiadają inne ujęcia?</summary>${related}</details></section>`}
+function casebookHTML(n){
+ const [start,q,answers]=Array.isArray(casebook[n])?casebook[n]:casebook[casebook[n]];
+ const related=answers.map((a,i)=>{
+   if(start+i===n)return '';
+   const id='C'+String(start+i).padStart(3,'0');
+   return '<p>'+entityButton(id)+' · '+esc(a)+'</p>'
+ }).join('');
+ const compare=related?'<details open><summary>Inne pojęcia w tym przykładzie</summary>'+related+'</details>':'';
+ return '<section class="atlas-question"><h3>'+esc(q)+'</h3>'+prose(answers[n-start])+compare+'</section>'
+}
 const logicReading={
   intro:['forall x: Calgary · Introduction to Formal Logic','https://forallx.openlogicproject.org/'],
   tables:['forall x: Calgary · Characteristic truth tables','https://forallx.openlogicproject.org/html/Ch9.html'],
@@ -1580,7 +2864,9 @@ function logicEssay(n,row){
  const sources=n===48?['tables','conditionals','logic']:n>=44&&n<=49?['tables','logic']:n>=73&&n<=75?['computation']:n===76||n===77||n===54||n===55?['models','logic']:n>=65&&n<=72?['logic','proof']:['intro','logic'];
  const parts=deep.split('~');
  const titles=n===41?['Co odróżnia zdanie gramatyczne od logicznego?','Czy trzeba znać odpowiedź?','Czy te same słowa wyrażają tę samą myśl?','Co znaczy „zdanie” w logice formalnej?','Trzy sposoby domknięcia formuły','Co z wykrzyknikami i prośbami?']:['Dlaczego brak gwiazdki wystarcza?','Trzy zapisy tego samego warunku','Czy to potwierdza hipotezę?','Co znaczy słowo „materialna”?','Które wnioski wolno wyciągnąć?','Dlaczego nie można odwrócić strzałki?','Implikacja a wynikanie logiczne'];
- return '<h3>'+(n===41?'Trzy wypowiedzi o tej samej wyspie':n===48?'Która koperta obala regułę?':'Jak to rozumieć?')+'</h3>'+prose(first.replaceAll('~','\n\n'))+logicTable(n)+parts.map((p,j)=>(n===48||n===41?'<h3>'+titles[j]+'</h3>':j===0?'<h3>Co z tego wynika?</h3>':'')+prose(p)).join('')+questionBox(q,a)+'<section class="contrast"><h3>Powiązane pojęcia</h3>'+links.split(',').map(i=>entityButton('C'+i.padStart(3,'0'))).join(' · ')+'</section><div class="logic-refs"><h3>Dalsza lektura</h3>'+sources.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+logicReading[k][1]+'">'+logicReading[k][0]+' ↗</a>').join('')+'</div>'
+ const comparisons=links.split(',').map(no=>records.get('C'+no.padStart(3,'0')));
+ const guide=(n===41||n===48)?comparisons.map(e=>entityButton(e.id)).join(' · '):comparisons.map(e=>'<p>'+entityButton(e.id)+' · '+esc(e.gloss)+'</p>').join('');
+ return '<h3>'+(n===41?'Trzy wypowiedzi o tej samej wyspie':n===48?'Która koperta obala regułę?':'Jak to rozumieć?')+'</h3>'+prose(first.replaceAll('~','\n\n'))+logicTable(n)+parts.map((p,j)=>(n===48||n===41?'<h3>'+titles[j]+'</h3>':j===0?'<h3>Co z tego wynika?</h3>':'')+prose(p)).join('')+questionBox(q,a)+'<section class="contrast"><h3>Powiązane pojęcia</h3>'+guide+'</section><div class="logic-refs"><h3>Dalsza lektura</h3>'+sources.map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+logicReading[k][1]+'">'+logicReading[k][0]+' ↗</a>').join('')+'</div>'
 }
 function explanationHTML(e){
  const n=+e.id.slice(1);
@@ -1603,7 +2889,7 @@ function renderList(){
  $('#showAllResults').hidden=list.length<=state.limit;$('#showAllResults').textContent='Pokaż wszystkie '+list.length;
  $('#displayedCount').textContent='Wyświetlono '+visible+' z '+list.length;
  const concepts=data.entities.filter(e=>e.type==='concept'),articles=concepts.filter(e=>e.article_id).length;
- $('#conceptCoverage').hidden=state.type!=='concept';$('#conceptCoverage').textContent=concepts.length+' pojęć z przykładami · '+articles+' dodatkowe artykuły. Rozwiń opis pod nazwą lub otwórz kartę.';
+ $('#conceptCoverage').hidden=state.type!=='concept';$('#conceptCoverage').textContent=concepts.length+' pojęć z objaśnieniami i przykładami · '+articles+' dodatkowe artykuły. Rozwiń opis pod nazwą lub otwórz kartę.';
 }
 function nodeRelations(id){
  const rows=[...(outgoing.get(id)||[]),...(incoming.get(id)||[]),...(window.AtlasAcademy?.profileRelations(id)||[])];
@@ -1644,7 +2930,7 @@ function renderDetail(e){
  $('#detail').innerHTML=`<button class="back-to-results" id="backResults">↑ Wróć do wyników</button><div class="detail-top"><div class="detail-meta"><span>${e.id}</span><span> / </span><span>${esc(labels[e.type])}</span>${e.domain_id?'<span> / '+esc(records.get(e.domain_id).label)+'</span>':''}</div><span class="tag ${draft?'draft':''}">${badge}</span></div><h2 class="detail-title">${esc(e.label)}</h2>${e.gloss?'<p class="detail-gloss">'+esc(e.gloss)+'</p>':''}${e.explanation?'':'<div class="detail-status">'+status+'</div>'}${explanation}<div class="detail-actions"><button class="outline" data-favorite="${e.id}" aria-pressed="${saved.favorites.includes(e.id)}">${star(e.id)} ${saved.favorites.includes(e.id)?'W moim wyborze':'Dodaj do wyboru'}</button><button class="outline" id="markLearned">${saved.learned.includes(e.id)?'✓ Przepracowano':'Zaznacz jako przepracowane'}</button><button class="outline" id="copyLink">Kopiuj odnośnik ↗</button></div><div class="body-copy">${content}${e.explanation?'<div class="detail-status">'+status+'</div>':''}${senseHTML}<div data-course-host="${e.id}">${window.AtlasCourse?.relatedLessons(e.id)||''}</div></div>${renderRelations(e.id)}<div class="local-note"><label for="note">Własna notatka</label><textarea id="note" placeholder="Pytanie, brakująca przesłanka, pomysł na lekturę…">${esc(saved.notes[e.id]||'')}</textarea><p class="small-note">Zapis w tej przeglądarce. Eksport postępu znajdziesz w „O wydaniu”.</p></div>`;
  $('#note').addEventListener('input',ev=>{saved.notes[e.id]=ev.target.value;persist();});
  $('#markLearned').addEventListener('click',()=>{saved.learned=saved.learned.includes(e.id)?saved.learned.filter(x=>x!==e.id):[...saved.learned,e.id];persist();$('#markLearned').textContent=saved.learned.includes(e.id)?'✓ Przepracowano':'Zaznacz jako przepracowane';});
- $('#copyLink').addEventListener('click',async()=>{const url=location.origin+location.pathname+'?v=826#'+e.id;try{await navigator.clipboard.writeText(url);toast('Skopiowano odnośnik.');}catch(err){toast(url);}});
+ $('#copyLink').addEventListener('click',async()=>{const url=location.origin+location.pathname+'?v=827#'+e.id;try{await navigator.clipboard.writeText(url);toast('Skopiowano odnośnik.');}catch(err){toast(url);}});
  $('#backResults').addEventListener('click',()=>$('.results-panel').scrollIntoView({behavior:'smooth',block:'start'}));
 }
 function openEntity(id,{scroll=true,history=true}={}){
@@ -1715,7 +3001,7 @@ async function init(){
  $('#domain').insertAdjacentHTML('beforeend',data.entities.filter(e=>e.type==='domain').map(d=>`<option value="${d.id}">${esc(d.label)}</option>`).join(''));
  document.querySelectorAll('.tabs button, #search, #domain, #articlesOnly, #favoritesOnly, #resetCatalog').forEach(e=>e.disabled=false);
  updateCount();downloads();renderStudy();const hash=location.hash.slice(1),initial=records.has(hash)?hash:data.entities.find(e=>e.type==='concept'&&e.label==='Substancja').id;
- openEntity(initial,{scroll:false,history:false});window.AtlasAcademy?.boot();
+ openEntity(initial,{scroll:records.has(hash),history:false});window.AtlasAcademy?.boot();
  }catch(err){$('#resultsInfo').textContent='Błąd wczytywania';$('#detail').innerHTML='<p class="empty">'+esc(err.message)+' Odśwież stronę, aby spróbować ponownie.</p>';}
 }
 init();
