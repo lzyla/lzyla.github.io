@@ -89,3 +89,28 @@
  .pairs li{grid-template-columns:minmax(0,1fr);gap:.65rem;margin-inline:.8rem}
  .jp-phrase span{font-size:1.18rem}
 }
+
+/* Philosophy, sources and discussion */
+.study-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0 1.5rem}
+.study-nav button{background:var(--paper);font-size:.89rem;line-height:1.35;border:1px solid var(--line);border-radius:5px;padding:.56rem .75rem;color:var(--blue);font-weight:550}
+.study-nav button:hover,.study-nav button:focus-visible{background:#f8ede7;color:var(--red);border-color:#c89184}
+.detail :is(.study,.case-study,.scope,.language,.kanji-block,.usage){scroll-margin-block-start:1rem}
+.study{padding-top:1.35rem;border-top:1px solid var(--line)}
+.detail .study h3{margin:.5rem 0 .85rem;font-size:clamp(1.46rem,2.4vw,1.88rem);text-wrap:balance}
+.study p+p{margin-top:.85rem}
+.study-refs{align-items:baseline;margin:1rem 0 1.45rem}
+.case-study{background:#f0f3f3;border-radius:6px;padding:1.15rem 1.25rem}
+.detail .case-study h4{display:flex;align-items:baseline;flex-wrap:wrap;gap:.24rem .9rem;margin:0 0 .65rem;color:var(--blue);font:600 1.3rem/1.35 Georgia,serif}
+.case-study h4 span{font:500 .84rem/1.4 system-ui,sans-serif;color:var(--mute)}
+.case-study dl{margin:1rem 0 0}
+.case-study dl div{display:grid;grid-template-columns:5.7rem 1fr;gap:.2rem .55rem;border-top:1px solid #ced8d6;padding:.8rem 0;align-items:baseline}
+.case-study dl div:last-child{padding-bottom:.1rem}
+.case-study dt{color:#295c5a;font-size:.88rem;font-weight:650}
+.case-study dd{margin:0;line-height:1.55}
+@container(max-width:480px){
+ .case-study{padding:1rem .95rem;margin-inline:0}
+ .case-study dl div{grid-template-columns:1fr}
+ .study-nav{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+ .study-nav button{padding:.52rem .32rem;min-height:44px}
+ .study-refs{display:grid}
+}

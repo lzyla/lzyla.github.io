@@ -28,9 +28,10 @@ function japaneseText(text){
 function termSlug(t){
  return t.roma.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/\s+/g,'-');
 }
+function referenceFor(id){return studySources[id]||translationSources[id]||languageSources[id]||references[id]}
 function sourceLinks(ids){
  return ids.map(id=>{
-  const [label,url]=translationSources[id]||languageSources[id]||references[id];
+  const [label,url]=referenceFor(id);
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
  }).join('');
 }
@@ -68,6 +69,26 @@ function languageSection(t){
    ${extra.length?'<div class="further"><strong>O słowach i pojęciach</strong>'+sourceLinks(extra)+'</div>':''}
   </section>`;
 }
+function studySection(t){
+ const s=studies[t.jp];
+ const labels=['Podmiot','Wiedza','Relacja'];
+ const jumps=[['study','Filozofia'],['case-study','Przykład AI'],['scope','Znaczenia i przekład'],['language','Budowa słowa'],['kanji-block','Kanji'],['usage','Zdanie']];
+ return `<div class="study-nav" role="group" aria-label="Przejdź do części hasła">
+  ${jumps.map(([id,label])=>`<button type="button" data-jump="${id}">${label}</button>`).join('')}
+ </div>
+ <section class="study" aria-labelledby="study-title">
+  <div class="scope-label">Interpretacja filozoficzna</div>
+  <h3 id="study-title">${japaneseText(s.title)}</h3>
+  ${s.text.map(p=>`<p>${japaneseText(p)}</p>`).join('')}
+  <div class="further study-refs"><strong>Źródła i kontekst</strong>${sourceLinks(s.refs)}</div>
+  <section class="case-study" aria-labelledby="case-title">
+   <h4 id="case-title">AI w praktyce <span>Przykład do dyskusji</span></h4>
+   <p>${japaneseText(s.example)}</p>
+   <dl>${s.questions.map((q,i)=>`<div><dt>${labels[i]}</dt><dd>${japaneseText(q)}</dd></div>`).join('')}</dl>
+  </section>
+ </section>`;
+}
+
 function entryBody(t){
  const e=explanations[t.jp];
  const also={'人間の判断':['間柄','判断'],'判断':['人間の判断','意思決定'],'間柄':['人間の判断','無我'],'人間の介入':['人間の判断','関与']};
@@ -79,6 +100,7 @@ function entryBody(t){
  return `<div class="detail">
   <h2>${t.pl}</h2>
   ${readings(t)}
+  ${studySection(t)}
   ${meaningSection(t)}
   ${languageSection(t)}
   <section class="kanji-block"><h3>Znaki i wymowa</h3><div class="chips">${charBreakdown(t)}</div></section>
@@ -106,6 +128,12 @@ function drawEntry(){
  if(!selected){$('entry').innerHTML='<div class="paper detail"><h2>Brak pasujących haseł</h2><p>Zmień zapytanie lub kategorię.</p><button class="light" id="reset">Wyczyść filtry</button></div>';$('reset').onclick=()=>openTerm(terms[0]);return}
  const t=selected,i=results.indexOf(t);
  $('entry').innerHTML='<article class="paper"><div class="feature"><span class="small">'+groups[t.group].toLocaleUpperCase('pl')+'</span><div lang="ja" class="main-word'+(t.jp.length>=9?' long-word':'')+'">'+annotated(t)+'</div>'+listen(t.hira,'Posłuchaj słowa')+'</div>'+entryBody(t)+'</article><div class="controls"><button class="light" id="prev">Poprzednie</button><span>'+(i+1)+' / '+results.length+'</span><button class="light" id="next">Następne</button></div>';
+ $('entry').querySelectorAll('[data-jump]').forEach(button=>button.onclick=()=>{
+  const section=$('entry').querySelector('.'+button.dataset.jump);
+  section.tabIndex=-1;
+  section.focus({preventScroll:true});
+  section.scrollIntoView({block:'start'});
+ });
  $('prev').disabled=i===0;$('next').disabled=i===results.length-1;
  $('prev').onclick=()=>navigateEntry(results[i-1]);$('next').onclick=()=>navigateEntry(results[i+1]);
  $('entry').querySelectorAll('[data-related]').forEach(button=>button.onclick=()=>{
@@ -127,7 +155,7 @@ function choose(t){
  else url.searchParams.delete('haslo');
  if(url.href!==location.href)history.replaceState(null,'',url);
 }
-function filter(){const cat=$('category').value,q=key($('query').value.trim());results=terms.filter(t=>(cat===''||t.group===Number(cat))&&matches([t.jp,t.hira,t.roma,t.pl,meanings[t.jp].en,...meanings[t.jp].examples.flat(),...language[t.jp].parts.flat(),...(t.jp.includes('間')?['pomiędzy','aida','Watsuji','ningen']:[])],q));choose(results.includes(selected)?selected:results[0])}
+function filter(){const cat=$('category').value,q=key($('query').value.trim());results=terms.filter(t=>(cat===''||t.group===Number(cat))&&matches([t.jp,t.hira,t.roma,t.pl,studies[t.jp].title,...studies[t.jp].refs.map(id=>referenceFor(id)[0]),meanings[t.jp].en,...meanings[t.jp].examples.flat(),...language[t.jp].parts.flat(),...(t.jp.includes('間')?['pomiędzy','aida','Watsuji','ningen']:[])],q));choose(results.includes(selected)?selected:results[0])}
 document.querySelector('.jump-index').onclick=()=>{
  $('term-index').scrollIntoView({block:'start'});
  $('query').focus({preventScroll:true});
