@@ -99,6 +99,14 @@ const translationSources = {
   "kant": [
     "Stanford · Kant’s Moral Philosophy",
     "https://plato.stanford.edu/entries/kant-moral/"
+  ],
+  "ningenHist": [
+    "日本国語大辞典 · Historia słowa 人間",
+    "https://kotobank.jp/word/人間-110802"
+  ],
+  "ningenRinri": [
+    "Watsuji · Fragment Etyki z komentarzem",
+    "https://www.historist.jp/articles/entry/philosophy/006355/"
   ]
 };
 const meanings = {
@@ -143,12 +151,38 @@ const meanings = {
   },
   "人間の判断": {
     "en": "human judgment",
-    "title": "Kto ocenia i co wnosi do oceny?",
+    "title": "Człowiek, świat ludzi i to, co między nami",
     "text": [
-      "Gdy rozmówcy porównują ludzi z maszynami, 人間 (ningen) nazywa człowieka jako przedstawiciela pewnego rodzaju istot. Polskie „osąd człowieka” może nasunąć obraz konkretnej osoby. „Ludzki osąd” i human judgment łatwiej odczytać jako nazwę zdolności. Żadna z tych form nie mówi jeszcze, ile swobody miał oceniający.",
-      "W polskim „ludzka decyzja” bywa również decyzją wyrozumiałą. Angielski rozdziela to na human i humane. Japońskie 人間の wskazuje tu na autora oceny. Osobną kwestią jest myśl Watsujiego, że człowiek staje się sobą w relacjach z innymi. Znak 間 otwiera tę interpretację, ale sama fraza nie przesądza, że osąd jest wspólny."
+      "人間 (ningen) może nazywać zarówno człowieka, jak i świat, w którym żyją ludzie. Po polsku potrzebujemy tu dwóch wyrażeń. Podobnie po angielsku odróżnimy human being od human realm. W japońskim oba znaczenia mają ten sam zapis i mogą mieć tę samą wymowę.",
+      "W dawnym języku buddyjskim 人間 oznaczało sferę ludzkiego istnienia, jedną z sześciu sfer odradzania się istot. Słownik Nihon kokugo daijiten przytacza pod odczytem ningen przykład z 984 roku, w którym mowa o świecie ludzi. W innym przykładzie, z około 1120 roku, ludzie różnią się od istot niebiańskich tym, że mrugają. Nazwa świata służy tu już do nazwania jego mieszkańców.",
+      "Skąd zatem „pomiędzy”? W wyrażeniu 人と人の間 (hito to hito no aida) znak 間 wskazuje na to, co jest między człowiekiem a człowiekiem. Watsuji Tetsurō w swojej Etyce pyta, jak ten wspólny świat współtworzy każdego z nas. Dobrym przykładem jest obietnica. Mogę sam postanowić, że jutro przyjdę. Gdy obiecuję to tobie, zyskujesz podstawę, żeby oczekiwać mojego przyjścia. Ta powinność powstaje między nami.",
+      "W rozmowie o AI 人間の判断 znaczy zwykle „osąd człowieka”. Przekład wskazuje, kto ocenia. Filozofia Watsujiego pozwala postawić kolejne pytanie. Jeśli pracownik zatwierdza wynik algorytmu, lecz osoba, której sprawę rozstrzyga, nie może przedstawić mu swoich racji, co pozostaje z międzyludzkiego wymiaru osądu? To współczesne zastosowanie tej myśli do AI."
     ],
     "examples": [
+      [
+        "人間",
+        "ningen",
+        "człowiek, istota ludzka",
+        "a human being"
+      ],
+      [
+        "人間",
+        "ningen / jinkan",
+        "świat ludzi, sfera ludzka",
+        "the human realm"
+      ],
+      [
+        "人と人の間",
+        "hito to hito no aida",
+        "to, co jest pomiędzy ludźmi",
+        "what lies between people"
+      ],
+      [
+        "間柄",
+        "aidagara",
+        "relacja międzyludzka, u Watsujiego także „bycie pomiędzy”",
+        "relationship, betweenness"
+      ],
       [
         "人間の判断に委ねる",
         "ningen no handan ni yudaneru",
@@ -169,7 +203,9 @@ const meanings = {
       ]
     ],
     "refs": [
+      "ningenHist",
       "ningen",
+      "ningenRinri",
       "watsuji",
       "judgment"
     ]
