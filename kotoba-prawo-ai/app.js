@@ -30,12 +30,29 @@ function termSlug(t){
 }
 function sourceLinks(ids){
  return ids.map(id=>{
-  const [label,url]=languageSources[id]||references[id];
+  const [label,url]=translationSources[id]||languageSources[id]||references[id];
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
  }).join('');
 }
+function meaningSection(t){
+ const m=meanings[t.jp];
+ const rows=m.examples.map(([jp,romaji,pl,en])=>
+  `<li><div class="jp-phrase"><span lang="ja">${jp}</span><small lang="ja-Latn">${romaji}</small></div>
+    <div class="pair"><div><b>PL</b><span>${pl}</span></div><div><b>EN</b><span lang="en">${en}</span></div></div></li>`).join('');
+ return `<section class="scope" aria-labelledby="scope-heading">
+  <div class="scope-label">Zakres znaczeń</div>
+  <h3 id="scope-heading">${m.title}</h3>
+  <div class="en-gloss"><b>EN</b> <span lang="en">${m.en}</span></div>
+  ${m.text.map(text=>'<p>'+japaneseText(text)+'</p>').join('')}
+  <h4>Jak zmienia się przekład</h4>
+  <ul class="pairs">${rows}</ul>
+  <div class="further"><strong>Źródła i lektury</strong>${sourceLinks(m.refs)}</div>
+ </section>`;
+}
+
 function languageSection(t){
  const l=language[t.jp];
+ const extra=l.refs.filter(id=>!meanings[t.jp].refs.includes(id));
  const parts=l.parts.map(([jp,sound,gloss])=>
   `<div><dt><span lang="ja">${jp}</span> <small lang="${sound.includes('っ')||sound.includes('う')?'ja':'ja-Latn'}">${sound.replaceAll('-',' ')}</small></dt><dd>${gloss}</dd></div>`).join('');
  const paragraphs=lines=>lines.map(line=>`<p>${japaneseText(line)}</p>`).join('');
@@ -48,7 +65,7 @@ function languageSection(t){
     <h4>${japaneseText(l.question)}</h4>
     ${paragraphs(l.reflection)}
    </section>
-   <div class="further"><strong>O słowach i pojęciach</strong>${sourceLinks(l.refs)}</div>
+   ${extra.length?'<div class="further"><strong>O słowach i pojęciach</strong>'+sourceLinks(extra)+'</div>':''}
   </section>`;
 }
 function entryBody(t){
@@ -58,10 +75,11 @@ function entryBody(t){
   const term=terms.find(item=>item.jp===jp);
   return `<button type="button" class="related" data-related="${jp}"><span lang="ja">${jp}</span><span>${term.pl}</span></button>`;
  }).join('');
- const links=sourceLinks(e.refs.filter(id=>!language[t.jp].refs.includes(id)));
+ const links=sourceLinks(e.refs.filter(id=>!language[t.jp].refs.includes(id) && !meanings[t.jp].refs.includes(id)));
  return `<div class="detail">
   <h2>${t.pl}</h2>
   ${readings(t)}
+  ${meaningSection(t)}
   ${languageSection(t)}
   <section class="kanji-block"><h3>Znaki i wymowa</h3><div class="chips">${charBreakdown(t)}</div></section>
   <section><h3>Porównaj pojęcia</h3><div class="links">${related}</div></section>
@@ -76,7 +94,7 @@ function entryBody(t){
    <p class="translation">${e.pl}</p>
    <p class="tip">${japaneseText(e.tip)}</p>
   </section>
-  <div class="further"><strong>Do lektury</strong>${links}</div>
+  ${links?'<div class="further"><strong>Do lektury</strong>'+links+'</div>':''}
  </div>`;
 }
 function navigateEntry(t){
@@ -109,7 +127,7 @@ function choose(t){
  else url.searchParams.delete('haslo');
  if(url.href!==location.href)history.replaceState(null,'',url);
 }
-function filter(){const cat=$('category').value,q=key($('query').value.trim());results=terms.filter(t=>(cat===''||t.group===Number(cat))&&matches([t.jp,t.hira,t.roma,t.pl,...language[t.jp].parts.flat(),...(t.jp.includes('間')?['pomiędzy','aida','Watsuji','ningen']:[])],q));choose(results.includes(selected)?selected:results[0])}
+function filter(){const cat=$('category').value,q=key($('query').value.trim());results=terms.filter(t=>(cat===''||t.group===Number(cat))&&matches([t.jp,t.hira,t.roma,t.pl,meanings[t.jp].en,...meanings[t.jp].examples.flat(),...language[t.jp].parts.flat(),...(t.jp.includes('間')?['pomiędzy','aida','Watsuji','ningen']:[])],q));choose(results.includes(selected)?selected:results[0])}
 document.querySelector('.jump-index').onclick=()=>{
  $('term-index').scrollIntoView({block:'start'});
  $('query').focus({preventScroll:true});
