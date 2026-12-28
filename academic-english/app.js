@@ -41,7 +41,7 @@ function setView(v){view=v; $('#app').classList.toggle('reading',v==='reader'); 
 function newQuiz(){const p=pool(); if(!p.length)return; qLocked=false; $('#feedback').textContent=''; $('#feedback').className='feedback'; $('#qNext').classList.add('hidden'); qItem=p[Math.floor(Math.random()*p.length)]; $('#qWord').textContent=state.direction==='enpl'?qItem.en:qItem.pl; const correct=state.direction==='enpl'?qItem.pl:qItem.en; const wrong=[...new Set((p.length<4?[...p,...DATA]:p).map(x=>state.direction==='enpl'?x.pl:x.en).filter(t=>t!==correct))].sort(()=>Math.random()-.5).slice(0,3); const opts=[correct,...wrong].sort(()=>Math.random()-.5); const box=$('#qOptions'); box.innerHTML=''; opts.forEach(t=>{const b=document.createElement('button'); b.textContent=t; b.addEventListener('click',()=>answerQuiz(t,correct,b)); box.appendChild(b)})}
 function answerQuiz(chosen,correct,btn){if(qLocked)return; qLocked=true; state.total++; if(chosen===correct){state.correct++; if(!state.known.includes(qItem.i))state.known.push(qItem.i); state.review=state.review.filter(i=>i!==qItem.i); $('#feedback').textContent='Dobrze.'; $('#feedback').className='feedback good'}else{if(!state.review.includes(qItem.i))state.review.push(qItem.i); state.known=state.known.filter(i=>i!==qItem.i); $('#feedback').textContent='Nie. Poprawnie: '+correct; $('#feedback').className='feedback bad'} [...$('#qOptions').children].forEach(b=>{b.disabled=true;if(b.textContent===correct)b.style.borderColor='var(--good)'}); $('#qNext').classList.remove('hidden'); updateStats(); save()}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
-function renderList(){const q=$('#search').value.trim().toLowerCase(); const arr=pool().filter(x=>!q||[x.en,x.pl,x.e,x.p].some(v=>v.toLowerCase().includes(q))); $('#results').innerHTML=arr.map(x=>`<div class="item"><div class="tag">${esc(x.cat)}</div><div class="pair">${esc(x.en)} → ${esc(x.pl)}</div><div class="small"><b>EN:</b> ${esc(x.e)}<br><b>PL:</b> ${esc(x.p)}</div></div>`).join('')||'<div class="small">Brak wyników.</div>'; updateStats()}
+function renderList(){const q=$('#search').value.trim().toLowerCase(); const arr=pool().filter(x=>!q||[x.en,x.pl,x.e,x.p].some(v=>v.toLowerCase().includes(q))); $('#results').innerHTML=arr.map(x=>`<div class="item"><div class="tag">${esc(x.cat)}</div><div class="pair">${esc(x.en)} → ${esc(x.pl)}</div><div class="small"><b>EN:</b> ${esc(x.e)}<br><b>PL:</b> ${esc(x.p)}</div>${x.note?`<details><summary>Wyjaśnienie</summary><p>${esc(x.note)}</p></details>`:''}</div>`).join('')||'<div class="small">Brak wyników.</div>'; updateStats()}
 if(!$('#whyBtn'))$('#backArea .row').insertAdjacentHTML('beforebegin','<button id="whyBtn" hidden>Dlaczego tak?</button><p class="hidden" id="whyBox"></p>');
 setupReader();
 $$('.tab').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
@@ -812,7 +812,7 @@ function setupReader(){
    $('#origin').innerHTML=`<b>${esc(doc.pl)}</b><br>Autorski tekst ćwiczeniowy · ${doc.rows.length} akapitów<br>Terminologia · ${esc(doc.ref)} <a target="_blank" rel="noopener" href="${url('EN')}">EN</a> / <a target="_blank" rel="noopener" href="${url('PL')}">PL</a>`;
   }
   article.innerHTML=doc.rows.map(([e,p,notes],i)=>`<div class="line"><div>${doc.labels?'<div class="small" style="color:var(--accent);margin-bottom:8px">'+esc(doc.labels[i])+'</div>':''}<div class="english" lang="en" data-index="${i}"></div><button class="translation" aria-expanded="${db.both}">${i+1} · ${db.both?'Ukryj PL':'Pokaż PL'}</button></div><div class="polish" ${db.both?'':'hidden'}>${esc(p)}</div>${notes?`<details class="notes"><summary>Pojęcia i konstrukcje (${notes.length})</summary>${notes.map(([term,meaning,why],n)=>`<div class="note"><b lang="en">${esc(term)}</b> → ${esc(meaning)}<p>${esc(why)}</p><button data-row="${i}" data-note="${n}">+ Do słownika</button></div>`).join('')}</details>`:''}</div>`).join('')+(doc.q?`<details class="item"><summary>${esc(doc.q)}</summary>${esc(doc.a)}</details>`:'');
-  $$('.english').forEach(paint)
+  article.querySelectorAll('.english').forEach(paint)
  }
  function paint(el){
   const i=+el.dataset.index,e=doc.rows[i][0];
@@ -823,28 +823,33 @@ function setupReader(){
   }
   el.innerHTML=html+tokens(e.slice(start))
  }
- function openMark(el,start,end){
-  const row=+el.dataset.index,[e,p]=doc.rows[row],en=e.slice(start,end);
-  const old=db.marks.find(m=>m.doc===doc.id&&m.row===row&&m.start<end&&m.end>start);
+ function openMark(el,start,end,source=doc,after=()=>paint(el)){
+  const row=+el.dataset.index,[e,p]=source.rows[row],en=e.slice(start,end);
+  const old=db.marks.find(m=>m.doc===source.id&&m.row===row&&m.start<end&&m.end>start);
   if(old&&(old.start!==start||old.end!==end))return alert('Zaznaczenie obejmuje zapisane hasło. Usuń je, aby zmienić zakres.');
-  const local=doc.rows[row][2]?.find(x=>x[0].toLowerCase()===en.toLowerCase());
+  const local=source.rows[row][2]?.find(x=>x[0].toLowerCase()===en.toLowerCase());
   const hint=old?.pl||local?.[1]||db.marks.find(m=>m.en.toLowerCase()===en.toLowerCase())?.pl||glossary.get(en.toLowerCase())||'';
-  edit.innerHTML=`<form><div class="tag">Moje teksty · EN → PL</div><h2>${esc(en)}</h2>${local?'<p>'+esc(local[2])+'</p>':''}<p>${esc(p)}</p>
+  edit.innerHTML=`<form><div class="tag">${source.id.startsWith("dialogue-")?"Debata":"Moje teksty"} · EN → PL</div><h2>${esc(en)}</h2>${local?'<p>'+esc(local[2])+'</p>':''}<p>${esc(p)}</p>
   <label>Znaczenie w tym zdaniu<input id="meaning" placeholder="Wpisz polski odpowiednik" value="${esc(hint)}"></label>
   <div class="small">Możesz zostawić puste pole. Na odwrocie fiszki zobaczysz wtedy cały polski fragment.</div>
   <div class="row"><button class="primary">Zapisz do słownika</button><button type="button" class="cancel">Anuluj</button>${old?'<button type="button" id="removeMark">Usuń</button>':''}</div></form>`;
   function commit(remove){
    const before=db.marks;
-   const m={note:local?.[2],uid:old?.uid||id(),doc:doc.id,row,start,end,en,pl:$('#meaning').value.trim(),e,p};
+   const m={note:local?.[2],uid:old?.uid||id(),doc:source.id,row,start,end,en,pl:$('#meaning').value.trim(),e,p};
    db.marks=before.filter(x=>x!==old);if(!remove)db.marks.push(m);
    if(!persist()){db.marks=before;return}
    if(old){for(const k of ['known','review'])state[k]=state[k].filter(x=>x!==old.uid);save()}
-   edit.close();paint(el);$('#study').textContent='Fiszki ('+db.marks.length+')';$('#study').disabled=!db.marks.length
+   edit.close();$('#study').textContent='Fiszki ('+db.marks.length+')';$('#study').disabled=!db.marks.length;after();updateStats()
   }
   edit.querySelector('form').onsubmit=ev=>{ev.preventDefault();commit(false)};
   if(old)$('#removeMark').onclick=()=>commit(true);
   edit.showModal()
  }
+ // Dialogue terms use precisely the reader's existing storage, editor and flashcards.
+ window.academicDialogueVocabulary={
+  saved:(source,row,start,end)=>db.marks.some(m=>m.doc===source.id&&m.row===row&&m.start===start&&m.end===end),
+  open:(source,row,start,end,after)=>openMark({dataset:{index:row}},start,end,source,after)
+ };
  edit.onclick=ev=>{if(ev.target.matches('.cancel'))edit.close()};
  function offset(el,node,pos){const r=document.createRange();r.selectNodeContents(el);r.setEnd(node,pos);return r.toString().length}
  document.addEventListener('selectionchange',()=>{
