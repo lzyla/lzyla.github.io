@@ -1,0 +1,24 @@
+.law-study{border:1px solid #9db8b1;border-left:4px solid #26675f;background:#f3f8f6;padding:clamp(16px,3vw,26px);border-radius:8px;margin:20px 0;color:#253935;scroll-margin-top:100px}
+.law-kicker{font-size:.7rem;letter-spacing:.075em;font-weight:700;color:#24655f;margin-bottom:12px}
+.law-study h3{font-size:clamp(1.3rem,3vw,1.9rem);margin:0 0 18px;line-height:1.2;color:#173d42}
+.law-study h4{font-size:1.05rem;margin:20px 0 6px;font-weight:700;color:#173d42}
+.law-study p{line-height:1.72;font-size:1rem;margin:0 0 12px}
+.law-study .small-note{font-size:.82rem;color:#596b66;line-height:1.5;margin:16px 0 10px}
+.law-reading{font-style:italic}
+.law-question{border-top:1px solid #b9ccc6;border-bottom:1px solid #b9ccc6;padding:12px 0;margin-top:16px}
+.law-question summary,.law-overview summary{cursor:pointer;font-weight:700;color:#173d42}
+.law-question p{padding:10px 0 0;margin:0}
+.law-overview{padding:16px 20px;background:#f3f8f6;border:1px solid #c2d5ce;border-radius:8px;margin-bottom:24px;color:#253935;line-height:1.65}
+.law-overview p{margin:0 0 10px}
+.law-overview details{border-top:1px solid #c2d5ce;margin-top:10px;padding-top:10px}
+.law-overview details p{margin:10px 0}
+.law-related{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.law-chip{border:1px solid #9db8b1;border-radius:5px;padding:5px 9px;color:#174e49;background:#fff;text-decoration:none;font-size:.88rem}
+.law-chip:hover,.law-list-item:hover{background:#e8f3ef}
+.law-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.law-list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border:1px solid #c6d6d1;border-radius:7px;background:#fff;text-decoration:none;color:#173d42}
+.law-list-item h3{font-size:1.1rem;margin:4px 0}
+.law-list-item small{font-size:.76rem;color:#456a63}
+.law-list-item p{margin:0;line-height:1.4;color:#425650}
+.law-page-detail{max-width:900px;margin:auto}
+@media(max-width:600px){.law-search{flex-wrap:wrap}.law-search .search-box,.law-search select{width:100%;min-width:0}.law-index{grid-template-columns:1fr}}
