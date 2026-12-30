@@ -1,7 +1,7 @@
-const CACHE='legal-english-v20';
+const CACHE='legal-english-v21';
 const SCOPE=self.registration.scope;
 const index=new URL('index.html',SCOPE).href;
-const scripts=['data1','data2','data3','data4','app','debate','video-academy'].map(name=>name+'.js?v=20');
+const scripts=['data1','data2','data3','data4','app','debate','video-academy'].map(name=>name+'.js?v=21');
 const assets=[index,...scripts,'manifest.webmanifest','icon-192.png','icon-512.png'].map(path=>new URL(path,SCOPE).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
@@ -20,7 +20,7 @@ async function documentResponse(request){
   if(fresh.ok){
    const html=await fresh.clone().text();
    const v=html.match(/debate[.]js[?]v=(\d+)/);
-   if(v&&Number(v[1])>=20)return fresh;
+   if(v&&Number(v[1])>=21)return fresh;
   }
   return fallback||fresh
  }catch(e){if(fallback)return fallback;throw e}

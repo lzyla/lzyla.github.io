@@ -672,6 +672,18 @@ setView=function(v){
  if(v!=='debate'&&run)end();original(v);panel.classList.toggle('hidden',v!=='debate');find('app').classList.toggle('debating',v==='debate');
  if(v==='debate')refresh()
 };
+
+window.academicPronunciation=async payload=>{
+ if(!access)throw Error('access');
+ const url=new URL('/api/pronunciation',debateURL);
+ const result=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','x-academic-access':access},body:JSON.stringify(payload),signal:AbortSignal.timeout(35000)});
+ if([404,503].includes(result.status))throw Error('not-deployed');
+ if(result.status===403)throw Error('forbidden');
+ if(result.status===429)throw Error('quota');
+ if(!result.ok)throw Error('upstream');
+ return result.json();
+};
+
 window.academicVideoCoach=context=>{if(run)end();videoLesson=context;plan.mode=6;setView('debate');openPage('Talk');say('Materiał Video Academy gotowy. Rozpocznij rozmowę z istniejącym API lub ćwiczenie bez API.');};
 tab.onclick=()=>setView('debate');
 if(location.hash==='#debata')setView('debate')
