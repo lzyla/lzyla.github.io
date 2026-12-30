@@ -98,3 +98,23 @@ footer{padding:15px 39px;border-top:1px solid var(--line);color:var(--muted);fon
 .mobile-lesson-picker{display:none}.lesson-pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:22px;border-top:1px solid var(--line);margin-top:24px}.course-index .lesson-list .lesson-link{min-height:84px}.course-index .lesson-list .lesson-link .pill{white-space:nowrap}
 @media(min-width:1200px){.course-index .lesson-list{max-height:calc(100dvh - 180px);overflow-y:auto;scrollbar-width:thin;padding-right:3px;overscroll-behavior:contain}.course-index .lesson-list .lesson-link{min-height:85px}}
 @media(max-width:1199px){.mobile-lesson-picker{display:grid;margin-top:12px}.course-index .lesson-list{display:none}.course-index{padding-bottom:16px}.lesson-pagination button{white-space:normal}}
+
+/* Full course units: reading, explanation and active recall. */
+.lesson-section{scroll-margin-top:calc(var(--header-height) + 52px)}
+.lesson-section h3{margin-top:24px;margin-bottom:8px;font-size:18px}
+.lesson-goal{font-size:17px;line-height:1.55;border-left:3px solid var(--green);padding-left:12px}
+.lesson-transcript,.lesson-section details{margin:12px 0}
+.lesson-section details summary{cursor:pointer;font-weight:600}
+.reading-text{font-size:20px;line-height:1.8;white-space:pre-line}
+.lesson-section textarea{width:100%;min-height:74px;resize:vertical;font:inherit;line-height:1.5;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.lesson-task{padding:14px 0;border-bottom:1px solid var(--line)}
+.lesson-task p{font-size:17px;line-height:1.5;margin:0 0 9px}
+.exercise-input{display:flex;align-items:center;gap:8px}
+.exercise-input input{flex:1;min-width:0}
+.exercise-input button{flex:none}
+.task-feedback{display:block;font-size:13px;margin:6px 0;color:var(--muted)}
+.blank{color:var(--green);letter-spacing:1px}
+.grammar-explanation{border-left:3px solid var(--green);padding-left:14px;margin:22px 0}
+.grammar-explanation h3{margin:0 0 7px}
+@media(min-width:1200px){.course-index{grid-row:2/8}}
+@media(max-width:520px){.reading-text{font-size:18px;line-height:1.7}.lesson-section .list-row{flex-wrap:wrap}.lesson-section .list-row .actions{width:100%;justify-content:flex-start}.lesson-section .list-row .actions button{flex:0 1 auto}.lesson-tabs{gap:16px}.lesson-tabs button{font-size:13px}}
