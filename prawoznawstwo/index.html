@@ -1,0 +1,204 @@
+<!doctype html><html lang=pl><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Prawoznawstwo · Słownik do nauki</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#183b34;font:16px/1.53 system-ui,sans-serif}main,header{max-width:980px;margin:auto;padding:0 24px}header{position:relative;padding-top:30px;padding-bottom:24px;overflow:hidden}h1,h2,.term{font:normal clamp(32px,6vw,58px)/1.12 Georgia,serif;margin:12px 0;letter-spacing:-.03em}h2{font-size:32px}.tag,small{font:bold 12px/1.5 system-ui;color:#975024;letter-spacing:.08em;text-transform:uppercase}svg{position:absolute;right:26px;bottom:0;width:220px;color:#996440}progress{display:block;width:min(60%,350px);height:7px;accent-color:#196453;margin-top:8px}nav{display:flex;gap:26px;border-block:1px solid #cccfc4;margin-bottom:20px}button,input,select{font:inherit;color:inherit;background:transparent;border:0;padding:12px;cursor:pointer;border-radius:8px}button:hover{background:#e5ebe1}nav button{padding:14px 0;border-radius:0;font-weight:600;border-bottom:3px solid transparent}nav .on{border-color:#b6582a;color:#97431b}input,select,.choice{border:1px solid #bcc8bd;background:#fffefa;min-width:0;width:100%}input{cursor:text}section{display:flex;gap:10px;flex-wrap:wrap}select{flex:1}#filter{max-width:200px}#query{margin-bottom:10px}.bar{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#536861;margin:12px 0}.row{display:flex;align-items:flex-start;border-top:1px solid #d5d9cf;gap:6px;padding:4px 0}.row>div{flex:1;min-width:0}.open{text-align:left;width:100%;display:flex;align-items:center;gap:12px;padding:14px 0}.term{font-size:23px;margin:0;flex:1;letter-spacing:-.01em}.num{font:13px monospace;color:#8e6344}.star{font-size:24px;color:#97431b;padding:8px}.body{max-width:710px;margin:0 0 18px 36px}.body p,article p{font-size:18px}aside{background:#e6ede5;padding:16px;border-left:3px solid #34725e;margin:15px 0}article{padding:clamp(16px,4vw,36px);background:#fffefa;border:1px solid #dadcd2;border-radius:14px;margin:20px auto;max-width:760px}article button,.body button{border:1px solid #b5c8bb}.primary,.primary:hover{color:white;background:#185648}.choice{display:block;margin:10px 0;text-align:left}.good,.good:hover{background:#dbefdc;border-color:#488358}.bad,.bad:hover{background:#ffe5d9;border-color:#b45830}button:disabled{cursor:default}footer{margin:36px 0;padding:18px 0 40px;border-top:1px solid #ccccbf;color:#50655f;font-size:14px}a{color:#196453}summary{cursor:pointer}#warn{color:#91391d}.muted{color:#566a61}#out{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #c67435}
+@media(max-width:650px){main,header{padding-inline:16px}header{padding-top:20px}svg{width:93px;right:-12px}nav{gap:0;justify-content:space-around}nav button{flex:1}#filter{max-width:44%}select{padding:12px 4px;font-size:14px}.term{font-size:21px}.body{margin-left:0}.num{font-size:11px}.open{gap:8px}.star{padding-inline:5px}h2{font-size:27px}}
+</style>
+<header><svg viewBox="0 0 210 166" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="128" cy="67" r="52" fill="#edcfac" stroke="none"/><g id="arches"></g><path d="M5 165H210"/></svg><div class=tag>Studium prawa · 01</div><h1>Prawoznawstwo</h1><div id=stat></div><progress id=meter></progress></header>
+<main><nav><button>Słownik</button><button>Fiszki</button><button>Quiz</button></nav>
+<section><select id=topic aria-label="Dział"><option value="">Wszystkie działy</option></select><select id=filter aria-label="Zestaw"><option value="">Wszystkie hasła</option><option value=f>★ Zapisane</option><option value=r>Do powtórki</option><option value=k>Umiem</option><option value=n>Nowe</option></select></section>
+<p id=warn hidden>Przeglądarka blokuje zapis. Postępy pozostaną tylko do zamknięcia strony.</p>
+<div id=search><div class=bar></div><input id=query type=search placeholder="Szukaj w hasłach i definicjach…" aria-label="Wyszukaj"></div>
+<div id=out></div>
+<footer><details><summary>Jak się uczyć i gdzie czytać dalej?</summary><p>Gwiazdka zapisuje hasło. Wybierz dział i zestaw przed rozpoczęciem sesji. Wyszukiwarka działa tylko w słowniku. Fiszki i quiz obejmują do 10 losowych haseł. Ocena fiszki lub ostatnia odpowiedź w quizie ustala status hasła. „Nowe” oznacza hasła jeszcze nieocenione. Zmiana trybu lub filtra rozpoczyna nową sesję. Postępy zapisują się w tej przeglądarce, jeśli zezwala na to jej konfiguracja.</p>
+<p>Definicje są opracowaniem do nauki. Różne szkoły prawa używają tych samych nazw w odmiennych znaczeniach. Dwa poziomy osądu to propozycja analizy nadzoru nad sztuczną inteligencją.</p>
+<p>Po polsku: T. Chauvin, T. Stawecki, P. Winczorek, <i>Wstęp do prawoznawstwa</i>, rozdziały VII–X i XIV–XVI (<a href="https://www.biblos.pk.edu.pl/ST/2022/01/100000337406/100000337406_Chauvin_WstepDoPrawoznawstwa.pdf">spis treści</a>). S. Wronkowska, Z. Ziembiński, <i>Zarys teorii prawa</i>. J. Wróblewski, <i>Sądowe stosowanie prawa</i>.</p>
+<p>Opracowania anglojęzyczne: <a href="https://legaltheorylexicon.com/2004/03/legal_theory_le_3-4/">Solum o regułach i standardach</a> · <a href="https://scholarship.law.duke.edu/dlj/vol42/iss3/2/">Kaplow o konkretyzacji norm</a> · <a href="https://plato.stanford.edu/entries/rights/">Pozycje Hohfelda</a> · <a href="https://plato.stanford.edu/entries/lawphil-nature/">Natura prawa</a></p></details></footer></main>
+<script>
+const $=s=>document.getElementById(s),data=[],topics=[],out=$('out'),key='prawo144.pl.1'
+for(let i=0;i<13;i++)$('arches').innerHTML+='<path d="M'+(12+i*5)+' 166V90a'+(84-5*i)+' '+(84-5*i)+' 0 0 1 '+(168-10*i)+' 0V166"/>'
+for(let l of `#Reguły, zasady i standardy
+Reguła|W teorii projektowania prawa wyznacza z góry przesłanki i konsekwencję. U Dworkina ważna reguła po uwzględnieniu wyjątków rozstrzyga sprawę, jeśli spełniono jej przesłanki.|Kaplow pyta, kiedy sprecyzowano obowiązek. Dworkin pyta, jaką siłę ma racja przy rozstrzyganiu. To dwa różne podziały.
+Standard prawny|Wyznacza kryterium oceny, którego konkretną treść ustala się w znacznej mierze w świetle okoliczności.|Wymóg „odpowiedniego nadzoru” może być prawnie wiążący. Otwartość kryterium i moc wiążąca to odrębne cechy.
+Zasada prawa|W ujęciu Dworkina jest racją o określonej wadze. Może ustąpić innej zasadzie w danej sprawie i nadal obowiązywać.|W polskiej nauce prawa zasadą nazywa się też normę szczególnie doniosłą dla systemu. Zawsze ustal, w jakim znaczeniu autor używa terminu.
+Nakaz optymalizacyjny|U Roberta Alexy’ego wymaga realizacji zasady w możliwie wysokim stopniu, w granicach możliwości faktycznych i prawnych.
+Katalog|Technika wyliczenia przypadków objętych normą. Katalog zamknięty wyczerpuje zakres, a otwarty dopuszcza dalsze przypadki.|Zwrot „w szczególności” zwykle sygnalizuje wyliczenie otwarte.
+Reguła o wyraźnej granicy|Posługuje się łatwo rozpoznawalnym progiem, aby ograniczyć spory o kwalifikację po obu jego stronach.
+Reguła przesądzająca kwalifikację|Po wykazaniu określonej kategorii zachowania przesądza ocenę bez osobnego badania wszystkich jego następstw.
+Standard rozsądności|Wymaga oceny, czy zachowanie da się racjonalnie uzasadnić w danych warunkach.
+Wzorzec rozsądnej osoby|Punkt odniesienia dla oceny zachowania przez porównanie go z tym, czego można oczekiwać od rozsądnej osoby w podobnym położeniu.
+Ocena całokształtu okoliczności|Wymaga łącznego rozpatrzenia istotnych okoliczności. Żadna pojedyncza cecha nie musi z góry rozstrzygać wyniku.
+Test wieloczynnikowy|Porządkuje ocenę za pomocą zestawu wyróżnionych czynników. Ich znaczenie może zależeć od kontekstu.
+Ocena indywidualna|Polega na osobnym rozpatrzeniu cech każdej sprawy, nawet gdy należy ona do szerszej kategorii.
+Konkretyzacja uprzednia|Treść wymagań ustala się przed ocenianym zachowaniem. Według Kaplowa jest to cecha typowa dla reguł.
+Konkretyzacja następcza|Szczegółowe wymagania określa się przy późniejszej ocenie zachowania według wcześniej obowiązującego kryterium.|Trzeba ją odróżniać od wstecznego ustanowienia nowego obowiązku.
+#Budowa norm i przepisów
+Norma prawna|Wypowiedź dyrektywalna wskazująca, kto, w jakich okolicznościach i jak ma postąpić. W szerszych ujęciach obejmuje też normy przyznające kompetencje.|Normę można odtworzyć z kilku przepisów. Ten sam przepis może współtworzyć wiele norm.
+Przepis prawny|Wyodrębniony fragment tekstu aktu prawnego, z którego w drodze wykładni odtwarza się treść norm.
+Adresat normy|Podmiot, do którego skierowana jest dyrektywa postępowania.
+Zakres zastosowania normy|Ogół sytuacji, w których dla adresata aktualizuje się nakaz lub zakaz.
+Zakres normowania normy|Zbiór zachowań, które norma nakazuje albo których zakazuje.
+Hipoteza normy|W ujęciu trójczłonowym określa adresata i warunki, w których norma znajduje zastosowanie.
+Dyspozycja normy|W ujęciu trójczłonowym wyznacza wymagane, zakazane lub dozwolone zachowanie.
+Sankcja|Przewidziana prawem dolegliwość lub inna ujemna konsekwencja naruszenia normy.|Model norm sprzężonych rozdziela obowiązek zachowania i obowiązek reakcji na naruszenie.
+Dyrektywa postępowania|Wypowiedź, która ma kierować zachowaniem adresata. Termin ma tu znaczenie teoretyczne, odrębne od nazwy aktu prawa Unii.
+Wytyczna|Wskazówka ukierunkowująca praktykę lub interpretację. Jej moc zależy od podstawy prawnej i relacji między autorem a adresatem.
+Klauzula generalna|Odesłanie do ocen lub kryteriów pozaprawnych, takich jak dobre obyczaje, pozwalające uwzględnić kontekst.|Pojęcie niedookreślone może wymagać doprecyzowania bez odsyłania do pozaprawnego systemu ocen.
+Pojęcie niedookreślone|Wyrażenie, którego treść wymaga doprecyzowania podczas stosowania prawa, np. „istotne zagrożenie”.
+Definicja legalna|Wiążące ustalenie znaczenia wyrażenia przez prawodawcę w określonym zakresie.
+Domniemanie prawne|Nakazuje przyjąć określony wniosek po wykazaniu przesłanki. Domniemanie wzruszalne można obalić w przewidziany sposób.
+Fikcja prawna|Nakazuje dla określonych skutków traktować sytuację tak, jakby zachodził pewien stan rzeczy, nawet gdy wiadomo, że jest inaczej.
+Norma kompetencyjna|Określa, kto i pod jakimi warunkami może przez czynność konwencjonalną kształtować sytuację prawną.|Sama techniczna zdolność wydania polecenia nie daje kompetencji prawnej.
+Czynność konwencjonalna|Zachowanie, któremu reguły danej praktyki nadają swoiste znaczenie, np. oddanie głosu w głosowaniu.
+Norma sankcjonowana|Wyznacza zachowanie pierwotnego adresata. Jej naruszenie może uruchomić normę sankcjonującą.
+Norma sankcjonująca|W modelu norm sprzężonych nakazuje właściwemu podmiotowi reakcję na naruszenie normy sankcjonowanej.
+Metanorma|Norma dotycząca innych norm, np. określająca sposób ich ustanawiania lub uchylania.
+Reguła pierwotna|U Harta wyznacza obowiązki dotyczące zachowań ludzi.
+Reguła wtórna|U Harta określa, jak rozpoznawać, zmieniać lub autorytatywnie stosować reguły pierwotne.
+Reguła uznania|U Harta praktyka akceptowana przez urzędników jako wzorzec identyfikowania obowiązujących norm systemu.
+Reguła zmiany|U Harta określa, kto i w jakim trybie może wprowadzać, zmieniać lub uchylać reguły.
+Reguła orzekania|U Harta wyznacza podmioty i procedury autorytatywnego ustalania, czy doszło do naruszenia reguły.
+Norma bezwzględnie wiążąca|Strony nie mogą skutecznie wyłączyć jej zastosowania własnym porozumieniem.
+Norma względnie wiążąca|Znajduje zastosowanie, gdy strony nie uregulowały danej kwestii inaczej. Nazywana też dyspozytywną.
+Norma wzruszalna|W teorii rozumowań norma, której typowa konsekwencja może ustąpić po ujawnieniu wyjątku lub silniejszej racji.|Odróżnij obalalność wniosku od swobody stron do odmiennego ułożenia stosunku prawnego.
+#Pozycje prawne Hohfelda
+Roszczenie|Uprawnienie A wobec B do określonego zachowania B. Odpowiada mu obowiązek B wobec A.
+Obowiązek|Powinność działania lub zaniechania. W relacyjnym schemacie Hohfelda odpowiada roszczeniu drugiej strony.
+Wolność|Brak obowiązku powstrzymania się od działania wobec drugiej strony. Odpowiada jej brak roszczenia tej strony o zaniechanie.|Sama wolność działania nie przesądza, czy inni muszą pomóc w jego realizacji.
+Brak roszczenia|Pozycja podmiotu, który nie może na podstawie danej relacji żądać od drugiej strony określonego zachowania. Korelat wolności.
+Kompetencja|Zdolność do zmiany sytuacji prawnej przez dokonanie prawnie doniosłej czynności. Korelatem jest podległość.
+Podległość|Sytuacja tego, czyją pozycję prawną inny podmiot może zmienić w ramach swojej kompetencji.|W tym schemacie podległość nie oznacza obowiązku naprawienia szkody.
+Immunitet|Ochrona przed określoną zmianą pozycji prawnej przez inny podmiot, któremu w tym zakresie brakuje kompetencji.
+Brak kompetencji|Niemożność wywołania danej zmiany prawnej przez własną czynność. Odpowiada jej immunitet drugiej strony.
+Korelat|Pozycja drugiej strony opisująca tę samą relację z przeciwnej perspektywy.|Roszczenie i obowiązek są korelatami. Roszczenie i brak roszczenia są przeciwieństwami po tej samej stronie.
+#System prawa
+System prawa|Uporządkowany zbiór norm powiązanych treściowo i przez reguły ich tworzenia.
+Hierarchia norm|Porządek nadrzędności i podporządkowania norm, istotny dla oceny zgodności i rozwiązywania kolizji.
+Obowiązywanie prawa|Status normy jako wiążącej według przyjętych kryteriów, w określonym czasie, miejscu i wobec danych adresatów.
+Ważność normy|Spełnienie przyjętych w danej teorii warunków przynależności do systemu. Bywa utożsamiana z obowiązywaniem.
+Skuteczność prawa|Stopień, w jakim adresaci przestrzegają prawa lub regulacja osiąga cele, zależnie od przyjętej miary.|Wysoki poziom przestrzegania przepisu może współistnieć z niską realizacją jego celu.
+Spójność systemu prawa|Postulat zgodności norm między sobą oraz ich powiązania wspólnymi racjami.
+Zupełność systemu prawa|W określonym zakresie oznacza możliwość znalezienia rozstrzygnięcia prawnego dla każdego relewantnego zagadnienia.
+Luka prawna|Brak rozstrzygnięcia wymaganego przez konstrukcję systemu. Samo niezadowolenie z regulacji może wskazywać jedynie na lukę aksjologiczną.
+Kolizja norm|Sytuacja, gdy zastosowanie kilku norm prowadzi do wymagań, których nie da się łącznie zrealizować w danym zakresie.
+Reguła kolizyjna|Dyrektywa pierwszeństwa w razie konfliktu norm, oparta np. na hierarchii, szczególności lub czasie ustanowienia.
+Źródła prawa|W znaczeniu formalnym uznane formy lub fakty prawotwórcze. Źródła poznania prawa to z kolei miejsca, gdzie ustala się jego treść.
+Prawo twarde|Określenie instrumentów prawnie wiążących w danym porządku. Mogą zawierać zarówno ścisłe reguły, jak i otwarte standardy.
+Prawo miękkie|Instrumenty, które nie wiążą tak jak przepisy prawa, lecz mogą wpływać na wykładnię i praktykę, np. zalecenia.|Nawet bardzo dokładna instrukcja może mieć jedynie charakter zalecenia.
+System statyczny|U Kelsena typ systemu, w którym treść norm niższych daje się wyprowadzić z treści norm nadrzędnych.
+System dynamiczny|U Kelsena typ systemu, w którym o ważności normy decyduje jej ustanowienie na podstawie upoważnienia wyższego rzędu.
+#Stosowanie prawa i osąd
+Stosowanie prawa|Ustalanie konsekwencji prawnych dla konkretnej sytuacji przez uprawniony podmiot na podstawie obowiązujących norm.
+Subsumpcja|Przyporządkowanie ustalonego stanu faktycznego do zakresu zastosowania odtworzonej normy.|Wykładnia ustala sens normy. Subsumpcja odpowiada na pytanie, czy ustalone fakty spełniają jej przesłanki.
+Osąd|Zdolność lub czynność oceny racji, faktów i ich znaczenia dla rozstrzygnięcia. Może być potrzebny także przy jednej prawnie dopuszczalnej odpowiedzi.
+Uznanie|Prawnie pozostawiona możliwość wyboru między dopuszczalnymi rozstrzygnięciami.|Trudność ustalenia odpowiedzi i prawne upoważnienie do wyboru to odmienne kwestie.
+Luz decyzyjny|Przestrzeń wyboru przy podejmowaniu decyzji, wynikająca m.in. z języka norm, oceny dowodów lub przyznanego uznania.
+Ważenie racji|Porównywanie znaczenia konkurujących racji w danych warunkach w celu uzasadnienia pierwszeństwa jednej z nich.
+Test ważenia|Uporządkowany sposób ustalania, która z konkurujących wartości powinna w danych warunkach przeważyć i dlaczego.
+Konkretyzacja normy|Doprecyzowanie ogólnego wymagania z uwzględnieniem okoliczności jego zastosowania.
+Indywidualizacja normy|Wskazanie imiennie lub jednoznacznie oznaczonego adresata rozstrzygnięcia.|Indywidualność dotyczy adresata, a konkretność zachowania w określonej sytuacji.
+Rozumowanie praktyczne|Rozważanie racji prowadzące do wniosku, co należy uczynić lub jaką decyzję podjąć.
+Rozumowanie obalalne|Wnioskowanie, w którym nowe informacje mogą uzasadniać wycofanie wniosku mimo zachowania dawnych przesłanek.
+Formalizm prawniczy|Rodzina stanowisk podkreślających możliwość i wartość rozstrzygania na podstawie ustalonych form prawnych i reguł.
+Decyzjonizm|Pogląd eksponujący samodzielne znaczenie aktu decyzji w tworzeniu lub utrzymywaniu porządku, zwłaszcza w sytuacji wyjątku. Kojarzony z Carlem Schmittem.
+Automatyzm decyzyjny|Sposób rozstrzygania, w którym wynik jest przyjmowany bez niezależnej oceny indywidualnych racji.|Może wystąpić także wtedy, gdy człowiek rutynowo zatwierdza każde wskazanie systemu.
+Uzasadnienie wewnętrzne|Wykazanie, że rozstrzygnięcie wynika z przyjętych przesłanek według poprawnego schematu wnioskowania.
+Uzasadnienie zewnętrzne|Wykazanie, dlaczego należy przyjąć same przesłanki, np. określoną wykładnię i ustalenia faktyczne.
+Łatwy przypadek|Sprawa, w której przyjęte reguły i praktyka pozwalają ustalić wynik bez poważnego sporu interpretacyjnego.
+Trudny przypadek|Sprawa wymagająca uzasadnienia wyboru między konkurującymi interpretacjami, zasadami lub sposobami kwalifikacji.
+Decyzja walidacyjna|Ustalenie, które normy obowiązują i mogą stanowić podstawę rozstrzygnięcia.
+Decyzja interpretacyjna|Przyjęcie określonego rozumienia przepisów po rozważeniu argumentów wykładni.
+Decyzja dowodowa|W modelu stosowania prawa ustalenie, które twierdzenia o faktach uznać za wykazane.
+Decyzja subsumpcyjna|Rozstrzygnięcie, czy ustalony stan faktyczny mieści się w zakresie danej normy.
+Osąd pierwszego rzędu|W proponowanym modelu analizy nadzoru człowiek ocenia treść konkretnego wyniku przedstawionego przez system.
+Osąd drugiego rzędu|W proponowanym modelu człowiek ocenia zasadność powierzenia systemowi całej kategorii decyzji i warunki takiego powierzenia.|To rozróżnienie badawcze przydatne do referatu. Samo w sobie nie przesądza, jaki nadzór nakazuje prawo.
+#Wykładnia i język
+Wykładnia prawa|Proces ustalania znaczenia tekstu prawnego i odtwarzania z niego norm. Termin oznacza też wynik tego procesu.
+Wykładnia językowa|Ustala znaczenie tekstu na podstawie słownictwa, składni i kontekstu językowego, w tym definicji legalnych.
+Wykładnia systemowa|Uwzględnia miejsce przepisu w akcie i systemie oraz jego związki z innymi normami.
+Wykładnia funkcjonalna|Odwołuje się do funkcji regulacji, jej skutków oraz kontekstu społecznego i aksjologicznego.
+Wykładnia celowościowa|Poszukuje znaczenia w świetle celu regulacji. Często jest ujmowana jako odmiana wykładni funkcjonalnej.
+Tekstualizm|Podejście przyznające pierwszeństwo publicznie dostępnemu znaczeniu uchwalonego tekstu odczytanego w kontekście.
+Oryginalizm|Rodzina teorii konstytucyjnych przywiązujących szczególną wagę do znaczenia konstytucji w okresie jej przyjęcia.|Jedna z odmian bada pierwotne publiczne znaczenie tekstu. Inna odwołuje się do intencji twórców.
+Intencjonalizm|Przyznaje szczególne znaczenie zamiarom twórców interpretowanego aktu.
+Hermeneutyka prawnicza|Bada rozumienie prawa jako proces, w którym interpretator odczytuje część przez całość, a całość przez części, uwzględniając własne założenia.
+Otwarta tekstowość prawa|Opisana przez Harta możliwość pojawiania się nowych sytuacji, w których utrwalone użycie terminu nie przesądza jego zastosowania.
+Nieostrość|Występowanie przypadków granicznych mimo posługiwania się jednym znaczeniem wyrażenia.
+Wieloznaczność|Możliwość przypisania wyrażeniu więcej niż jednego odrębnego znaczenia.|Przy wieloznaczności wybierasz sens słowa. Przy nieostrości znasz sens, lecz trudno ustalić jego granice.
+Niedookreśloność prawa|Sytuacja, gdy dostępne materiały prawne i przyjęte metody nie wyznaczają jednoznacznie wyniku.
+Język prawny|Język, w którym formułuje się teksty aktów normatywnych.
+Język prawniczy|Język wypowiedzi o prawie, używany m.in. w komentarzach, analizach i uzasadnieniach orzeczeń.
+#Projektowanie regulacji
+Regulacja oparta na regułach|Wyznacza z góry konkretne wymogi zachowania, ułatwiając sprawdzenie zgodności z nimi.
+Regulacja oparta na zasadach|Określa nadrzędne wymagania i pozostawia adresatom dobór sposobu ich realizacji.|W polityce regulacyjnej termin „zasada” nie musi odpowiadać ścisłemu pojęciu zasady u Dworkina.
+Regulacja oparta na standardach|Wykorzystuje otwarte kryteria oceny, których spełnienie zależy od kontekstu działania.
+Regulacja oparta na ryzyku|Różnicuje intensywność obowiązków lub nadzoru w zależności od prawdopodobieństwa i wagi możliwej szkody.
+Regulacja oparta na rezultatach|Określa wymagany efekt, pozostawiając adresatom swobodę wyboru środków jego osiągnięcia.
+Samoregulacja|Uczestnicy danej dziedziny sami tworzą i utrzymują reguły własnego działania.
+Współregulacja|Władza publiczna i podmioty pozapaństwowe dzielą zadania związane z tworzeniem lub wykonywaniem reguł.
+Metaregulacja|Oddziałuje na sposób, w jaki organizacje same ustanawiają, monitorują i doskonalą wewnętrzne mechanizmy kontroli.
+Regulacja responsywna|Dostosowuje reakcję nadzorcy do postawy i zachowania adresata, przewidując możliwość stopniowej eskalacji interwencji.
+Zwinne zarządzanie regulacyjne|Opiera aktualizację reguł i praktyk na krótkich cyklach zbierania informacji, oceny i dostosowania do zmian.
+Zarządzanie eksperymentalne|Łączy wspólne cele z lokalnym doborem środków, porównywaniem wyników i okresową rewizją celów oraz metod.
+Regulacja przez projektowanie|Kształtuje zachowania przez wbudowanie wymagań w konstrukcję produktu, procedury lub otoczenia.
+Regulacja za pomocą kodu|Wykorzystuje oprogramowanie do technicznego wyznaczenia tego, co użytkownik może zrobić.|Kod może blokować czynność niezależnie od tego, czy prawo jej zakazuje. Możliwość techniczna i dozwolenie prawne to różne kwestie.
+#Koncepcje prawa
+Ontologia prawa|Pyta, czym jest prawo i w jaki sposób istnieją normy, uprawnienia i instytucje prawne.
+Pozytywizm prawniczy|Rodzina teorii wiążących istnienie i treść prawa z faktami społecznymi. Moralna słuszność nie jest sama przez się warunkiem obowiązywania każdej normy.
+Pozytywizm inkluzywny|Dopuszcza, że społecznie przyjęte kryteria obowiązywania prawa mogą odsyłać do ocen moralnych.
+Pozytywizm ekskluzywny|Wymaga możliwości identyfikacji prawa na podstawie źródeł społecznych bez rozstrzygania o moralnej trafności norm.
+Prawo naturalne|Rodzina koncepcji odwołujących się do obiektywnych racji moralnych lub rozumu praktycznego przy wyjaśnianiu natury i mocy wiążącej prawa.
+Realizm prawniczy|Nurt badający, jak organy rzeczywiście podejmują decyzje oraz jakie czynniki poza tekstem norm wpływają na rozstrzygnięcia.
+Normatywizm Kelsena|Analizuje prawo jako porządek powinności, w którym ważność normy wyjaśnia się przez odwołanie do normy wyższej i ostatecznie założonej normy podstawowej.
+Interpretacjonizm Dworkina|Ustala treść prawa poprzez interpretację, która zarazem odpowiada historii praktyki instytucjonalnej i najlepiej ją moralnie uzasadnia.
+Instytucjonalizm prawniczy|Wyjaśnia prawo przez instytucje i fakty, które istnieją dzięki społecznym praktykom i regułom nadającym im znaczenie.
+Pluralizm prawny|Wskazuje na współistnienie wielu porządków prawnych w tej samej przestrzeni społecznej.
+Prawo jako fakt społeczny|Perspektywa badająca prawo przez obserwowalne praktyki, przekonania i zachowania uczestników życia społecznego.
+Prawo jako system norm|Perspektywa rekonstruująca prawo przez treść powinności i relacje między normami.
+#Dyscypliny prawoznawstwa
+Prawoznawstwo|Ogół nauk badających prawo, jego treść, podstawy, historię i funkcjonowanie społeczne.
+Teoria prawa|Bada ogólne pojęcia, budowę i mechanizmy działania prawa ponad podziałami na gałęzie.
+Analityczna teoria prawa|Precyzuje pojęcia prawne i bada związki między nimi przez analizę ich znaczenia oraz struktury logicznej.
+Filozofia prawa|Bada podstawowe pytania o naturę, poznanie, uzasadnienie i wartość prawa.
+Dogmatyka prawa|Rekonstruuje, interpretuje i porządkuje obowiązujące normy danego porządku lub gałęzi prawa.
+Socjologia prawa|Bada prawo jako zjawisko społeczne, w tym przyczyny przestrzegania norm i skutki regulacji.
+Psychologia prawa|Bada procesy poznawcze, emocje i motywacje ludzi uczestniczących w tworzeniu i stosowaniu prawa.
+Ekonomiczna analiza prawa|Wykorzystuje teorię bodźców, kosztów i efektywności do badania skutków rozwiązań prawnych.
+Logika prawnicza|Analizuje poprawność wnioskowań, strukturę argumentów i relacje logiczne między wypowiedziami w prawie.
+Językoznawstwo prawnicze|Bada słownictwo, składnię, znaczenie i użycie języka w komunikacji prawnej.
+Komparatystyka prawnicza|Porównuje instytucje, rozwiązania i kultury prawne, uwzględniając ich funkcje i kontekst.
+Polityka prawa|Bada, jak za pomocą prawa osiągać przyjęte cele i jakie skutki przyniesie wybór środków regulacyjnych.
+Metodologia nauk prawnych|Bada dobór metod, budowę pytań badawczych oraz sposoby uzasadniania i sprawdzania twierdzeń o prawie.
+Historia prawa|Bada przemiany instytucji, źródeł i praktyk prawnych w czasie.
+`.trim().split('\n')){
+if(l.startsWith('#')){topics.push(l.slice(1));$('topic').add(new Option(l.slice(1),topics.length))}
+else {let [t,d,h]=l.split('|');data.push({t,d,h,c:topics.length,i:data.length})}}
+let S={},mode=0,deck=[],at=0,score=0,alpha=false,miss=[]
+try{S=JSON.parse(localStorage.getItem(key)||'{}')}catch{$('warn').hidden=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{$('warn').hidden=false}
+let k=data.filter(x=>S[x.i]?.s=='k').length;$('stat').textContent=k+' z '+data.length+' opanowanych';$('meter').max=data.length;$('meter').value=k}
+function mark(i,s){S[i]??={};if(s)S[i].s=s;else S[i].f=!S[i].f;save()}
+function star(x){return '<button class=star aria-label="Zapisz hasło" aria-pressed="'+!!S[x.i]?.f+'" onclick="mark('+x.i+');if(mode)this.outerHTML=star(data['+x.i+']);else list()">'+(S[x.i]?.f?'★':'☆')+'</button>'}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l')
+function pool(){let f=$('filter').value,c=$('topic').value;return data.filter(x=>(!c||x.c==c)&&(!f||(f=='f'?S[x.i]?.f:(S[x.i]?.s||'n')==f)))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function note(x){return '<p>'+x.d+'</p>'+(x.h?'<aside>'+x.h+'</aside>':'')}
+let opened=new Set([0])
+function empty(){return '<article>Brak haseł w tym zestawie. <button onclick="resetAll()">Pokaż wszystkie</button></article>'}
+function resetAll(){$('filter').value=$('topic').value=$('query').value='';start()}
+function list(){let q=norm($('query').value.trim()),a=pool().filter(x=>norm([x.t,x.d,x.h,topics[x.c-1]].join(' ')).includes(q))
+if(alpha)a.sort((x,y)=>x.t.localeCompare(y.t,'pl'))
+let last=0;out.innerHTML='<div class=bar><span>Hasła · '+a.length+' / '+data.length+'</span><button onclick="alpha=!alpha;list()">'+(alpha?'Grupuj działami':'Sortuj A–Z')+'</button></div>'+(a.length?a.map(x=>{
+let i=x.i,b=opened.has(i)||!!q&&a.length==1,g=!alpha&&x.c!=last?'<p class=tag>'+topics[x.c-1]+'</p>':'';last=x.c
+return g+'<div class=row><div><button class=open aria-expanded="'+b+'" onclick="toggleEntry(this,'+i+')"><span class=num>'+({k:'✓',r:'↻'}[S[i]?.s]||String(i+1).padStart(3,'0'))+'</span><span class=term>'+x.t+'</span><span>'+(b?'−':'+')+'</span></button><div class=body '+(b?'':'hidden')+'>'+(alpha?'<small>'+topics[x.c-1]+'</small>':'')+note(x)+'<section><button onclick="mark('+i+',\'r\');list()">Do powtórki</button><button class=primary onclick="mark('+i+',\'k\');list()">Umiem ✓</button></section></div></div>'+star(x)+'</div>'}).join(''):empty())}
+function toggleEntry(btn,i){let b=btn.nextElementSibling.hidden;btn.nextElementSibling.hidden=!b;btn.lastElementChild.textContent=b?'−':'+';btn.setAttribute('aria-expanded',b);if(b)opened.add(i);else opened.delete(i)}
+function start(m=mode,repeat=false){mode=m;document.querySelectorAll('nav button').forEach((b,i)=>b.className=i===mode?'on':'');$('search').hidden=!!m;if(!m)return list();deck=repeat?shuffle(miss.slice()):shuffle(pool()).slice(0,10);miss=[];score=at=0;show()}
+function show(){if(!deck.length){out.innerHTML=empty();return}
+if(at===deck.length){out.innerHTML='<article><small>Koniec sesji</small><h2>'+(mode===1?'Umiem':'Poprawne odpowiedzi')+' · '+score+' / '+at+'</h2>'+miss.map(x=>'<p><b>'+x.t+'</b> — '+x.d+'</p>').join('')+'<section>'+(miss.length?'<button onclick="start(mode,true)">Powtórz trudne</button>':'')+'<button class=primary onclick="start()">Nowa sesja</button></section></article>';return}
+let x=deck[at],others=shuffle(data.filter(y=>y!==x)).sort((a,b)=>(b.c===x.c)-(a.c===x.c)).slice(0,3)
+out.innerHTML='<article><div class=bar><small>'+ (at+1)+' / '+deck.length+' · '+topics[x.c-1]+'</small>'+star(x)+'</div>'+(mode==1?'<h2>'+x.t+'</h2><p class=muted>Spróbuj podać definicję z pamięci.</p><button class=primary onclick="this.hidden=true;this.nextElementSibling.hidden=false">Odsłoń definicję</button><div hidden>'+note(x)+'<section><button onclick="grade(false);next()">Do powtórki</button><button class=primary onclick="grade(true);next()">Umiem ✓</button></section></div>':'<b>Które pojęcie opisuje definicja?</b><p>'+x.d+'</p>'+shuffle([x,...others]).map(y=>'<button class=choice data-i="'+y.i+'" onclick="answer(this)">'+y.t+'</button>').join('')+'<div id=feedback role=status></div>')+'</article>'}
+function grade(ok){if(ok)score++;else miss.push(deck[at]);mark(deck[at].i,ok?'k':'r')}
+function next(){at++;show();window.scrollTo(0,0)}
+function answer(b){let x=deck[at],ok=b.dataset.i==x.i;grade(ok);document.querySelectorAll('.choice').forEach(y=>{y.disabled=true;if(y.dataset.i==x.i)y.classList.add('good');else if(y==b)y.classList.add('bad')});$('feedback').innerHTML='<p><b>'+(ok?'Dobrze!':'Poprawna odpowiedź: '+x.t)+'</b></p>'+(ok?'':'<aside>'+b.textContent+' — '+data[b.dataset.i].d+'</aside>')+(x.h?'<p>'+x.h+'</p>':'')+'<button class=primary onclick="next()">'+(at+1==deck.length?'Zobacz wynik':'Dalej →')+'</button>'}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{if(mode!==i)start(i)})
+$('query').oninput=list;$('topic').onchange=$('filter').onchange=()=>{$('query').value='';start()};save();start()
+</script></html>
