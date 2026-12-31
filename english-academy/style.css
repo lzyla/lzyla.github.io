@@ -118,3 +118,7 @@ footer{padding:15px 39px;border-top:1px solid var(--line);color:var(--muted);fon
 .grammar-explanation h3{margin:0 0 7px}
 @media(min-width:1200px){.course-index{grid-row:2/8}}
 @media(max-width:520px){.reading-text{font-size:18px;line-height:1.7}.lesson-section .list-row{flex-wrap:wrap}.lesson-section .list-row .actions{width:100%;justify-content:flex-start}.lesson-section .list-row .actions button{flex:0 1 auto}.lesson-tabs{gap:16px}.lesson-tabs button{font-size:13px}}
+.shadow-fulltext .english{line-height:1.75;white-space:normal;margin:0 0 16px}
+#subtitleImport{scroll-margin-top:calc(var(--header-height) + 18px)}
+.shadow-translation{white-space:pre-line}
+.shadow-parts{margin:8px 0 14px}
